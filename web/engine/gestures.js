@@ -1,10 +1,12 @@
-// 手势：单指横向滑动（方向锁定 + 惯性）、双指捏合、滚轮、鼠标拖拽。
-// 不认识时间轴，只回调 onPan(dx) / onZoom(anchorX, factor)。
+// 手势：单指滑动（先定方向再锁定；横向平移时间、纵向滚动泳道，都带惯性）、
+// 双指捏合、轻点、滚轮、鼠标拖拽。不认识时间轴，只回调：
+//   onPan(dx)  onScroll(dy)  onZoom(anchorX, factor)  onTap(x, y)  onWheel(dx, dy, ctrl, x)
 
 const LOCK_PX = 8;
-const FRICTION_MS = 325; // 惯性衰减时间常数
+const TAP_MS = 350;
+const FRICTION_MS = 325;
 
-export function attachGestures(el, { onPan, onZoom }) {
+export function attachGestures(el, { onPan, onScroll, onZoom, onTap, onWheel }) {
   const pts = new Map();
   let drag = null;
   let pinch = null;
@@ -17,8 +19,8 @@ export function attachGestures(el, { onPan, onZoom }) {
   };
 
   const startDrag = (e, lock = null) => {
-    drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lastX: e.clientX, lock };
-    samples = [{ t: e.timeStamp, x: e.clientX }];
+    drag = { id: e.pointerId, x0: e.clientX, y0: e.clientY, lastX: e.clientX, lastY: e.clientY, lock, t0: e.timeStamp };
+    samples = [{ t: e.timeStamp, x: e.clientX, y: e.clientY }];
   };
 
   const startPinch = () => {
@@ -59,13 +61,28 @@ export function attachGestures(el, { onPan, onZoom }) {
       if (Math.hypot(dx, dy) < LOCK_PX) return;
       drag.lock = Math.abs(dx) >= Math.abs(dy) ? 'h' : 'v';
     }
-    if (drag.lock !== 'h') return;
     const dx = e.clientX - drag.lastX;
+    const dy = e.clientY - drag.lastY;
     drag.lastX = e.clientX;
-    if (dx) onPan(dx);
-    samples.push({ t: e.timeStamp, x: e.clientX });
+    drag.lastY = e.clientY;
+    if (drag.lock === 'h' && dx) onPan(dx);
+    if (drag.lock === 'v' && dy) onScroll(-dy);
+    samples.push({ t: e.timeStamp, x: e.clientX, y: e.clientY });
     while (samples.length > 2 && e.timeStamp - samples[0].t > 100) samples.shift();
   });
+
+  const fling = (v, apply) => {
+    let last = performance.now();
+    const step = (now) => {
+      const d = now - last;
+      last = now;
+      apply(v * d);
+      v *= Math.exp(-d / FRICTION_MS);
+      if (Math.abs(v) > 0.01) inertia.raf = requestAnimationFrame(step);
+      else inertia = null;
+    };
+    inertia = { raf: requestAnimationFrame(step) };
+  };
 
   const end = (e) => {
     if (!pts.has(e.pointerId)) return;
@@ -80,26 +97,24 @@ export function attachGestures(el, { onPan, onZoom }) {
       }
       return;
     }
-    if (drag && drag.id === e.pointerId) {
-      const wasH = drag.lock === 'h';
-      drag = null;
-      if (!wasH || e.type === 'pointercancel') return;
-      const a = samples[0];
-      const b = samples[samples.length - 1];
-      const dt = b.t - a.t;
-      if (dt <= 0 || e.timeStamp - b.t > 80) return;
-      let v = (b.x - a.x) / dt; // px/ms
-      if (Math.abs(v) < 0.05) return;
-      let last = performance.now();
-      const step = (now) => {
-        const d = now - last;
-        last = now;
-        onPan(v * d);
-        v *= Math.exp(-d / FRICTION_MS);
-        if (Math.abs(v) > 0.01) inertia.raf = requestAnimationFrame(step);
-        else inertia = null;
-      };
-      inertia = { raf: requestAnimationFrame(step) };
+    if (!drag || drag.id !== e.pointerId) return;
+    const d = drag;
+    drag = null;
+    if (e.type === 'pointercancel') return;
+    if (!d.lock) {
+      if (e.timeStamp - d.t0 < TAP_MS && onTap) onTap(e.clientX, e.clientY);
+      return;
+    }
+    const a = samples[0];
+    const b = samples[samples.length - 1];
+    const dt = b.t - a.t;
+    if (dt <= 0 || e.timeStamp - b.t > 80) return;
+    if (d.lock === 'h') {
+      const v = (b.x - a.x) / dt;
+      if (Math.abs(v) >= 0.05) fling(v, onPan);
+    } else {
+      const v = -(b.y - a.y) / dt;
+      if (Math.abs(v) >= 0.05) fling(v, onScroll);
     }
   };
   el.addEventListener('pointerup', end);
@@ -111,12 +126,7 @@ export function attachGestures(el, { onPan, onZoom }) {
       e.preventDefault();
       stopInertia();
       const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? el.clientWidth : 1;
-      if (e.ctrlKey) {
-        onZoom(e.clientX, Math.exp(e.deltaY * unit * 0.01));
-      } else {
-        const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-        onPan(-d * unit);
-      }
+      onWheel(e.deltaX * unit, e.deltaY * unit, e.ctrlKey, e.clientX, e.shiftKey);
     },
     { passive: false },
   );

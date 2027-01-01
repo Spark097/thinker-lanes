@@ -35,6 +35,10 @@ const shots = [
   ['3-phone-portrait.png', { width: 390, height: 844 }, '', mobile],
   ['4-desktop-1440.png', { width: 1440, height: 900 }, '', {}],
   ['6-phone-portrait-end.png', { width: 390, height: 844 }, '?start=1884', mobile],
+  ['7-phone-problem-civil.png', phoneL, '?start=1815&span=60&problem=l_civil', mobile],
+  ['8-phone-folded-scrolled.png', phoneL, '?start=1840&span=30&fold=f_order,f_class', mobile],
+  ['9-desktop-problem-utopia.png', { width: 1440, height: 900 }, '?start=1800&span=50&problem=l_utopia', {}],
+  ['10-phone-zoomed-works.png', phoneL, '?start=1838&span=14&scroll=90', mobile],
 ];
 for (const [name, vp, q, opts] of shots) {
   const { ctx, page } = await open(vp, q, opts);
@@ -74,12 +78,39 @@ for (const [name, vp, q, opts] of shots) {
 
   // 纵向滑动不应平移（方向锁定）
   const before = await page.evaluate(() => window.__tl.state.focusStart);
-  await page.mouse.move(400, 100);
+  await page.mouse.move(400, 300);
   await page.mouse.down();
-  for (let i = 1; i <= 8; i++) await page.mouse.move(400 + i, 100 + i * 25);
+  for (let i = 1; i <= 8; i++) await page.mouse.move(400 + i, 300 - i * 25);
   await page.mouse.up();
   await page.waitForTimeout(300);
   assert.equal(await page.evaluate(() => window.__tl.state.focusStart), before, '纵向滑动误触发平移');
+  const sc = await page.evaluate(() => window.__tl.state.scrollY);
+  console.log(`纵向滑动：scrollY=${sc.toFixed(0)}`);
+  assert.ok(sc > 0, '纵向滑动没有滚动泳道');
+
+  // 轻点图例 → 亮出问题线；再点 → 关掉
+  const chip = await page.evaluate(() => {
+    const L = window.__tl.layout;
+    const c = L.legend.chips.find((c) => c.kind === 'problem');
+    return { x: c.x + c.w / 2, y: L.h - L.legendH + 4 + c.line * L.legend.lineH + L.legend.chipH / 2, id: c.id };
+  });
+  await page.mouse.click(chip.x, chip.y);
+  await page.waitForTimeout(100);
+  assert.equal(await page.evaluate(() => window.__tl.state.problem), chip.id, '点图例没有选中问题');
+  await page.mouse.click(chip.x, chip.y);
+  await page.waitForTimeout(100);
+  assert.equal(await page.evaluate(() => window.__tl.state.problem), null, '再点没有取消');
+
+  // 轻点左列大类名 → 折叠
+  const fam = await page.evaluate(() => {
+    const L = window.__tl.layout;
+    const gp = L.gaps.find((g) => L.lanesTop + g.y - L.scrollY >= L.lanesTop);
+    return { y: L.lanesTop + gp.y - L.scrollY + L.gapH / 2, id: gp.family.id };
+  });
+  await page.mouse.click(20, fam.y);
+  await page.waitForTimeout(100);
+  assert.ok((await page.evaluate(() => window.__tl.state.folded)).includes(fam.id), '点大类名没有折叠');
+  console.log('轻点：图例开关、大类折叠 正常');
 
   // 帧间隔：连续 120 次移动，每次等一帧
   const frame = await page.evaluate(async () => {
