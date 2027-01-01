@@ -21,10 +21,15 @@ export async function start(svg, packUrl) {
     new Promise((ok) => setTimeout(ok, 4000)),
   ]);
   const q = new URLSearchParams(location.search);
+  // 默认问题线亮着时，视野放宽到内容包指定的 defaultSpan，让这条线大半落在一屏里
+  const landing = !q.has('problem') && !q.has('span') && pack.defaultSpan;
   let state = {
     focusStart: q.get('at') === 'end' ? pack.range[1] : Number(q.get('start')) || pack.range[0],
-    focusSpan: clampSpan(Number(q.get('span')) || DEFAULTS.focusSpan),
-    problem: q.get('problem') || null,
+    focusSpan: clampSpan(Number(q.get('span')) || (landing ? pack.defaultSpan : DEFAULTS.focusSpan)),
+    // 不带 problem 参数时亮着内容包指定的默认问题线；problem=none 表示不选
+    problem: q.has('problem')
+      ? (pack.problems || []).some((x) => x.id === q.get('problem')) ? q.get('problem') : null
+      : (pack.problems || []).some((x) => x.id === pack.defaultProblem) ? pack.defaultProblem : null,
   };
   const view = {
     folded: new Set((q.get('fold') || '').split(',').filter(Boolean)),
@@ -80,7 +85,7 @@ export async function start(svg, packUrl) {
         // 换内容包：往后从头看，往回从尾看；同一个问题线两边都有就保留
         const n = new URLSearchParams({ pack: hit.id });
         if (pack.prev?.id === hit.id) n.set('at', 'end');
-        if (state.problem) n.set('problem', state.problem);
+        n.set('problem', state.problem || 'none');
         location.search = n.toString();
         return;
       }
