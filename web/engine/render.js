@@ -215,7 +215,7 @@ export function render(state, pack, L) {
       continue;
     }
     // 生命线：细线，两端短竖
-    lifeParts.push(`<path d="M${r(x0)} ${r(P.cy)}H${r(x1)}M${r(x0)} ${r(P.cy - 4)}v8${q.died <= yr1 ? `M${r(x1)} ${r(P.cy - 4)}v8` : ''}" stroke="${c.barEdge}" stroke-opacity="${r(0.6 * op)}" stroke-width="2" fill="none"/>`);
+    lifeParts.push(`<path d="M${r(x0)} ${r(P.cy)}H${r(x1)}M${r(x0)} ${r(P.cy - 4)}v8${q.died <= yr1 && !q.alive ? `M${r(x1)} ${r(P.cy - 4)}v8` : ''}" stroke="${c.barEdge}" stroke-opacity="${r(0.6 * op)}" stroke-width="2" fill="none"/>`);
     if (x1 <= bx + 0.5 || cut) continue; // 整个人都在压缩带里、或被边切掉：只留线
 
     const idea = shownIdea(pack, q.id, problem);
@@ -224,11 +224,12 @@ export function render(state, pack, L) {
     const ve = Math.min(x1, w);
     if (ve - vs < 2 * R + 2) continue;
     const ix = idea ? timeX(Math.max(b, Math.min(d, idea.year)), p) : vs;
-    const cx = Math.max(ix, vs + R); // 观点年已经过去：徽章停在可见段左端
+    // 观点年已经过去：徽章停在可见段左端；观点年贴着卒年：往左收进线内
+    const cx = ix > ve + 1 ? ix : Math.max(vs + R, Math.min(ix, ve - R));
     const limit = Math.min(rowNext.get(q.id) ?? Infinity, w) - 4;
-    if (cx > ve - R) {
+    if (cx > ve - R + 0.5) {
       // 观点年还在屏幕右边：先在线左端写上名字和生卒年，徽章等观点年进屏再出现
-      const lab = fitText([`${q.name} ${q.born}–${q.died}`, q.name], limit - vs - 6, fsN);
+      const lab = fitText([`${q.name} ${q.born}–${q.alive ? '' : q.died}`, q.name], limit - vs - 6, fsN);
       if (lab) topParts.push(text(vs + 6, P.cy - 4, lab, { size: fsN, fill: C.text2, opacity: op, halo: C.bg }));
       continue;
     }
@@ -252,7 +253,7 @@ export function render(state, pack, L) {
     // 名字 + 生卒年（线上方），观点气泡（线下方）
     const tx = cx + R + 4;
     let end = tx;
-    const yrs = `${q.born}–${q.died}`;
+    const yrs = q.alive ? `${q.born}–` : `${q.born}–${q.died}`;
     const nw = textW(q.name, fsN);
     if (tx + nw <= limit) {
       topParts.push(text(tx, P.cy - 3, q.name, { size: fsN, fill: C.text, weight: 600, opacity: op, halo: C.bg }));
@@ -314,7 +315,7 @@ export function render(state, pack, L) {
       const opp = rep.kind === 'oppose';
       const aff = rep.kind === 'affinity'; // 问题相近、没有直接师承：灰色点线，不带箭头
       const col = opp ? '#ff6b6b' : aff ? C.text2 : '#dfe5ec';
-      const so = problem ? 0.95 : 0.75;
+      const so = (problem ? 0.95 : 0.75) * (A.origin ? 0.55 : 1); // 源头拉出的线长，淡一些
       // 一律画成向上拱起的弧，从徽章顶上出发、落到徽章顶上，不和生命线平行
       const ya = A.y - A.r;
       const yb = B.y - B.r - 1;
@@ -381,6 +382,25 @@ export function render(state, pack, L) {
   out.push(...topParts);
   out.push(`</g>`);
 
+  // ---- 上一个/下一个内容包：滑到头时出现在事件带两端 ----
+  L.packLinks = [];
+  {
+    const ey = L.tickY + L.evH / 2;
+    const pill = (str, x0, id) => {
+      const tw = textW(str, L.fs.event);
+      const ph = L.evH - 4;
+      out.push(`<rect x="${r(x0)}" y="${r(ey - ph / 2)}" width="${r(tw + 12)}" height="${r(ph)}" rx="${r(ph / 2)}" fill="${C.gold}"/>`);
+      out.push(text(x0 + 6, ey + L.fs.event * 0.36, str, { size: L.fs.event, fill: C.bg, weight: 700 }));
+      L.packLinks.push({ id, x0, x1: x0 + tw + 12, y0: ey - ph / 2 - 4, y1: ey + ph / 2 + 4 });
+      return tw + 12;
+    };
+    if (pack.next && ry >= yr1 - 0.5) {
+      const str = `${pack.next.name} →`;
+      pill(str, w - textW(str, L.fs.event) - 12 - 6, pack.next.id);
+    }
+    if (pack.prev && state.focusStart <= yr0 + 0.01) pill(`← ${pack.prev.name}`, nameCol + 4, pack.prev.id);
+  }
+
   // ---- 事件带：时间轴下面一行 ----
   {
     const ey = L.tickY + L.evH / 2;
@@ -389,7 +409,7 @@ export function render(state, pack, L) {
       .map((e) => ({ e, x: timeX(e.year, p) }))
       .filter(({ x }) => x > bx + 2 && x < w - 2)
       .sort((a, b2) => (responded.has(b2.e.id) ? 1 : 0) - (responded.has(a.e.id) ? 1 : 0) || a.x - b2.x);
-    const taken = [];
+    const taken = L.packLinks.map((k) => [k.x0, k.x1]);
     for (const { e, x } of list) {
       out.push(`<circle cx="${r(x)}" cy="${r(ey)}" r="${responded.has(e.id) ? 3.5 : 2.2}" fill="${responded.has(e.id) ? C.event : C.text2}"/>`);
     }
@@ -588,6 +608,7 @@ function problemColor(pack, L, problem) {
 
 /** 点击命中：返回 {kind:'problem', id} | {kind:'family', id} | null */
 export function hitTest(x, y, pack, L) {
+  for (const k of L.packLinks || []) if (x >= k.x0 && x <= k.x1 && y >= k.y0 && y <= k.y1) return { kind: 'pack', id: k.id };
   if (L.legendH > 0 && y >= L.h - L.legendH) {
     const y0 = L.h - L.legendH;
     for (const ch of L.legend.chips) {

@@ -40,6 +40,10 @@ const shots = [
   ['9-desktop-problem-utopia.png', { width: 1440, height: 900 }, '?start=1800&span=50&problem=l_utopia', {}],
   ['10-phone-zoomed-works.png', phoneL, '?start=1838&span=14&scroll=90', mobile],
   ['12-desktop-understand.png', { width: 1440, height: 900 }, '?start=1789&span=60&problem=q_understand', {}],
+  ['13-phone-c20-start.png', phoneL, '?pack=c20', mobile],
+  ['14-desktop-c20-understand.png', { width: 1440, height: 900 }, '?pack=c20&start=1914&span=60&problem=q_understand', {}],
+  ['15-phone-c20-end.png', phoneL, '?pack=c20&at=end', mobile],
+  ['16-phone-c19-end.png', phoneL, '?at=end', mobile],
   ['11-phone-debate-utopia.png', phoneL, '?start=1868&span=40&problem=l_utopia', mobile],
 ];
 for (const [name, vp, q, opts] of shots) {
