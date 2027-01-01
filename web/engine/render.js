@@ -2,7 +2,7 @@
 import { geometry, timeX, yearAt, rightYear, ticks } from './timeline.js';
 import { textW, placeLabels, fitText } from './labels.js';
 import { famColors } from './layout.js';
-import { influenceYears } from './people.js';
+import { shownIdea } from './ideas.js';
 
 const C = {
   bg: '#0e1116',
@@ -10,6 +10,7 @@ const C = {
   text2: '#a3adba',
   line: '#2c333d',
   gold: '#ffc53d',
+  event: '#66d9e8', // 事件与“事件→观点”连线
 };
 
 const esc = (s) =>
@@ -60,7 +61,9 @@ export function render(state, pack, L) {
       `<clipPath id="nc"><rect x="0" y="${lanesTop}" width="${nameCol}" height="${L.viewH}"/></clipPath>` +
       `<linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0.42"/>` +
       `<stop offset="0.75" stop-color="#000" stop-opacity="0.25"/><stop offset="1" stop-color="#000" stop-opacity="0.1"/></linearGradient>` +
-      `<marker id="ah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L6 3L0 6z" fill="#cfd6e0" fill-opacity="0.7"/></marker>` +
+      `<marker id="ah" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L6 3L0 6z" fill="#dfe5ec"/></marker>` +
+      `<marker id="ao" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L6 3L0 6z" fill="#ff6b6b"/></marker>` +
+      `<clipPath id="bc" clipPathUnits="objectBoundingBox"><circle cx="0.5" cy="0.5" r="0.5"/></clipPath>` +
       `</defs>`,
   );
 
@@ -113,7 +116,7 @@ export function render(state, pack, L) {
     .map((e) => ({ e, x: timeX(e.year, p) }))
     .filter(({ x }) => x > bx + 2 && x < w - 1);
   for (const { x } of events) {
-    out.push(`<line x1="${r(x)}" x2="${r(x)}" y1="${lanesTop}" y2="${vb}" stroke="#fff" stroke-opacity="0.16" stroke-dasharray="3 3"/>`);
+    out.push(`<line x1="${r(x)}" x2="${r(x)}" y1="${L.tickY + L.evH / 2}" y2="${vb}" stroke="#fff" stroke-opacity="0.16" stroke-dasharray="3 3"/>`);
   }
 
   const keyLabels = [];
@@ -133,39 +136,45 @@ export function render(state, pack, L) {
   }
   out.push(`</g>`);
 
-  // ---- 人物层：影响线 → 生命条 → 问题线 → 文字 ----
+  // ---- 人物层：生命线 → 观点关系线 → 问题线 → 肖像徽章、名字、观点气泡 ----
   out.push(`<g clip-path="url(#lc)">`);
-  const personText = [];
   const pos = new Map();
   for (const q of pack.persons || []) {
     const py = L.personY(q);
     if (py) pos.set(q.id, { ...py, cy: Y(py.cy) });
   }
-
-  // 影响关系线
-  for (const inf of pack.influences || []) {
-    const a = personById.get(inf.from);
-    const b = personById.get(inf.to);
-    if (!a || !b || !pos.has(a.id) || !pos.has(b.id)) continue;
-    if (problem && !(members.has(a.id) && members.has(b.id))) continue;
-    const [ya, yb] = influenceYears(a, b);
-    const xa = timeX(Math.max(yr0, Math.min(yr1, ya)), p);
-    const xb = timeX(Math.max(yr0, Math.min(yr1, yb)), p);
-    if (xb < bx + 2 && xa < bx + 2) continue;
-    const A = pos.get(a.id);
-    const B = pos.get(b.id);
-    if (A.folded || B.folded) continue;
-    if (Math.min(A.cy, B.cy) < lanesTop || Math.max(A.cy, B.cy) > vb) continue; // 两端都在屏内才画
-    const ya2 = A.cy + (B.cy > A.cy ? A.h / 2 : -A.h / 2);
-    const yb2 = B.cy + (B.cy > A.cy ? -B.h / 2 - 1 : B.h / 2 + 1);
-    const my = (ya2 + yb2) / 2;
-    out.push(`<path d="M${r(xa)} ${r(ya2)}C${r(xa)} ${r(my)} ${r(xb)} ${r(my)} ${r(xb)} ${r(yb2)}" fill="none" stroke="#cfd6e0" stroke-opacity="${problem ? 0.6 : 0.3}" stroke-width="1" marker-end="url(#ah)"/>`);
+  // 同一行里下一个人从哪儿开始：文字不能写过界
+  const rowNext = new Map();
+  {
+    const rows = new Map();
+    for (const q of pack.persons || []) {
+      const P = pos.get(q.id);
+      if (!P || P.folded) continue;
+      const k = `${q.school}#${Math.round(P.cy)}`;
+      if (!rows.has(k)) rows.set(k, []);
+      rows.get(k).push(q);
+    }
+    for (const list of rows.values()) {
+      list.sort((a, b) => a.born - b.born);
+      list.forEach((q, i) => rowNext.set(q.id, list[i + 1] ? timeX(Math.max(list[i + 1].born, yr0), p) : Infinity));
+    }
   }
-
-  // 生命条
+  const base = pack._base || '';
+  const fsI = L.fs.idea;
+  const fsN = L.fs.person;
+  const lifeParts = [];
+  const topParts = [];
+  const pointOf = new Map(); // 观点 id → 画面上的点 {x, y, r}
+  const drawnMain = [];
+  const bubble = (x, cy, str, size, c, op) => {
+    const tw = textW(str, size);
+    topParts.push(`<rect x="${r(x)}" y="${r(cy)}" width="${r(tw + 8)}" height="${size + 3}" rx="3" fill="${C.bg}" fill-opacity="${r(0.9 * op)}" stroke="${c.barEdge}" stroke-opacity="${r(0.7 * op)}"/>`);
+    topParts.push(text(x + 4, cy + size * 0.95, str, { size, fill: C.text, opacity: op }));
+    return tw + 8;
+  };
   for (const q of pack.persons || []) {
     const P = pos.get(q.id);
-    if (!P || P.cy < lanesTop - 20 || P.cy > vb + 20) continue;
+    if (!P || P.cy < lanesTop - 30 || P.cy > vb + 30) continue;
     const b = Math.max(q.born, yr0);
     const d = Math.min(q.died, yr1);
     const x0 = timeX(b, p);
@@ -173,83 +182,127 @@ export function render(state, pack, L) {
     if (x0 > w || x1 < nameCol) continue;
     const c = famColors(P.lane.famIndex);
     const dim = problem && !members.has(q.id);
-    const op = dim ? 0.22 : 1;
+    const op = dim ? 0.25 : 1;
+    const cut = !P.folded && (P.cy + P.h / 2 > vb + 1 || P.cy - P.h / 2 < lanesTop - 1); // 被上下边切掉一半：只画线
     if (P.folded) {
-      out.push(`<rect x="${r(x0)}" y="${r(P.cy - 1.5)}" width="${r(Math.max(1, x1 - x0))}" height="3" rx="1.5" fill="${c.barEdge}" fill-opacity="${dim ? 0.2 : 0.75}"/>`);
+      lifeParts.push(`<rect x="${r(x0)}" y="${r(P.cy - 1.5)}" width="${r(Math.max(1, x1 - x0))}" height="3" rx="1.5" fill="${c.barEdge}" fill-opacity="${dim ? 0.2 : 0.75}"/>`);
       continue;
     }
-    const inStrip = x1 <= bx + 0.5;
-    const hh = inStrip ? Math.max(3, P.h * 0.45) : P.h;
-    const hi = problem && members.has(q.id);
-    out.push(`<rect x="${r(x0)}" y="${r(P.cy - hh / 2)}" width="${r(Math.max(1, x1 - x0))}" height="${r(hh)}" rx="${r(hh / 2)}" fill="${c.bar}" fill-opacity="${op}" stroke="${hi ? problemColor(pack, L, problem) : c.barEdge}" stroke-opacity="${dim ? 0.2 : hi ? 1 : 0.55}" stroke-width="${hi ? 1.5 : 1}"/>`);
-    // 生卒年超出范围：用小箭头表示
-    if (q.born < yr0 && x0 >= nameCol) out.push(text(x0 + 1, P.cy + hh * 0.3, '‹', { size: hh, fill: C.text2, opacity: op }));
-    if (q.died > yr1) out.push(text(x1 - 1, P.cy + hh * 0.3, '›', { size: hh, fill: C.text2, anchor: 'end', opacity: op }));
-    if (inStrip) continue;
+    // 生命线：细线，两端短竖
+    lifeParts.push(`<path d="M${r(x0)} ${r(P.cy)}H${r(x1)}M${r(x0)} ${r(P.cy - 4)}v8${q.died <= yr1 ? `M${r(x1)} ${r(P.cy - 4)}v8` : ''}" stroke="${c.barEdge}" stroke-opacity="${r(0.6 * op)}" stroke-width="2" fill="none"/>`);
+    if (x1 <= bx + 0.5 || cut) continue; // 整个人都在压缩带里、或被边切掉：只留线
 
-    const xe = Math.min(x1, w - 4); // 文字只算屏幕内可见的那一段
-    const mk = [];
-    const la = [];
-    // 肖像（暂用姓氏首字圆牌）+ 名字 + 生卒年 + 著作
-    const vx0 = Math.max(x0, bx + 1);
-    const rad = P.h / 2;
-    let cursor = vx0;
-    if (vx0 + P.h + 4 <= xe) {
-      la.push(`<circle cx="${r(vx0 + rad)}" cy="${r(P.cy)}" r="${r(rad)}" fill="${c.barEdge}" fill-opacity="${op}"/>`);
-      la.push(text(vx0 + rad, P.cy + rad * 0.5, [...q.name][0], { size: r(P.h * 0.72), fill: C.bg, anchor: 'middle', weight: 700, opacity: op }));
-      cursor = vx0 + P.h + 3;
-      const nw = textW(q.name, L.fs.person);
-      if (cursor + nw <= xe - 3) {
-        la.push(text(cursor, P.cy + L.fs.person * 0.36, q.name, { size: L.fs.person, fill: C.text, opacity: op, weight: hi ? 700 : undefined, halo: c.bar }));
-        cursor += nw + 4;
-        const yrs = `${q.born}–${q.died}`;
-        const yw = textW(yrs, L.fs.work);
-        if (cursor + yw <= xe - 3) {
-          la.push(text(cursor, P.cy + L.fs.work * 0.36, yrs, { size: L.fs.work, fill: C.text, opacity: dim ? 0.2 : 0.78, halo: c.bar }));
-          cursor += yw + 4;
-        }
+    const idea = shownIdea(pack, q.id, problem);
+    const R = P.h / 2 - 1.5;
+    const vs = Math.max(x0, bx + 1);
+    const ve = Math.min(x1, w);
+    if (ve - vs < 2 * R + 2) continue;
+    const ix = idea ? timeX(Math.max(b, Math.min(d, idea.year)), p) : vs;
+    const cx = Math.max(ix, vs + R); // 观点年已经过去：徽章停在可见段左端
+    const limit = Math.min(rowNext.get(q.id) ?? Infinity, w) - 4;
+    if (cx > ve - R) {
+      // 观点年还在屏幕右边：先在线左端写上名字和生卒年，徽章等观点年进屏再出现
+      const lab = fitText([`${q.name} ${q.born}–${q.died}`, q.name], limit - vs - 6, fsN);
+      if (lab) topParts.push(text(vs + 6, P.cy - 4, lab, { size: fsN, fill: C.text2, opacity: op, halo: C.bg }));
+      continue;
+    }
+    const hi = problem && members.has(q.id);
+    const ring = hi ? problemColor(pack, L, problem) : c.barEdge;
+
+    // 徽章：有肖像用肖像，没有就写姓氏首字
+    if (q.portrait) {
+      topParts.push(`<circle cx="${r(cx)}" cy="${r(P.cy)}" r="${r(R)}" fill="${C.bg}"/>`);
+      topParts.push(`<image href="${esc(base + q.portrait)}" x="${r(cx - R)}" y="${r(P.cy - R)}" width="${r(2 * R)}" height="${r(2 * R)}" clip-path="url(#bc)" preserveAspectRatio="xMidYMid slice" opacity="${op}"/>`);
+    } else {
+      topParts.push(`<circle cx="${r(cx)}" cy="${r(P.cy)}" r="${r(R)}" fill="${c.bar}" fill-opacity="${op}"/>`);
+      topParts.push(text(cx, P.cy + R * 0.42, [...q.name][0], { size: r(R * 1.15), fill: C.text, anchor: 'middle', weight: 700, opacity: op }));
+    }
+    topParts.push(`<circle cx="${r(cx)}" cy="${r(P.cy)}" r="${r(R)}" fill="none" stroke="${ring}" stroke-width="${hi ? 2.5 : 1.5}" stroke-opacity="${op}"/>`);
+    if (idea) {
+      pointOf.set(idea.id, { x: cx, y: P.cy, r: R + 1 });
+      drawnMain.push({ idea, cx, cy: P.cy, R });
+    }
+
+    // 名字 + 生卒年（线上方），观点气泡（线下方）
+    const tx = cx + R + 4;
+    let end = tx;
+    const yrs = `${q.born}–${q.died}`;
+    const nw = textW(q.name, fsN);
+    if (tx + nw <= limit) {
+      topParts.push(text(tx, P.cy - 3, q.name, { size: fsN, fill: C.text, weight: 600, opacity: op, halo: C.bg }));
+      end = tx + nw;
+      const yw = textW(yrs, fsN);
+      if (tx + nw + 4 + yw <= limit) {
+        topParts.push(text(tx + nw + 4, P.cy - 3, yrs, { size: fsN, fill: C.text2, opacity: op, halo: C.bg }));
+        end = tx + nw + 4 + yw;
       }
     }
-    const labelEnd = cursor;
-    for (const wk of q.works || []) {
-      const wy = Math.max(b, Math.min(d, wk.year));
-      const wx = timeX(wy, p);
-      if (wx < bx + 2 || wx > w) continue;
-      const s = Math.max(2.5, P.h * 0.3);
-      if (wx < labelEnd + s) {
-        // 出版年落在名字、年份上：书名接在“名字 生卒年”后面写，前面带 ◆
-        const t2 = `◆《${wk.title}》`;
-        const w2 = textW(t2, L.fs.work);
-        if (cursor + w2 <= xe - 3) {
-          la.push(text(cursor, P.cy + L.fs.work * 0.36, t2, { size: L.fs.work, fill: C.text, opacity: dim ? 0.2 : 0.9, halo: c.bar }));
-          cursor += w2 + 3;
-        }
-        continue;
-      }
-      mk.push(`<path d="M${r(wx)} ${r(P.cy - s)}L${r(wx + s)} ${r(P.cy)}L${r(wx)} ${r(P.cy + s)}L${r(wx - s)} ${r(P.cy)}z" fill="${C.text}" fill-opacity="${dim ? 0.2 : 0.9}"/>`);
-      const title = `《${wk.title}》`;
-      const tw = textW(title, L.fs.work);
-      const lx = wx + s + 2;
-      if (lx >= cursor && lx + tw <= xe - 3) {
-        la.push(text(lx, P.cy + L.fs.work * 0.36, title, { size: L.fs.work, fill: C.text, opacity: dim ? 0.2 : 0.9, halo: c.bar }));
-        cursor = lx + tw + 3;
+    if (idea) {
+      const chars = [...idea.text];
+      const cands = [idea.text];
+      for (let n = chars.length - 1; n >= 4; n--) cands.push(chars.slice(0, n).join('') + '…');
+      const str = fitText(cands, limit - tx - 8, fsI);
+      if (str) end = Math.max(end, tx + bubble(tx, P.cy, str, fsI, c, op));
+    }
+
+    // 其他观点（空心圆 + 小气泡）和著作（菱形 +《书名》），排在主文字之后
+    const marks = [
+      ...(pack._ideas?.byPerson.get(q.id) || []).filter((i) => i !== idea).map((i) => ({ kind: 'idea', year: i.year, i })),
+      ...(q.works || []).map((wk) => ({ kind: 'work', year: wk.year, wk })),
+    ].sort((a, b2) => a.year - b2.year);
+    let cursor = end + 6;
+    for (const m of marks) {
+      const mx = timeX(Math.max(b, Math.min(d, m.year)), p);
+      if (mx < cursor || mx < bx + 2 || mx > limit) continue;
+      if (m.kind === 'idea') {
+        topParts.push(`<circle cx="${r(mx)}" cy="${r(P.cy)}" r="3.5" fill="${C.bg}" stroke="${C.text}" stroke-width="1.5" stroke-opacity="${op}"/>`);
+        pointOf.set(m.i.id, { x: mx, y: P.cy, r: 4.5 });
+        const fs2 = L.fs.work;
+        if (mx + 5 + textW(m.i.text, fs2) + 8 <= limit) cursor = mx + 5 + bubble(mx + 5, P.cy, m.i.text, fs2, c, op) + 6;
+        else cursor = mx + 8;
+      } else {
+        const s = 3.5;
+        topParts.push(`<path d="M${r(mx)} ${r(P.cy - s)}L${r(mx + s)} ${r(P.cy)}L${r(mx)} ${r(P.cy + s)}L${r(mx - s)} ${r(P.cy)}z" fill="${C.text}" fill-opacity="${r(0.85 * op)}"/>`);
+        const t = `《${m.wk.title}》`;
+        const tw = textW(t, L.fs.work);
+        if (mx + 5 + tw <= limit) {
+          topParts.push(text(mx + 5, P.cy - 3, t, { size: L.fs.work, fill: C.text2, opacity: op, halo: C.bg }));
+          cursor = mx + 5 + tw + 6;
+        } else cursor = mx + 8;
       }
     }
-    out.push(...mk);
-    personText.push(...la); // 文字最后画，压在问题线和记号之上
+  }
+  out.push(...lifeParts);
+
+  // 观点之间的关系：实线箭头 = 继承，红虚线 + × = 反驳
+  for (const idea of pack.ideas || []) {
+    const B = pointOf.get(idea.id);
+    if (!B) continue;
+    for (const rep of idea.replies || []) {
+      const A = pointOf.get(rep.idea);
+      if (!A) continue;
+      if (Math.min(A.y, B.y) < lanesTop || Math.max(A.y, B.y) > vb) continue;
+      if (A.x < bx + 2 || B.x < bx + 2) continue;
+      const opp = rep.kind === 'oppose';
+      const col = opp ? '#ff6b6b' : '#dfe5ec';
+      const so = problem ? 0.95 : 0.75;
+      // 一律画成向上拱起的弧，从徽章顶上出发、落到徽章顶上，不和生命线平行
+      const ya = A.y - A.r;
+      const yb = B.y - B.r - 1;
+      const lift = Math.min(70, Math.max(16, Math.abs(B.x - A.x) * 0.25));
+      const cyc = Math.min(ya, yb) - lift;
+      const mx = (A.x + B.x) / 2;
+      const my = (ya + 2 * cyc + yb) / 4;
+      const d = `M${r(A.x)} ${r(ya)}Q${r(mx)} ${r(cyc)} ${r(B.x)} ${r(yb)}`;
+      out.push(`<path d="${d}" fill="none" stroke="${col}" stroke-opacity="${so}" stroke-width="2"${opp ? ' stroke-dasharray="5 3"' : ''} marker-end="url(#${opp ? 'ao' : 'ah'})"/>`);
+      if (opp) out.push(text(mx, my + 4, '×', { size: 12, fill: col, anchor: 'middle', weight: 700, opacity: so, halo: C.bg }));
+    }
   }
 
-  // 问题线
+  // 问题线：按时间串起这个问题下的观点
   if (problem) {
     const col = problemColor(pack, L, problem);
-    const pts = [];
-    for (const m of problem.members) {
-      const q = personById.get(m.person);
-      const P = q && pos.get(q.id);
-      if (!P) continue;
-      const yy = Math.max(Math.max(q.born, yr0), Math.min(Math.min(q.died, yr1), m.year));
-      pts.push({ x: timeX(yy, p), y: P.cy, yy });
-    }
+    const pts = problem.members.map((m) => ({ ...pointOf.get(m.idea), yy: m.year })).filter((pt) => pt.x !== undefined);
     pts.sort((a, b) => a.yy - b.yy);
     if (pts.length) {
       let d = `M${r(pts[0].x)} ${r(pts[0].y)}`;
@@ -261,52 +314,66 @@ export function render(state, pack, L) {
       }
       out.push(`<path d="${d}" fill="none" stroke="${C.bg}" stroke-opacity="0.7" stroke-width="6" stroke-linecap="round"/>`);
       out.push(`<path d="${d}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`);
-      for (const pt of pts) out.push(`<circle cx="${r(pt.x)}" cy="${r(pt.y)}" r="4" fill="${col}" stroke="${C.bg}" stroke-width="1.5"/>`);
     }
   }
 
-  // 关键年竖线在生命条上再描一遍淡线，不被盖断
+  // 事件引出的观点：从事件竖线到徽章，金色点线
+  const evById = new Map((pack.events || []).map((e) => [e.id, e]));
+  for (const m of drawnMain) {
+    const e = m.idea.event && evById.get(m.idea.event);
+    if (!e) continue;
+    const ex = timeX(e.year, p);
+    if (ex < bx + 2 || ex > w || m.cy < lanesTop || m.cy > vb) continue;
+    const gap = Math.abs(m.cx - ex) - m.R;
+    if (gap > 320) continue;
+    // 从事件带的点沿事件线往下，到这个人那一行再拐向徽章
+    const xe = gap > 3 ? m.cx + (ex < m.cx ? -m.R - 1 : m.R + 1) : ex;
+    out.push(`<path d="M${r(ex)} ${r(L.tickY + L.evH / 2)}V${r(m.cy)}H${r(xe)}" fill="none" stroke="${C.event}" stroke-width="2" stroke-dasharray="2 3" stroke-linecap="round" stroke-opacity="0.9"/>`);
+    out.push(`<circle cx="${r(ex)}" cy="${r(m.cy)}" r="3" fill="${C.event}"/>`);
+  }
+
+  // 关键年竖线在人物层上再描一遍淡线，不被盖断
   for (const k of pack.keyYears || []) {
     const x = timeX(k, p);
     if (x < bx || x > w) continue;
-    out.push(`<line x1="${r(x)}" x2="${r(x)}" y1="${lanesTop}" y2="${vb}" stroke="${C.gold}" stroke-width="1.2" stroke-opacity="0.55"/>`);
+    out.push(`<line x1="${r(x)}" x2="${r(x)}" y1="${lanesTop}" y2="${vb}" stroke="${C.gold}" stroke-width="1" stroke-opacity="0.3"/>`);
   }
-  out.push(...personText);
+  out.push(...topParts);
+  out.push(`</g>`);
 
-  // 事件名：写在大类之间的空隙里
-  const gapList = L.gaps
-    .map((gp, i) => ({ gp, i, y: Y(gp.y) }))
-    .filter((q) => q.y >= lanesTop - 1 && q.y + L.gapH <= vb + 1);
-  const taken = new Map();
-  for (const { e, x } of events.sort((a, b) => a.x - b.x)) {
-    const str = e.name;
-    const tw = textW(str, L.fs.event);
-    // 默认写在点右边；贴到右缘就翻到左边，字的右端离点 6px
-    const flip = x + 6 + tw > w - 4;
-    const x0 = flip ? x - 6 - tw : x - 3;
-    const x1 = flip ? x + 3 : x + 6 + tw;
-    const pref = L.gaps.findIndex((gp) => gp.family.id === e.near);
-    const order = [...gapList].sort((a, b) => Math.abs(a.i - pref) - Math.abs(b.i - pref));
-    for (const q of order) {
-      const list = taken.get(q.i) || [];
-      if (x0 < bx + 2 || list.some(([a, b]) => x0 < b + 4 && a < x1 + 4)) continue;
-      list.push([x0, x1]);
-      taken.set(q.i, list);
-      const cy = q.y + L.gapH / 2;
-      out.push(`<circle cx="${r(x)}" cy="${r(cy)}" r="2" fill="${C.text2}"/>`);
-      out.push(text(flip ? x - 6 : x + 6, cy + L.fs.event * 0.36, str, { size: L.fs.event, fill: C.text2, anchor: flip ? 'end' : 'start' }));
-      break;
+  // ---- 事件带：时间轴下面一行 ----
+  {
+    const ey = L.tickY + L.evH / 2;
+    const responded = new Set((pack.ideas || []).map((i) => i.event).filter(Boolean));
+    const list = (pack.events || [])
+      .map((e) => ({ e, x: timeX(e.year, p) }))
+      .filter(({ x }) => x > bx + 2 && x < w - 2)
+      .sort((a, b2) => (responded.has(b2.e.id) ? 1 : 0) - (responded.has(a.e.id) ? 1 : 0) || a.x - b2.x);
+    const taken = [];
+    for (const { e, x } of list) {
+      out.push(`<circle cx="${r(x)}" cy="${r(ey)}" r="${responded.has(e.id) ? 3.5 : 2.2}" fill="${responded.has(e.id) ? C.event : C.text2}"/>`);
+    }
+    for (const { e, x } of list) {
+      const hot = responded.has(e.id);
+      const tw = textW(e.name, L.fs.event);
+      const right = x + 5 + tw <= w - 4;
+      const a0 = right ? x - 3 : x - 5 - tw;
+      const a1 = right ? x + 5 + tw : x + 3;
+      const fits = a0 >= bx + 2 && !taken.some(([u, v]) => a0 < v + 6 && u < a1 + 6);
+      if (!fits) continue;
+      taken.push([a0, a1]);
+      out.push(text(right ? x + 5 : x - 5, ey + L.fs.event * 0.36, e.name, { size: L.fs.event, fill: hot ? C.event : C.text2, anchor: right ? 'start' : 'end', halo: C.bg }));
     }
   }
-  out.push(`</g>`);
 
   // ---- 时间轴 ----
   out.push(`<rect x="${nameCol}" y="${top}" width="${w - nameCol}" height="${axisH}" fill="${C.bg}" fill-opacity="0"/>`);
   out.push(`<line x1="${nameCol}" x2="${w}" y1="${top + axisH - 0.5}" y2="${top + axisH - 0.5}" stroke="${C.line}"/>`);
+  out.push(`<line x1="${nameCol}" x2="${w}" y1="${L.tickY - 0.5}" y2="${L.tickY - 0.5}" stroke="${C.line}" stroke-opacity="0.6"/>`);
   const yearLabels = [];
   for (const t of tk) {
     if (t.x < nameCol || t.x > w) continue;
-    const y2 = top + axisH;
+    const y2 = L.tickY;
     if (t.tick !== false) {
       const len = t.region === 'strip' ? 3 : t.major ? 6 : 3;
       out.push(`<line x1="${r(t.x)}" x2="${r(t.x)}" y1="${y2 - len}" y2="${y2}" stroke="${t.region === 'strip' ? C.line : C.text2}"/>`);
@@ -325,7 +392,7 @@ export function render(state, pack, L) {
     }
   }
   if (g.s > 6) {
-    const yb = top + axisH - 5;
+    const yb = L.tickY - 5;
     out.push(`<path d="M${r(bx - 4)} ${yb + 3}l4 -8M${r(bx)} ${yb + 3}l4 -8" stroke="${C.text2}" stroke-width="1.5"/>`);
   }
   const keyRows = { 1: [], 2: [] };
@@ -347,7 +414,7 @@ export function render(state, pack, L) {
     return x0 >= (l.minX ?? -Infinity) && x0 + l.w <= (l.maxX ?? Infinity);
   });
   for (const l of placeLabels(all, { minX: nameCol + 2, maxX: w - 2 })) {
-    const y = l.row === 1 ? top + row1 - 5 : top + axisH - 7;
+    const y = l.row === 1 ? top + row1 - 5 : L.tickY - 7;
     if (l.bg) {
       const by = l.row === 1 ? top + 2 : top + row1 + 1;
       const bh = l.row === 1 ? row1 - 3 : L.row2 - 5;
@@ -380,7 +447,7 @@ export function render(state, pack, L) {
     // 短名里的 | 表示换行（每行不超过 4 个字）
     const lines = String(ln.label).split('|');
     const lh = L.fs.lane * 1.2;
-    const top0 = Math.max(y, lanesTop) ; // 泳道上半截被卷走时，名字跟着往下挪
+    const top0 = Math.max(y, lanesTop + (Y(L.famBlocks.find((fb) => fb.idx === ln.famIndex)?.y0 ?? 0) < lanesTop ? L.gapH : 0)); // 泳道上半截被卷走时，名字跟着往下挪
     const cyL = Math.min(Math.max(y + ln.h / 2, top0 + (lines.length * lh) / 2 + 2), y + ln.h - (lines.length * lh) / 2 - 2);
     lines.forEach((t, i) => {
       const yy = cyL + L.fs.lane * 0.36 + (i - (lines.length - 1) / 2) * lh;
@@ -418,9 +485,10 @@ export function render(state, pack, L) {
   // 左上角：焦点段起止年
   const fy0 = Math.round(state.focusStart);
   const fy1 = Math.round(Math.min(yr1, g.full ? state.focusStart + state.focusSpan : ry));
-  out.push(`<rect x="3" y="${top + 3}" width="${nameCol - 6}" height="${axisH - 6}" rx="4" fill="${C.gold}" fill-opacity="0.12" stroke="${C.gold}" stroke-opacity="0.45"/>`);
+  out.push(`<rect x="3" y="${top + 3}" width="${nameCol - 6}" height="${L.tickY - top - 6}" rx="4" fill="${C.gold}" fill-opacity="0.12" stroke="${C.gold}" stroke-opacity="0.45"/>`);
   out.push(text(nameCol / 2, top + row1 - 2, String(fy0), { size: L.fs.axis + 1, fill: C.gold, anchor: 'middle', weight: 700 }));
-  out.push(text(nameCol / 2, top + axisH - 8, `→ ${fy1}`, { size: L.fs.axis, fill: C.gold, anchor: 'middle' }));
+  out.push(text(nameCol / 2, L.tickY - 8, `→ ${fy1}`, { size: L.fs.axis, fill: C.gold, anchor: 'middle' }));
+  out.push(text(nameCol / 2, L.tickY + L.evH / 2 + L.fs.event * 0.36, '事件', { size: L.fs.event, fill: C.text2, anchor: 'middle' }));
   out.push(`<line x1="0" x2="${nameCol}" y1="${top + axisH - 0.5}" y2="${top + axisH - 0.5}" stroke="${C.line}"/>`);
 
   // ---- 图例：问题线 ----
@@ -431,14 +499,21 @@ export function render(state, pack, L) {
     const { chipH, lineH } = L.legend;
     for (const ch of L.legend.chips) {
       const cy = y0 + 4 + ch.line * lineH + chipH / 2;
+      if (ch.kind === 'note') {
+        const opp = ch.style === 'oppose';
+        const col = opp ? '#ff8787' : '#cfd6e0';
+        out.push(`<path d="M${r(ch.x)} ${r(cy)}h16" stroke="${col}" stroke-width="1.5"${opp ? ' stroke-dasharray="4 3"' : ''} marker-end="url(#${opp ? 'ao' : 'ah'})"/>`);
+        out.push(text(ch.x + 20, cy + L.fs.legend * 0.36, ch.text, { size: L.fs.legend, fill: C.text2 }));
+        continue;
+      }
       if (ch.kind === 'set') {
         out.push(text(ch.x, cy + L.fs.legend * 0.36, ch.text, { size: L.fs.legend, fill: C.text2, weight: 600 }));
         continue;
       }
       const on = state.problem === ch.id;
       out.push(`<rect x="${r(ch.x)}" y="${r(cy - chipH / 2)}" width="${r(ch.w)}" height="${chipH}" rx="${chipH / 2}" fill="${on ? ch.color : 'none'}" stroke="${ch.color}" stroke-opacity="${on ? 1 : 0.55}"/>`);
-      out.push(`<circle cx="${r(ch.x + 8)}" cy="${r(cy)}" r="3.5" fill="${on ? C.bg : ch.color}"/>`);
-      out.push(text(ch.x + 14, cy + L.fs.legend * 0.36, ch.text, { size: L.fs.legend, fill: on ? C.bg : C.text, weight: on ? 700 : undefined }));
+      out.push(`<circle cx="${r(ch.x + (L.desktop ? 8 : 6.5))}" cy="${r(cy)}" r="3.5" fill="${on ? C.bg : ch.color}"/>`);
+      out.push(text(ch.x + (L.desktop ? 14 : 11), cy + L.fs.legend * 0.36, ch.text, { size: L.fs.legend, fill: on ? C.bg : C.text, weight: on ? 700 : undefined }));
     }
   }
 

@@ -24,9 +24,3 @@ export function assignRows(persons, { gapYears = 2 } = {}) {
   return { row, rows };
 }
 
-/** 影响线两端取哪一年：被影响者成年后（出生 + 25），影响者那头不晚于其去世 */
-export function influenceYears(from, to) {
-  const yb = Math.min(to.died, Math.max(to.born, to.born + 25));
-  const ya = Math.max(from.born, Math.min(yb, from.died));
-  return [ya, yb];
-}
