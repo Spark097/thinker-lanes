@@ -1,0 +1,60 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { assignRows } from '../web/engine/people.js';
+
+const root = new URL('..', import.meta.url).pathname;
+const packsDir = join(root, 'web/packs');
+const packs = readdirSync(packsDir).map((id) => JSON.parse(readFileSync(join(packsDir, id, 'pack.json'), 'utf8')));
+
+for (const pack of packs) {
+  test(`${pack.id}: 数据互相对得上`, () => {
+    const ids = new Set();
+    const uniq = (id) => {
+      assert.ok(!ids.has(id), `id 重复: ${id}`);
+      ids.add(id);
+    };
+    const fam = new Set(pack.families.map((f) => (uniq(f.id), f.id)));
+    const sch = new Set(pack.schools.map((s) => (uniq(s.id), assert.ok(fam.has(s.family), s.id), s.id)));
+    for (const s of pack.schools) for (const line of s.short.split('|')) assert.ok([...line].length <= 4, `短名每行不超过 4 字: ${s.short}`);
+    const per = new Map();
+    for (const p of pack.persons || []) {
+      uniq(p.id);
+      assert.ok(sch.has(p.school), `${p.id} 泳道不存在`);
+      assert.ok(p.born < p.died, `${p.id} 生卒年`);
+      assert.ok(p.died >= pack.range[0] && p.born <= pack.range[1], `${p.id} 不在范围内`);
+      for (const w of p.works || []) assert.ok(w.year >= p.born + 10 && w.year <= p.died + 2, `${p.id} 著作年份 ${w.title}`);
+      per.set(p.id, p);
+    }
+    for (const e of pack.events || []) {
+      uniq(e.id);
+      assert.ok(!e.near || fam.has(e.near), `${e.id} near`);
+      assert.ok(e.year >= pack.range[0] && e.year <= pack.range[1], `${e.id} 年份`);
+    }
+    const sets = new Set((pack.problemSets || []).map((s) => s.id));
+    for (const q of pack.problems || []) {
+      uniq(q.id);
+      if (sets.size) assert.ok(sets.has(q.set), `${q.id} set`);
+      for (const m of q.members) {
+        const p = per.get(m.person);
+        assert.ok(p, `${q.id} 成员 ${m.person} 不存在`);
+        assert.ok(m.year >= p.born && m.year <= p.died + 2, `${q.id}: ${m.person} ${m.year} 不在生卒年内`);
+      }
+    }
+    for (const f of pack.influences || []) {
+      assert.ok(per.has(f.from) && per.has(f.to), `影响线 ${f.from}→${f.to}`);
+      assert.ok(per.get(f.from).born < per.get(f.to).died, `影响线时间倒置 ${f.from}→${f.to}`);
+    }
+  });
+
+  test(`${pack.id}: 同一行的人生命条不重叠`, () => {
+    const { row } = assignRows(pack.persons || []);
+    const byRow = new Map();
+    for (const p of pack.persons || []) {
+      const k = `${p.school}#${row.get(p.id)}`;
+      for (const q of byRow.get(k) || []) assert.ok(p.died < q.born || q.died < p.born, `${p.id} 与 ${q.id} 重叠`);
+      byRow.set(k, [...(byRow.get(k) || []), p]);
+    }
+  });
+}

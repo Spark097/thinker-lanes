@@ -12,9 +12,10 @@ const packsDir = join(root, 'web/packs');
 const names = new Set();
 for (const id of readdirSync(packsDir)) {
   const pack = JSON.parse(readFileSync(join(packsDir, id, 'pack.json'), 'utf8'));
-  for (const list of [pack.schools, pack.families, pack.periods]) {
+  for (const list of [pack.schools, pack.families, pack.periods, pack.persons, pack.events, pack.problems, pack.problemSets]) {
     for (const it of list || []) {
-      for (const s of [it.name, it.short]) if (s) names.add(s);
+      for (const s of [it.name, it.short, it.full]) if (s) for (const part of String(s).split('|')) names.add(part);
+      for (const wk of it.works || []) names.add(wk.title);
     }
   }
   names.add(pack.name);

@@ -1,31 +1,1851 @@
 {
-  "id": "c19",
-  "name": "漫长的 19 世纪",
-  "range": [1789, 1914],
-  "keyYears": [1815, 1830, 1848, 1859, 1871],
-  "periods": [
-    {"id": "p_frrev", "name": "法国大革命", "short": "法革", "from": 1789, "to": 1799},
-    {"id": "p_nap", "name": "拿破仑时代", "short": "拿破仑", "from": 1799, "to": 1815},
-    {"id": "p_vienna", "name": "维也纳体系", "short": "维也纳", "from": 1815, "to": 1848},
-    {"id": "p_unif", "name": "民族统一战争", "short": "民族统一", "from": 1859, "to": 1871},
-    {"id": "p_imp", "name": "帝国主义时代", "short": "帝国主义", "from": 1871, "to": 1914}
-  ],
-  "families": [
-    {"id": "f_order", "name": "回应革命与秩序", "short": "革命", "order": 1, "verified": false},
-    {"id": "f_class", "name": "回应工业化与阶级", "short": "工业", "order": 2, "verified": false},
-    {"id": "f_nation", "name": "回应民族与统一", "short": "民族", "order": 3, "verified": false},
-    {"id": "f_science", "name": "回应科学与宗教", "short": "科学", "order": 4, "verified": false},
-    {"id": "f_other", "name": "另开一条", "short": "另开", "order": 5, "verified": false}
-  ],
-  "schools": [
-    {"id": "sc_conservative", "name": "保守主义/反革命", "short": "保守主义|反革命", "family": "f_order", "order": 1, "verified": false},
-    {"id": "sc_liberal", "name": "自由主义", "short": "自由主义", "family": "f_order", "order": 2, "verified": false},
-    {"id": "sc_early_socialism", "name": "早期社会主义", "short": "早期|社会主义", "family": "f_class", "order": 1, "verified": false},
-    {"id": "sc_marxism", "name": "马克思主义", "short": "马克思|主义", "family": "f_class", "order": 2, "verified": false},
-    {"id": "sc_anarchism", "name": "无政府主义", "short": "无政府|主义", "family": "f_class", "order": 3, "verified": false},
-    {"id": "sc_nationalism", "name": "民族主义", "short": "民族主义", "family": "f_nation", "order": 1, "verified": false},
-    {"id": "sc_positivism", "name": "实证主义/进化论", "short": "实证主义|进化论", "family": "f_science", "order": 1, "verified": false},
-    {"id": "sc_hegel", "name": "黑格尔及其左派", "short": "黑格尔|左派", "family": "f_science", "order": 2, "verified": false},
-    {"id": "sc_independent", "name": "独立者/反叛", "short": "独立者|反叛", "family": "f_other", "order": 1, "verified": false}
-  ]
+ "id": "c19",
+ "name": "漫长的 19 世纪",
+ "range": [
+  1789,
+  1914
+ ],
+ "keyYears": [
+  1815,
+  1830,
+  1848,
+  1859,
+  1871
+ ],
+ "periods": [
+  {
+   "id": "p_frrev",
+   "name": "法国大革命",
+   "short": "法革",
+   "from": 1789,
+   "to": 1799
+  },
+  {
+   "id": "p_nap",
+   "name": "拿破仑时代",
+   "short": "拿破仑",
+   "from": 1799,
+   "to": 1815
+  },
+  {
+   "id": "p_vienna",
+   "name": "维也纳体系",
+   "short": "维也纳",
+   "from": 1815,
+   "to": 1848
+  },
+  {
+   "id": "p_unif",
+   "name": "民族统一战争",
+   "short": "民族统一",
+   "from": 1859,
+   "to": 1871
+  },
+  {
+   "id": "p_imp",
+   "name": "帝国主义时代",
+   "short": "帝国主义",
+   "from": 1871,
+   "to": 1914
+  }
+ ],
+ "families": [
+  {
+   "id": "f_order",
+   "name": "回应革命与秩序",
+   "short": "革命",
+   "order": 1,
+   "verified": false
+  },
+  {
+   "id": "f_class",
+   "name": "回应工业化与阶级",
+   "short": "工业",
+   "order": 2,
+   "verified": false
+  },
+  {
+   "id": "f_nation",
+   "name": "回应民族与统一",
+   "short": "民族",
+   "order": 3,
+   "verified": false
+  },
+  {
+   "id": "f_science",
+   "name": "回应科学与宗教",
+   "short": "科学",
+   "order": 4,
+   "verified": false
+  },
+  {
+   "id": "f_other",
+   "name": "另开一条",
+   "short": "另开",
+   "order": 5,
+   "verified": false
+  }
+ ],
+ "schools": [
+  {
+   "id": "sc_conservative",
+   "name": "保守主义/反革命",
+   "short": "保守主义|反革命",
+   "family": "f_order",
+   "order": 1,
+   "verified": false
+  },
+  {
+   "id": "sc_liberal",
+   "name": "自由主义",
+   "short": "自由主义",
+   "family": "f_order",
+   "order": 2,
+   "verified": false
+  },
+  {
+   "id": "sc_early_socialism",
+   "name": "早期社会主义",
+   "short": "早期|社会主义",
+   "family": "f_class",
+   "order": 1,
+   "verified": false
+  },
+  {
+   "id": "sc_marxism",
+   "name": "马克思主义",
+   "short": "马克思|主义",
+   "family": "f_class",
+   "order": 2,
+   "verified": false
+  },
+  {
+   "id": "sc_anarchism",
+   "name": "无政府主义",
+   "short": "无政府|主义",
+   "family": "f_class",
+   "order": 3,
+   "verified": false
+  },
+  {
+   "id": "sc_nationalism",
+   "name": "民族主义",
+   "short": "民族主义",
+   "family": "f_nation",
+   "order": 1,
+   "verified": false
+  },
+  {
+   "id": "sc_positivism",
+   "name": "实证主义/进化论",
+   "short": "实证主义|进化论",
+   "family": "f_science",
+   "order": 1,
+   "verified": false
+  },
+  {
+   "id": "sc_hegel",
+   "name": "黑格尔及其左派",
+   "short": "黑格尔|左派",
+   "family": "f_science",
+   "order": 2,
+   "verified": false
+  },
+  {
+   "id": "sc_independent",
+   "name": "独立者/反叛",
+   "short": "独立者|反叛",
+   "family": "f_other",
+   "order": 1,
+   "verified": false
+  }
+ ],
+ "persons": [
+  {
+   "id": "p_burke",
+   "name": "伯克",
+   "full": "埃德蒙·伯克",
+   "school": "sc_conservative",
+   "born": 1729,
+   "died": 1797,
+   "works": [
+    {
+     "title": "法国革命论",
+     "year": 1790
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_maistre",
+   "name": "迈斯特",
+   "full": "约瑟夫·德·迈斯特",
+   "school": "sc_conservative",
+   "born": 1753,
+   "died": 1821,
+   "works": [
+    {
+     "title": "论法国",
+     "year": 1796
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_bonald",
+   "name": "博纳尔",
+   "full": "路易·德·博纳尔",
+   "school": "sc_conservative",
+   "born": 1754,
+   "died": 1840,
+   "works": [
+    {
+     "title": "政治与宗教权力理论",
+     "year": 1796
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_chateaubriand",
+   "name": "夏多布里昂",
+   "full": "弗朗索瓦-勒内·德·夏多布里昂",
+   "school": "sc_conservative",
+   "born": 1768,
+   "died": 1848,
+   "works": [
+    {
+     "title": "基督教真谛",
+     "year": 1802
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_carlyle",
+   "name": "卡莱尔",
+   "full": "托马斯·卡莱尔",
+   "school": "sc_conservative",
+   "born": 1795,
+   "died": 1881,
+   "works": [
+    {
+     "title": "过去与现在",
+     "year": 1843
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_donoso",
+   "name": "多诺索",
+   "full": "胡安·多诺索·科尔特斯",
+   "school": "sc_conservative",
+   "born": 1809,
+   "died": 1853,
+   "works": [
+    {
+     "title": "论天主教、自由主义与社会主义",
+     "year": 1851
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_bentham",
+   "name": "边沁",
+   "full": "杰里米·边沁",
+   "school": "sc_liberal",
+   "born": 1748,
+   "died": 1832,
+   "works": [
+    {
+     "title": "道德与立法原理导论",
+     "year": 1789
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_humboldt",
+   "name": "洪堡",
+   "full": "威廉·冯·洪堡",
+   "school": "sc_liberal",
+   "born": 1767,
+   "died": 1835,
+   "works": [
+    {
+     "title": "论国家作用的界限",
+     "year": 1792
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_constant",
+   "name": "贡斯当",
+   "full": "邦雅曼·贡斯当",
+   "school": "sc_liberal",
+   "born": 1767,
+   "died": 1830,
+   "works": [
+    {
+     "title": "古代人的自由与现代人的自由",
+     "year": 1819
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_guizot",
+   "name": "基佐",
+   "full": "弗朗索瓦·基佐",
+   "school": "sc_liberal",
+   "born": 1787,
+   "died": 1874,
+   "works": [
+    {
+     "title": "欧洲文明史",
+     "year": 1828
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_tocqueville",
+   "name": "托克维尔",
+   "full": "阿列克西·德·托克维尔",
+   "school": "sc_liberal",
+   "born": 1805,
+   "died": 1859,
+   "works": [
+    {
+     "title": "论美国的民主",
+     "year": 1835
+    },
+    {
+     "title": "旧制度与大革命",
+     "year": 1856
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_mill",
+   "name": "密尔",
+   "full": "约翰·斯图亚特·密尔",
+   "school": "sc_liberal",
+   "born": 1806,
+   "died": 1873,
+   "works": [
+    {
+     "title": "政治经济学原理",
+     "year": 1848
+    },
+    {
+     "title": "论自由",
+     "year": 1859
+    },
+    {
+     "title": "功利主义",
+     "year": 1863
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_green",
+   "name": "格林",
+   "full": "托马斯·希尔·格林",
+   "school": "sc_liberal",
+   "born": 1836,
+   "died": 1882,
+   "works": [
+    {
+     "title": "伦理学导论",
+     "year": 1883
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_saintsimon",
+   "name": "圣西门",
+   "full": "克劳德-亨利·德·圣西门",
+   "school": "sc_early_socialism",
+   "born": 1760,
+   "died": 1825,
+   "works": [
+    {
+     "title": "新基督教",
+     "year": 1825
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_owen",
+   "name": "欧文",
+   "full": "罗伯特·欧文",
+   "school": "sc_early_socialism",
+   "born": 1771,
+   "died": 1858,
+   "works": [
+    {
+     "title": "新社会观",
+     "year": 1813
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_fourier",
+   "name": "傅立叶",
+   "full": "夏尔·傅立叶",
+   "school": "sc_early_socialism",
+   "born": 1772,
+   "died": 1837,
+   "works": [
+    {
+     "title": "四种运动论",
+     "year": 1808
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_cabet",
+   "name": "卡贝",
+   "full": "埃蒂耶纳·卡贝",
+   "school": "sc_early_socialism",
+   "born": 1788,
+   "died": 1856,
+   "works": [
+    {
+     "title": "伊加利亚旅行记",
+     "year": 1840
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_leroux",
+   "name": "勒鲁",
+   "full": "皮埃尔·勒鲁",
+   "school": "sc_early_socialism",
+   "born": 1797,
+   "died": 1871,
+   "works": [
+    {
+     "title": "论人道",
+     "year": 1840
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_weitling",
+   "name": "魏特林",
+   "full": "威廉·魏特林",
+   "school": "sc_early_socialism",
+   "born": 1808,
+   "died": 1871,
+   "works": [
+    {
+     "title": "和谐与自由的保证",
+     "year": 1842
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_blanc",
+   "name": "勃朗",
+   "full": "路易·勃朗",
+   "school": "sc_early_socialism",
+   "born": 1811,
+   "died": 1882,
+   "works": [
+    {
+     "title": "劳动组织",
+     "year": 1839
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_marx",
+   "name": "马克思",
+   "full": "卡尔·马克思",
+   "school": "sc_marxism",
+   "born": 1818,
+   "died": 1883,
+   "works": [
+    {
+     "title": "共产党宣言",
+     "year": 1848
+    },
+    {
+     "title": "资本论",
+     "year": 1867
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_engels",
+   "name": "恩格斯",
+   "full": "弗里德里希·恩格斯",
+   "school": "sc_marxism",
+   "born": 1820,
+   "died": 1895,
+   "works": [
+    {
+     "title": "英国工人阶级状况",
+     "year": 1845
+    },
+    {
+     "title": "反杜林论",
+     "year": 1878
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_bebel",
+   "name": "倍倍尔",
+   "full": "奥古斯特·倍倍尔",
+   "school": "sc_marxism",
+   "born": 1840,
+   "died": 1913,
+   "works": [
+    {
+     "title": "妇女与社会主义",
+     "year": 1879
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_bernstein",
+   "name": "伯恩施坦",
+   "full": "爱德华·伯恩施坦",
+   "school": "sc_marxism",
+   "born": 1850,
+   "died": 1932,
+   "works": [
+    {
+     "title": "社会主义的前提和社会民主党的任务",
+     "year": 1899
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_kautsky",
+   "name": "考茨基",
+   "full": "卡尔·考茨基",
+   "school": "sc_marxism",
+   "born": 1854,
+   "died": 1938,
+   "works": [
+    {
+     "title": "爱尔福特纲领",
+     "year": 1891
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_plekhanov",
+   "name": "普列汉诺夫",
+   "full": "格奥尔基·普列汉诺夫",
+   "school": "sc_marxism",
+   "born": 1856,
+   "died": 1918,
+   "works": [
+    {
+     "title": "论一元论历史观之发展",
+     "year": 1895
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_lenin",
+   "name": "列宁",
+   "full": "弗拉基米尔·列宁",
+   "school": "sc_marxism",
+   "born": 1870,
+   "died": 1924,
+   "works": [
+    {
+     "title": "怎么办？",
+     "year": 1902
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_luxemburg",
+   "name": "卢森堡",
+   "full": "罗莎·卢森堡",
+   "school": "sc_marxism",
+   "born": 1871,
+   "died": 1919,
+   "works": [
+    {
+     "title": "社会改良还是社会革命",
+     "year": 1899
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_godwin",
+   "name": "葛德文",
+   "full": "威廉·葛德文",
+   "school": "sc_anarchism",
+   "born": 1756,
+   "died": 1836,
+   "works": [
+    {
+     "title": "政治正义论",
+     "year": 1793
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_proudhon",
+   "name": "蒲鲁东",
+   "full": "皮埃尔-约瑟夫·蒲鲁东",
+   "school": "sc_anarchism",
+   "born": 1809,
+   "died": 1865,
+   "works": [
+    {
+     "title": "什么是所有权",
+     "year": 1840
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_bakunin",
+   "name": "巴枯宁",
+   "full": "米哈伊尔·巴枯宁",
+   "school": "sc_anarchism",
+   "born": 1814,
+   "died": 1876,
+   "works": [
+    {
+     "title": "国家制度与无政府状态",
+     "year": 1873
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_kropotkin",
+   "name": "克鲁泡特金",
+   "full": "彼得·克鲁泡特金",
+   "school": "sc_anarchism",
+   "born": 1842,
+   "died": 1921,
+   "works": [
+    {
+     "title": "互助论",
+     "year": 1902
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_malatesta",
+   "name": "马拉泰斯塔",
+   "full": "埃里科·马拉泰斯塔",
+   "school": "sc_anarchism",
+   "born": 1853,
+   "died": 1932,
+   "works": [
+    {
+     "title": "无政府",
+     "year": 1891
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_fichte",
+   "name": "费希特",
+   "full": "约翰·戈特利布·费希特",
+   "school": "sc_nationalism",
+   "born": 1762,
+   "died": 1814,
+   "works": [
+    {
+     "title": "对德意志民族的演讲",
+     "year": 1808
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_list",
+   "name": "李斯特",
+   "full": "弗里德里希·李斯特",
+   "school": "sc_nationalism",
+   "born": 1789,
+   "died": 1846,
+   "works": [
+    {
+     "title": "政治经济学的国民体系",
+     "year": 1841
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_mickiewicz",
+   "name": "密茨凯维奇",
+   "full": "亚当·密茨凯维奇",
+   "school": "sc_nationalism",
+   "born": 1798,
+   "died": 1855,
+   "works": [
+    {
+     "title": "先人祭（第三部）",
+     "year": 1832
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_mazzini",
+   "name": "马志尼",
+   "full": "朱塞佩·马志尼",
+   "school": "sc_nationalism",
+   "born": 1805,
+   "died": 1872,
+   "works": [
+    {
+     "title": "人的义务",
+     "year": 1860
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_renan",
+   "name": "勒南",
+   "full": "欧内斯特·勒南",
+   "school": "sc_nationalism",
+   "born": 1823,
+   "died": 1892,
+   "works": [
+    {
+     "title": "耶稣传",
+     "year": 1863
+    },
+    {
+     "title": "何谓民族",
+     "year": 1882
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_treitschke",
+   "name": "特赖奇克",
+   "full": "海因里希·冯·特赖奇克",
+   "school": "sc_nationalism",
+   "born": 1834,
+   "died": 1896,
+   "works": [
+    {
+     "title": "十九世纪德国史",
+     "year": 1879
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_herzl",
+   "name": "赫茨尔",
+   "full": "西奥多·赫茨尔",
+   "school": "sc_nationalism",
+   "born": 1860,
+   "died": 1904,
+   "works": [
+    {
+     "title": "犹太国",
+     "year": 1896
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_lamarck",
+   "name": "拉马克",
+   "full": "让-巴蒂斯特·拉马克",
+   "school": "sc_positivism",
+   "born": 1744,
+   "died": 1829,
+   "works": [
+    {
+     "title": "动物哲学",
+     "year": 1809
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_comte",
+   "name": "孔德",
+   "full": "奥古斯特·孔德",
+   "school": "sc_positivism",
+   "born": 1798,
+   "died": 1857,
+   "works": [
+    {
+     "title": "实证哲学教程",
+     "year": 1830
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_darwin",
+   "name": "达尔文",
+   "full": "查尔斯·达尔文",
+   "school": "sc_positivism",
+   "born": 1809,
+   "died": 1882,
+   "works": [
+    {
+     "title": "物种起源",
+     "year": 1859
+    },
+    {
+     "title": "人类的由来",
+     "year": 1871
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_spencer",
+   "name": "斯宾塞",
+   "full": "赫伯特·斯宾塞",
+   "school": "sc_positivism",
+   "born": 1820,
+   "died": 1903,
+   "works": [
+    {
+     "title": "社会静力学",
+     "year": 1851
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_huxley",
+   "name": "赫胥黎",
+   "full": "托马斯·亨利·赫胥黎",
+   "school": "sc_positivism",
+   "born": 1825,
+   "died": 1895,
+   "works": [
+    {
+     "title": "进化论与伦理学",
+     "year": 1893
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_taine",
+   "name": "泰纳",
+   "full": "伊波利特·泰纳",
+   "school": "sc_positivism",
+   "born": 1828,
+   "died": 1893,
+   "works": [
+    {
+     "title": "英国文学史",
+     "year": 1863
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_haeckel",
+   "name": "海克尔",
+   "full": "恩斯特·海克尔",
+   "school": "sc_positivism",
+   "born": 1834,
+   "died": 1919,
+   "works": [
+    {
+     "title": "宇宙之谜",
+     "year": 1899
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_durkheim",
+   "name": "涂尔干",
+   "full": "埃米尔·涂尔干",
+   "school": "sc_positivism",
+   "born": 1858,
+   "died": 1917,
+   "works": [
+    {
+     "title": "社会分工论",
+     "year": 1893
+    },
+    {
+     "title": "自杀论",
+     "year": 1897
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_hegel",
+   "name": "黑格尔",
+   "full": "格奥尔格·威廉·弗里德里希·黑格尔",
+   "school": "sc_hegel",
+   "born": 1770,
+   "died": 1831,
+   "works": [
+    {
+     "title": "精神现象学",
+     "year": 1807
+    },
+    {
+     "title": "法哲学原理",
+     "year": 1820
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_ruge",
+   "name": "卢格",
+   "full": "阿诺尔德·卢格",
+   "school": "sc_hegel",
+   "born": 1802,
+   "died": 1880,
+   "works": [],
+   "verified": false
+  },
+  {
+   "id": "p_feuerbach",
+   "name": "费尔巴哈",
+   "full": "路德维希·费尔巴哈",
+   "school": "sc_hegel",
+   "born": 1804,
+   "died": 1872,
+   "works": [
+    {
+     "title": "基督教的本质",
+     "year": 1841
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_stirner",
+   "name": "施蒂纳",
+   "full": "麦克斯·施蒂纳",
+   "school": "sc_hegel",
+   "born": 1806,
+   "died": 1856,
+   "works": [
+    {
+     "title": "唯一者及其所有物",
+     "year": 1844
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_strauss",
+   "name": "施特劳斯",
+   "full": "大卫·弗里德里希·施特劳斯",
+   "school": "sc_hegel",
+   "born": 1808,
+   "died": 1874,
+   "works": [
+    {
+     "title": "耶稣传",
+     "year": 1835
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_bauer",
+   "name": "鲍威尔",
+   "full": "布鲁诺·鲍威尔",
+   "school": "sc_hegel",
+   "born": 1809,
+   "died": 1882,
+   "works": [
+    {
+     "title": "对观福音作者批判",
+     "year": 1841
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_hess",
+   "name": "赫斯",
+   "full": "莫泽斯·赫斯",
+   "school": "sc_hegel",
+   "born": 1812,
+   "died": 1875,
+   "works": [
+    {
+     "title": "罗马与耶路撒冷",
+     "year": 1862
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_schopenhauer",
+   "name": "叔本华",
+   "full": "阿图尔·叔本华",
+   "school": "sc_independent",
+   "born": 1788,
+   "died": 1860,
+   "works": [
+    {
+     "title": "作为意志和表象的世界",
+     "year": 1818
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_emerson",
+   "name": "爱默生",
+   "full": "拉尔夫·沃尔多·爱默生",
+   "school": "sc_independent",
+   "born": 1803,
+   "died": 1882,
+   "works": [
+    {
+     "title": "论自然",
+     "year": 1836
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_kierkegaard",
+   "name": "克尔凯郭尔",
+   "full": "索伦·克尔凯郭尔",
+   "school": "sc_independent",
+   "born": 1813,
+   "died": 1855,
+   "works": [
+    {
+     "title": "非此即彼",
+     "year": 1843
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_thoreau",
+   "name": "梭罗",
+   "full": "亨利·戴维·梭罗",
+   "school": "sc_independent",
+   "born": 1817,
+   "died": 1862,
+   "works": [
+    {
+     "title": "瓦尔登湖",
+     "year": 1854
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_baudelaire",
+   "name": "波德莱尔",
+   "full": "夏尔·波德莱尔",
+   "school": "sc_independent",
+   "born": 1821,
+   "died": 1867,
+   "works": [
+    {
+     "title": "恶之花",
+     "year": 1857
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_dostoevsky",
+   "name": "陀思妥耶夫斯基",
+   "full": "费奥多尔·陀思妥耶夫斯基",
+   "school": "sc_independent",
+   "born": 1821,
+   "died": 1881,
+   "works": [
+    {
+     "title": "地下室手记",
+     "year": 1864
+    },
+    {
+     "title": "卡拉马佐夫兄弟",
+     "year": 1880
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_tolstoy",
+   "name": "托尔斯泰",
+   "full": "列夫·托尔斯泰",
+   "school": "sc_independent",
+   "born": 1828,
+   "died": 1910,
+   "works": [
+    {
+     "title": "战争与和平",
+     "year": 1869
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_nietzsche",
+   "name": "尼采",
+   "full": "弗里德里希·尼采",
+   "school": "sc_independent",
+   "born": 1844,
+   "died": 1900,
+   "works": [
+    {
+     "title": "悲剧的诞生",
+     "year": 1872
+    },
+    {
+     "title": "查拉图斯特拉如是说",
+     "year": 1883
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_freud",
+   "name": "弗洛伊德",
+   "full": "西格蒙德·弗洛伊德",
+   "school": "sc_independent",
+   "born": 1856,
+   "died": 1939,
+   "works": [
+    {
+     "title": "梦的解析",
+     "year": 1899
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_simmel",
+   "name": "齐美尔",
+   "full": "格奥尔格·齐美尔",
+   "school": "sc_independent",
+   "born": 1858,
+   "died": 1918,
+   "works": [
+    {
+     "title": "货币哲学",
+     "year": 1900
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_weber",
+   "name": "韦伯",
+   "full": "马克斯·韦伯",
+   "school": "sc_independent",
+   "born": 1864,
+   "died": 1920,
+   "works": [
+    {
+     "title": "新教伦理与资本主义精神",
+     "year": 1905
+    }
+   ],
+   "verified": false
+  }
+ ],
+ "events": [
+  {
+   "id": "e_bastille",
+   "name": "攻占巴士底狱",
+   "year": 1789,
+   "near": "f_order",
+   "verified": false
+  },
+  {
+   "id": "e_terror",
+   "name": "雅各宾专政",
+   "year": 1793,
+   "near": "f_order",
+   "verified": false
+  },
+  {
+   "id": "e_empire",
+   "name": "拿破仑称帝",
+   "year": 1804,
+   "near": "f_nation",
+   "verified": false
+  },
+  {
+   "id": "e_peterloo",
+   "name": "彼得卢屠杀",
+   "year": 1819,
+   "near": "f_class",
+   "verified": false
+  },
+  {
+   "id": "e_decembrist",
+   "name": "十二月党人起义",
+   "year": 1825,
+   "near": "f_other",
+   "verified": false
+  },
+  {
+   "id": "e_reform",
+   "name": "英国议会改革",
+   "year": 1832,
+   "near": "f_order",
+   "verified": false
+  },
+  {
+   "id": "e_chartism",
+   "name": "宪章运动",
+   "year": 1838,
+   "near": "f_class",
+   "verified": false
+  },
+  {
+   "id": "e_famine",
+   "name": "爱尔兰大饥荒",
+   "year": 1845,
+   "near": "f_nation",
+   "verified": false
+  },
+  {
+   "id": "e_expo",
+   "name": "伦敦万国博览会",
+   "year": 1851,
+   "near": "f_science",
+   "verified": false
+  },
+  {
+   "id": "e_crimea",
+   "name": "克里米亚战争",
+   "year": 1853,
+   "near": "f_nation",
+   "verified": false
+  },
+  {
+   "id": "e_serf",
+   "name": "俄国废除农奴制",
+   "year": 1861,
+   "near": "f_other",
+   "verified": false
+  },
+  {
+   "id": "e_usciv",
+   "name": "美国内战",
+   "year": 1861,
+   "near": "f_order",
+   "verified": false
+  },
+  {
+   "id": "e_first",
+   "name": "第一国际",
+   "year": 1864,
+   "near": "f_class",
+   "verified": false
+  },
+  {
+   "id": "e_fpwar",
+   "name": "普法战争",
+   "year": 1870,
+   "near": "f_nation",
+   "verified": false
+  },
+  {
+   "id": "e_second",
+   "name": "第二国际",
+   "year": 1889,
+   "near": "f_class",
+   "verified": false
+  },
+  {
+   "id": "e_dreyfus",
+   "name": "德雷福斯事件",
+   "year": 1894,
+   "near": "f_nation",
+   "verified": false
+  },
+  {
+   "id": "e_rus1905",
+   "name": "俄国 1905 年革命",
+   "year": 1905,
+   "near": "f_class",
+   "verified": false
+  },
+  {
+   "id": "e_ww1",
+   "name": "第一次世界大战",
+   "year": 1914,
+   "near": "f_order",
+   "verified": false
+  }
+ ],
+ "problemSets": [
+  {
+   "id": "common",
+   "name": "通说"
+  },
+  {
+   "id": "lhc",
+   "name": "李厚辰"
+  }
+ ],
+ "problems": [
+  {
+   "id": "q_social",
+   "name": "社会问题（劳工与贫困）",
+   "short": "社会问题",
+   "set": "common",
+   "verified": false,
+   "members": [
+    {
+     "person": "p_fourier",
+     "year": 1808
+    },
+    {
+     "person": "p_owen",
+     "year": 1813
+    },
+    {
+     "person": "p_saintsimon",
+     "year": 1825
+    },
+    {
+     "person": "p_blanc",
+     "year": 1839
+    },
+    {
+     "person": "p_proudhon",
+     "year": 1840
+    },
+    {
+     "person": "p_marx",
+     "year": 1848
+    },
+    {
+     "person": "p_mill",
+     "year": 1848
+    },
+    {
+     "person": "p_bakunin",
+     "year": 1873
+    },
+    {
+     "person": "p_bernstein",
+     "year": 1899
+    },
+    {
+     "person": "p_kropotkin",
+     "year": 1902
+    }
+   ]
+  },
+  {
+   "id": "q_nation",
+   "name": "民族与国家",
+   "short": "民族国家",
+   "set": "common",
+   "verified": false,
+   "members": [
+    {
+     "person": "p_fichte",
+     "year": 1808
+    },
+    {
+     "person": "p_mickiewicz",
+     "year": 1832
+    },
+    {
+     "person": "p_list",
+     "year": 1841
+    },
+    {
+     "person": "p_mazzini",
+     "year": 1860
+    },
+    {
+     "person": "p_treitschke",
+     "year": 1879
+    },
+    {
+     "person": "p_renan",
+     "year": 1882
+    },
+    {
+     "person": "p_herzl",
+     "year": 1896
+    }
+   ]
+  },
+  {
+   "id": "q_faith",
+   "name": "科学与信仰",
+   "short": "科学信仰",
+   "set": "common",
+   "verified": false,
+   "members": [
+    {
+     "person": "p_comte",
+     "year": 1830
+    },
+    {
+     "person": "p_strauss",
+     "year": 1835
+    },
+    {
+     "person": "p_feuerbach",
+     "year": 1841
+    },
+    {
+     "person": "p_kierkegaard",
+     "year": 1843
+    },
+    {
+     "person": "p_darwin",
+     "year": 1859
+    },
+    {
+     "person": "p_renan",
+     "year": 1863
+    },
+    {
+     "person": "p_nietzsche",
+     "year": 1883
+    },
+    {
+     "person": "p_huxley",
+     "year": 1893
+    },
+    {
+     "person": "p_haeckel",
+     "year": 1899
+    }
+   ]
+  },
+  {
+   "id": "q_liberty",
+   "name": "自由与权威",
+   "short": "自由权威",
+   "set": "common",
+   "verified": false,
+   "members": [
+    {
+     "person": "p_burke",
+     "year": 1790
+    },
+    {
+     "person": "p_maistre",
+     "year": 1796
+    },
+    {
+     "person": "p_constant",
+     "year": 1819
+    },
+    {
+     "person": "p_tocqueville",
+     "year": 1835
+    },
+    {
+     "person": "p_donoso",
+     "year": 1851
+    },
+    {
+     "person": "p_mill",
+     "year": 1859
+    }
+   ]
+  },
+  {
+   "id": "q_history",
+   "name": "历史与进步",
+   "short": "历史进步",
+   "set": "common",
+   "verified": false,
+   "members": [
+    {
+     "person": "p_hegel",
+     "year": 1807
+    },
+    {
+     "person": "p_comte",
+     "year": 1830
+    },
+    {
+     "person": "p_spencer",
+     "year": 1851
+    },
+    {
+     "person": "p_darwin",
+     "year": 1859
+    },
+    {
+     "person": "p_marx",
+     "year": 1867
+    },
+    {
+     "person": "p_nietzsche",
+     "year": 1874
+    }
+   ]
+  },
+  {
+   "id": "l_utopia",
+   "name": "乌托邦的衰落",
+   "short": "乌托邦衰落",
+   "set": "lhc",
+   "verified": false,
+   "members": [
+    {
+     "person": "p_fourier",
+     "year": 1808
+    },
+    {
+     "person": "p_owen",
+     "year": 1813
+    },
+    {
+     "person": "p_saintsimon",
+     "year": 1825
+    },
+    {
+     "person": "p_cabet",
+     "year": 1840
+    },
+    {
+     "person": "p_marx",
+     "year": 1848
+    },
+    {
+     "person": "p_dostoevsky",
+     "year": 1864
+    },
+    {
+     "person": "p_bernstein",
+     "year": 1899
+    }
+   ]
+  },
+  {
+   "id": "l_individual",
+   "name": "个人与大型社会",
+   "short": "个人与社会",
+   "set": "lhc",
+   "verified": false,
+   "members": [
+    {
+     "person": "p_tocqueville",
+     "year": 1835
+    },
+    {
+     "person": "p_kierkegaard",
+     "year": 1843
+    },
+    {
+     "person": "p_stirner",
+     "year": 1844
+    },
+    {
+     "person": "p_mill",
+     "year": 1859
+    },
+    {
+     "person": "p_nietzsche",
+     "year": 1883
+    },
+    {
+     "person": "p_durkheim",
+     "year": 1897
+    },
+    {
+     "person": "p_simmel",
+     "year": 1900
+    }
+   ]
+  },
+  {
+   "id": "l_civil",
+   "name": "市民社会与劳动",
+   "short": "市民社会",
+   "set": "lhc",
+   "verified": false,
+   "members": [
+    {
+     "person": "p_hegel",
+     "year": 1820
+    },
+    {
+     "person": "p_blanc",
+     "year": 1839
+    },
+    {
+     "person": "p_proudhon",
+     "year": 1840
+    },
+    {
+     "person": "p_marx",
+     "year": 1867
+    },
+    {
+     "person": "p_durkheim",
+     "year": 1893
+    },
+    {
+     "person": "p_weber",
+     "year": 1905
+    }
+   ]
+  },
+  {
+   "id": "l_disenchant",
+   "name": "去魅",
+   "short": "去魅",
+   "set": "lhc",
+   "verified": false,
+   "members": [
+    {
+     "person": "p_strauss",
+     "year": 1835
+    },
+    {
+     "person": "p_feuerbach",
+     "year": 1841
+    },
+    {
+     "person": "p_darwin",
+     "year": 1859
+    },
+    {
+     "person": "p_nietzsche",
+     "year": 1883
+    },
+    {
+     "person": "p_weber",
+     "year": 1905
+    }
+   ]
+  },
+  {
+   "id": "l_rational",
+   "name": "理性化",
+   "short": "理性化",
+   "set": "lhc",
+   "verified": false,
+   "members": [
+    {
+     "person": "p_bentham",
+     "year": 1789
+    },
+    {
+     "person": "p_comte",
+     "year": 1830
+    },
+    {
+     "person": "p_spencer",
+     "year": 1851
+    },
+    {
+     "person": "p_simmel",
+     "year": 1900
+    },
+    {
+     "person": "p_weber",
+     "year": 1905
+    }
+   ]
+  },
+  {
+   "id": "l_style",
+   "name": "文化风格",
+   "short": "文化风格",
+   "set": "lhc",
+   "verified": false,
+   "members": [
+    {
+     "person": "p_chateaubriand",
+     "year": 1802
+    },
+    {
+     "person": "p_carlyle",
+     "year": 1843
+    },
+    {
+     "person": "p_baudelaire",
+     "year": 1857
+    },
+    {
+     "person": "p_taine",
+     "year": 1863
+    },
+    {
+     "person": "p_tolstoy",
+     "year": 1869
+    },
+    {
+     "person": "p_nietzsche",
+     "year": 1872
+    }
+   ]
+  }
+ ],
+ "influences": [
+  {
+   "from": "p_fichte",
+   "to": "p_hegel",
+   "verified": false
+  },
+  {
+   "from": "p_hegel",
+   "to": "p_strauss",
+   "verified": false
+  },
+  {
+   "from": "p_hegel",
+   "to": "p_feuerbach",
+   "verified": false
+  },
+  {
+   "from": "p_hegel",
+   "to": "p_stirner",
+   "verified": false
+  },
+  {
+   "from": "p_hegel",
+   "to": "p_marx",
+   "verified": false
+  },
+  {
+   "from": "p_feuerbach",
+   "to": "p_marx",
+   "verified": false
+  },
+  {
+   "from": "p_saintsimon",
+   "to": "p_comte",
+   "verified": false
+  },
+  {
+   "from": "p_comte",
+   "to": "p_mill",
+   "verified": false
+  },
+  {
+   "from": "p_bentham",
+   "to": "p_mill",
+   "verified": false
+  },
+  {
+   "from": "p_tocqueville",
+   "to": "p_mill",
+   "verified": false
+  },
+  {
+   "from": "p_proudhon",
+   "to": "p_bakunin",
+   "verified": false
+  },
+  {
+   "from": "p_bakunin",
+   "to": "p_kropotkin",
+   "verified": false
+  },
+  {
+   "from": "p_marx",
+   "to": "p_kautsky",
+   "verified": false
+  },
+  {
+   "from": "p_marx",
+   "to": "p_plekhanov",
+   "verified": false
+  },
+  {
+   "from": "p_plekhanov",
+   "to": "p_lenin",
+   "verified": false
+  },
+  {
+   "from": "p_engels",
+   "to": "p_bernstein",
+   "verified": false
+  },
+  {
+   "from": "p_darwin",
+   "to": "p_huxley",
+   "verified": false
+  },
+  {
+   "from": "p_darwin",
+   "to": "p_haeckel",
+   "verified": false
+  },
+  {
+   "from": "p_schopenhauer",
+   "to": "p_nietzsche",
+   "verified": false
+  },
+  {
+   "from": "p_emerson",
+   "to": "p_thoreau",
+   "verified": false
+  },
+  {
+   "from": "p_emerson",
+   "to": "p_nietzsche",
+   "verified": false
+  },
+  {
+   "from": "p_comte",
+   "to": "p_durkheim",
+   "verified": false
+  },
+  {
+   "from": "p_nietzsche",
+   "to": "p_weber",
+   "verified": false
+  },
+  {
+   "from": "p_marx",
+   "to": "p_weber",
+   "verified": false
+  }
+ ]
 }

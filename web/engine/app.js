@@ -1,6 +1,6 @@
 // 组装：读数据包 → 版面 → 画 → 接手势。
 import { layout } from './layout.js';
-import { render, timeParams } from './render.js';
+import { render, timeParams, hitTest } from './render.js';
 import { pan, zoom, clampFocus, clampSpan, DEFAULTS } from './timeline.js';
 import { attachGestures } from './gestures.js';
 
@@ -10,22 +10,36 @@ export async function start(svg, packUrl) {
   let state = {
     focusStart: Number(q.get('start')) || pack.range[0],
     focusSpan: clampSpan(Number(q.get('span')) || DEFAULTS.focusSpan),
+    problem: q.get('problem') || null,
+  };
+  const view = {
+    folded: new Set((q.get('fold') || '').split(',').filter(Boolean)),
+    scrollY: Number(q.get('scroll')) || 0,
   };
   let L;
   let raf = 0;
   document.title = pack.name;
 
-  const P = () => timeParams(state, pack, L);
-  const apply = (np) => {
-    state = { ...state, focusStart: np.focusStart, focusSpan: np.focusSpan };
-    schedule();
+  const relayout = () => {
+    L = layout(window.innerWidth, window.innerHeight, pack, { ...view, problem: state.problem });
+    view.scrollY = L.scrollY;
   };
+  const P = () => timeParams(state, pack, L);
   const draw = () => {
     raf = 0;
+    relayout();
     svg.innerHTML = render(state, pack, L);
   };
   const schedule = () => {
     if (!raf) raf = requestAnimationFrame(draw);
+  };
+  const apply = (np) => {
+    state = { ...state, focusStart: np.focusStart, focusSpan: np.focusSpan };
+    schedule();
+  };
+  const scrollBy = (dy) => {
+    view.scrollY = Math.min(L.maxScroll, Math.max(0, view.scrollY + dy));
+    schedule();
   };
   const resize = () => {
     const w = window.innerWidth;
@@ -33,7 +47,7 @@ export async function start(svg, packUrl) {
     svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
     svg.setAttribute('width', w);
     svg.setAttribute('height', h);
-    L = layout(w, h, pack);
+    relayout();
     state = { ...state, focusStart: clampFocus(P()).focusStart };
     draw();
   };
@@ -43,14 +57,36 @@ export async function start(svg, packUrl) {
 
   attachGestures(svg, {
     onPan: (dx) => apply(pan(P(), dx)),
+    onScroll: scrollBy,
     onZoom: (x, factor) => apply(zoom(P(), x, state.focusSpan * factor)),
+    onTap: (x, y) => {
+      const hit = hitTest(x, y, pack, L);
+      if (!hit) return;
+      if (hit.kind === 'problem') {
+        state = { ...state, problem: state.problem === hit.id ? null : hit.id };
+        view.scrollY = 0; // 换了视图，从顶上看起
+      }
+      if (hit.kind === 'family') {
+        if (view.folded.has(hit.id)) view.folded.delete(hit.id);
+        else view.folded.add(hit.id);
+      }
+      schedule();
+    },
+    onWheel: (dx, dy, ctrl, x, shift) => {
+      if (ctrl) return apply(zoom(P(), x, state.focusSpan * Math.exp(dy * 0.01)));
+      const horizontal = shift || Math.abs(dx) > Math.abs(dy);
+      if (horizontal) return apply(pan(P(), -(shift ? dy || dx : dx)));
+      // 纵向滚轮：能滚泳道就滚泳道，否则当平移
+      if (L.maxScroll > 0) scrollBy(dy);
+      else apply(pan(P(), -dy));
+    },
   });
 
   // 给测试用
   window.__tl = {
     pack,
     get state() {
-      return { ...state };
+      return { ...state, scrollY: view.scrollY, folded: [...view.folded] };
     },
     get layout() {
       return L;
