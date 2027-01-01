@@ -2601,7 +2601,7 @@
    ],
    "replies": [
     {
-     "idea": "i_carlyle",
+     "idea": "i_carlyle2",
      "kind": "oppose"
     }
    ],
@@ -2851,7 +2851,7 @@
   {
    "id": "i_hegel3",
    "person": "p_hegel",
-   "year": 1820,
+   "year": 1817,
    "text": "伦理生活是好的第二自然",
    "problems": [
     "q_second"
@@ -2871,8 +2871,8 @@
   {
    "id": "i_marx4",
    "person": "p_marx",
-   "year": 1867,
-   "text": "商品拜物教把关系变成物",
+   "year": 1844,
+   "text": "异化劳动让人与自身分离",
    "problems": [
     "q_second"
    ],
@@ -2897,6 +2897,158 @@
      "idea": "i_herder",
      "kind": "inherit"
     }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_nietzsche3",
+   "person": "p_nietzsche",
+   "year": 1887,
+   "text": "道德出于弱者的怨恨",
+   "problems": [
+    "l_individual"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_mill3",
+   "person": "p_mill",
+   "year": 1863,
+   "text": "快乐也有高下之分",
+   "problems": [
+    "l_rational"
+   ],
+   "replies": [
+    {
+     "idea": "i_bentham",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_comte2",
+   "person": "p_comte",
+   "year": 1851,
+   "text": "要建立人道教",
+   "problems": [
+    "q_faith"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_darwin2",
+   "person": "p_darwin",
+   "year": 1871,
+   "text": "人也由动物演化而来",
+   "problems": [
+    "q_faith"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_kierkegaard2",
+   "person": "p_kierkegaard",
+   "year": 1846,
+   "text": "群众就是不真实",
+   "problems": [
+    "l_individual"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_tolstoy2",
+   "person": "p_tolstoy",
+   "year": 1894,
+   "text": "上帝之国在你心中",
+   "problems": [
+    "q_faith"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_schopenhauer2",
+   "person": "p_schopenhauer",
+   "year": 1851,
+   "text": "人生在痛苦和无聊间摆动",
+   "problems": [
+    "l_disenchant"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_feuerbach2",
+   "person": "p_feuerbach",
+   "year": 1843,
+   "text": "哲学要从人出发",
+   "problems": [],
+   "verified": false
+  },
+  {
+   "id": "i_proudhon2",
+   "person": "p_proudhon",
+   "year": 1851,
+   "text": "无政府就是秩序",
+   "problems": [
+    "l_utopia"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_bakunin2",
+   "person": "p_bakunin",
+   "year": 1842,
+   "text": "破坏的激情也是创造",
+   "problems": [
+    "l_utopia"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_spencer2",
+   "person": "p_spencer",
+   "year": 1884,
+   "text": "个人对抗国家",
+   "problems": [
+    "q_liberty"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_fichte2",
+   "person": "p_fichte",
+   "year": 1794,
+   "text": "自我设定自身",
+   "problems": [],
+   "verified": false
+  },
+  {
+   "id": "i_freud2",
+   "person": "p_freud",
+   "year": 1905,
+   "text": "性欲从童年就开始",
+   "problems": [
+    "l_individual"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_simmel2",
+   "person": "p_simmel",
+   "year": 1903,
+   "text": "大都市让人变得冷漠",
+   "problems": [
+    "l_individual"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_carlyle2",
+   "person": "p_carlyle",
+   "year": 1841,
+   "text": "历史是伟人的传记",
+   "problems": [
+    "q_history"
    ],
    "verified": false
   }

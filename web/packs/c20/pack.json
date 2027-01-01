@@ -1472,7 +1472,7 @@
    ],
    "replies": [
     {
-     "idea": "i_heidegger",
+     "idea": "i_heidegger3",
      "kind": "oppose"
     },
     {
@@ -2460,8 +2460,8 @@
   {
    "id": "i_williams2",
    "person": "p_williams",
-   "year": 1985,
-   "text": "反省会毁掉伦理知识",
+   "year": 1981,
+   "text": "救妻子时多了一个念头",
    "problems": [
     "q_second"
    ],
@@ -2476,7 +2476,7 @@
   {
    "id": "i_williams3",
    "person": "p_williams",
-   "year": 1985,
+   "year": 1974,
    "text": "离得太远的生活无从评判",
    "problems": [
     "q_relativism"
@@ -2548,6 +2548,146 @@
      "kind": "oppose"
     }
    ],
+   "verified": false
+  },
+  {
+   "id": "i_heidegger3",
+   "person": "p_heidegger",
+   "year": 1929,
+   "text": "无本身在无化",
+   "problems": [
+    "q_language"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_sartre2",
+   "person": "p_sartre",
+   "year": 1960,
+   "text": "马克思主义是时代的哲学",
+   "problems": [
+    "q_reason"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_russell2",
+   "person": "p_russell",
+   "year": 1945,
+   "text": "哲学介于神学与科学之间",
+   "problems": [
+    "q_science"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_quine2",
+   "person": "p_quine",
+   "year": 1960,
+   "text": "翻译是不确定的",
+   "problems": [
+    "q_language"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_arendt2",
+   "person": "p_arendt",
+   "year": 1958,
+   "text": "行动发生在人与人之间",
+   "problems": [
+    "q_total"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_arendt3",
+   "person": "p_arendt",
+   "year": 1963,
+   "text": "恶可以是平庸的",
+   "problems": [
+    "q_total"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_foucault2",
+   "person": "p_foucault",
+   "year": 1966,
+   "text": "人将像沙上的脸被抹去",
+   "problems": [
+    "q_meaning"
+   ],
+   "replies": [
+    {
+     "idea": "i_sartre",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_adorno2",
+   "person": "p_adorno",
+   "year": 1966,
+   "text": "同一性思维压制差异",
+   "problems": [
+    "q_reason"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_habermas2",
+   "person": "p_habermas",
+   "year": 1962,
+   "text": "公共领域正在衰落",
+   "problems": [
+    "q_reason"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_rawls2",
+   "person": "p_rawls",
+   "year": 1993,
+   "text": "重叠共识容纳多元",
+   "problems": [
+    "q_total"
+   ],
+   "replies": [
+    {
+     "idea": "i_berlin",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_taylor2",
+   "person": "p_taylor",
+   "year": 2007,
+   "text": "我们活在世俗时代",
+   "problems": [
+    "q_meaning"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_chenjiaying2",
+   "person": "p_chenjiaying",
+   "year": 2011,
+   "text": "说理不是证明，是让人明白",
+   "problems": [
+    "q_understand"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_dreyfus2",
+   "person": "p_dreyfus",
+   "year": 2001,
+   "text": "网络替代不了身体在场",
+   "problems": [],
    "verified": false
   }
  ]
