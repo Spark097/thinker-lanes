@@ -58,6 +58,7 @@ export function render(state, pack, L) {
     `<defs>` +
       `<clipPath id="cc"><rect x="${nameCol}" y="${top}" width="${w - nameCol}" height="${vb - top}"/></clipPath>` +
       `<clipPath id="lc"><rect x="${nameCol}" y="${lanesTop}" width="${w - nameCol}" height="${L.viewH}"/></clipPath>` +
+      `<clipPath id="ac"><rect x="0" y="${lanesTop}" width="${w}" height="${L.viewH}"/></clipPath>` +
       `<clipPath id="nc"><rect x="0" y="${lanesTop}" width="${nameCol}" height="${L.viewH}"/></clipPath>` +
       `<linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0.42"/>` +
       `<stop offset="0.75" stop-color="#000" stop-opacity="0.25"/><stop offset="1" stop-color="#000" stop-opacity="0.1"/></linearGradient>` +
@@ -172,9 +173,34 @@ export function render(state, pack, L) {
     topParts.push(text(x + 4, cy + size * 0.95, str, { size, fill: C.text, opacity: op }));
     return tw + 8;
   };
+  const originBadges = [];
   for (const q of pack.persons || []) {
     const P = pos.get(q.id);
     if (!P || P.cy < lanesTop - 30 || P.cy > vb + 30) continue;
+    if (q.origin) {
+      // 源头：徽章放在源头栏（泳道名列右侧），名字和观点写在本行时间区的最左端
+      if (P.folded || P.cy + P.h / 2 > vb + 1 || P.cy - P.h / 2 < lanesTop - 1) continue;
+      const c = famColors(P.lane.famIndex);
+      const dim = problem && !members.has(q.id);
+      const op = dim ? 0.25 : 1;
+      const idea = shownIdea(pack, q.id, problem);
+      const R = P.h / 2 - 1.5;
+      const cx = nameCol - L.srcW / 2;
+      originBadges.push({ q, c, op, cx, cy: P.cy, R, hi: problem && members.has(q.id) });
+      if (idea) pointOf.set(idea.id, { x: cx, y: P.cy, r: R + 1, origin: true });
+      const tx = nameCol + 4;
+      const limit = Math.min(rowNext.get(q.id) ?? Infinity, w) - 4;
+      const nm = fitText([`${q.name} ${q.born}–${q.died}`, q.name], limit - tx, fsN);
+      if (nm) topParts.push(text(tx, P.cy - 3, nm, { size: fsN, fill: C.text, weight: 600, opacity: op, halo: C.bg }));
+      if (idea) {
+        const chars = [...idea.text];
+        const cands = [idea.text];
+        for (let n = chars.length - 1; n >= 4; n--) cands.push(chars.slice(0, n).join('') + '…');
+        const str = fitText(cands, limit - tx - 8, fsI);
+        if (str) bubble(tx, P.cy, str, fsI, c, op);
+      }
+      continue;
+    }
     const b = Math.max(q.born, yr0);
     const d = Math.min(q.died, yr1);
     const x0 = timeX(b, p);
@@ -274,7 +300,8 @@ export function render(state, pack, L) {
   }
   out.push(...lifeParts);
 
-  // 观点之间的关系：实线箭头 = 继承，红虚线 + × = 反驳
+  // 观点之间的关系：实线箭头 = 继承，红虚线 + × = 反驳，灰点线 = 相近
+  const lateArcs = []; // 从源头栏出发的线，画在泳道名列之上
   for (const idea of pack.ideas || []) {
     const B = pointOf.get(idea.id);
     if (!B) continue;
@@ -282,7 +309,8 @@ export function render(state, pack, L) {
       const A = pointOf.get(rep.idea);
       if (!A) continue;
       if (Math.min(A.y, B.y) < lanesTop || Math.max(A.y, B.y) > vb) continue;
-      if (A.x < bx + 2 || B.x < bx + 2) continue;
+      if ((!A.origin && A.x < bx + 2) || (!B.origin && B.x < bx + 2)) continue;
+      const sink = A.origin ? lateArcs : out;
       const opp = rep.kind === 'oppose';
       const aff = rep.kind === 'affinity'; // 问题相近、没有直接师承：灰色点线，不带箭头
       const col = opp ? '#ff6b6b' : aff ? C.text2 : '#dfe5ec';
@@ -294,9 +322,20 @@ export function render(state, pack, L) {
       const cyc = Math.min(ya, yb) - lift;
       const mx = (A.x + B.x) / 2;
       const my = (ya + 2 * cyc + yb) / 4;
-      const d = `M${r(A.x)} ${r(ya)}Q${r(mx)} ${r(cyc)} ${r(B.x)} ${r(yb)}`;
-      out.push(`<path d="${d}" fill="none" stroke="${col}" stroke-opacity="${so}" stroke-width="${aff ? 1.6 : 2}"${opp ? ' stroke-dasharray="5 3"' : aff ? ' stroke-dasharray="1.5 4" stroke-linecap="round"' : ''}${aff ? '' : ` marker-end="url(#${opp ? 'ao' : 'ah'})"`}/>`);
-      if (opp) out.push(text(mx, my + 4, '×', { size: 12, fill: col, anchor: 'middle', weight: 700, opacity: so, halo: C.bg }));
+      let d = `M${r(A.x)} ${r(ya)}Q${r(mx)} ${r(cyc)} ${r(B.x)} ${r(yb)}`;
+      let mxx = mx;
+      let myy = my;
+      if (A.origin && B.origin) {
+        // 源头之间：在源头栏右侧向外鼓出的弧
+        const bulge = A.x + L.srcW * 0.5 + Math.min(60, Math.abs(B.y - A.y) * 0.25);
+        const y1 = A.y + (B.y > A.y ? A.r : -A.r);
+        const y2 = B.y + (B.y > A.y ? -B.r - 1 : B.r + 1);
+        d = `M${r(A.x)} ${r(y1)}C${r(bulge)} ${r(y1)} ${r(bulge)} ${r(y2)} ${r(B.x)} ${r(y2)}`;
+        mxx = A.x + (bulge - A.x) * 0.75;
+        myy = (y1 + y2) / 2;
+      }
+      sink.push(`<path d="${d}" fill="none" stroke="${col}" stroke-opacity="${so}" stroke-width="${aff ? 1.6 : 2}"${opp ? ' stroke-dasharray="5 3"' : aff ? ' stroke-dasharray="1.5 4" stroke-linecap="round"' : ''}${aff ? '' : ` marker-end="url(#${opp ? 'ao' : 'ah'})"`}/>`);
+      if (opp) sink.push(text(mxx, myy + 4, '×', { size: 12, fill: col, anchor: 'middle', weight: 700, opacity: so, halo: C.bg }));
     }
   }
 
@@ -436,12 +475,12 @@ export function render(state, pack, L) {
     out.push(`<rect x="0" y="${r(y)}" width="${L.spineW}" height="${r(ln.h)}" fill="${c.spine}"/>`);
     if (ln.folded) {
       const names = ln.schools.map((sc) => (L.desktop ? sc.name : [...String(sc.short).split('|')[0]].slice(0, 2).join('')));
-      const lab = fitText([names.join('·'), names.map((n) => [...n][0]).join('·'), `${ln.schools.length} 派`], nameCol - tx - 2, L.fs.work) ?? '';
+      const lab = fitText([names.join('·'), names.map((n) => [...n][0]).join('·'), `${ln.schools.length} 派`], nameCol - L.srcW - tx - 2, L.fs.work) ?? '';
       out.push(text(tx, y + ln.h / 2 + L.fs.work * 0.36, lab, { size: L.fs.work, fill: C.text2 }));
       continue;
     }
     if (ln.thin) {
-      const one = fitText([String(ln.label).replace('|', ''), String(ln.label).split('|')[0]], nameCol - tx - 2, L.fs.work) ?? '';
+      const one = fitText([String(ln.label).replace('|', ''), String(ln.label).split('|')[0]], nameCol - L.srcW - tx - 2, L.fs.work) ?? '';
       out.push(text(tx, y + ln.h / 2 + L.fs.work * 0.36, one, { size: L.fs.work, fill: C.text2 }));
       continue;
     }
@@ -462,19 +501,35 @@ export function render(state, pack, L) {
     const c = famColors(gp.famIndex);
     const isFolded = L.famBlocks.find((b) => b.idx === gp.famIndex)?.folded;
     const mark = isFolded ? '▸' : '▾';
-    const lab = fitText([L.desktop ? gp.family.name : null, gp.family.short].filter(Boolean), nameCol - 16, L.fs.fam) ?? '';
+    const lab = fitText([L.desktop ? gp.family.name : null, gp.family.short].filter(Boolean), nameCol - L.srcW - 16, L.fs.fam) ?? '';
     out.push(text(3, y + L.gapH / 2 + L.fs.fam * 0.36, `${mark} ${lab}`, { size: L.fs.fam, fill: c.text, weight: 600 }));
   }
   // 吸顶：大类名滚出屏幕时，钉在泳道区顶部
   const cur = L.famBlocks.find((b) => Y(b.y0) < lanesTop && Y(b.y1) > lanesTop + L.gapH);
   if (cur) {
     const c = famColors(cur.idx);
-    const lab = fitText([L.desktop ? cur.family.name : null, cur.family.short].filter(Boolean), nameCol - 16, L.fs.fam) ?? '';
+    const lab = fitText([L.desktop ? cur.family.name : null, cur.family.short].filter(Boolean), nameCol - L.srcW - 16, L.fs.fam) ?? '';
     out.push(`<rect x="0" y="${lanesTop}" width="${nameCol}" height="${L.gapH}" fill="${C.bg}" fill-opacity="0.92"/>`);
     out.push(text(3, lanesTop + L.gapH / 2 + L.fs.fam * 0.36, `${cur.folded ? '▸' : '▾'} ${lab}`, { size: L.fs.fam, fill: c.text, weight: 600 }));
   }
   out.push(`</g>`);
   out.push(`<line x1="${nameCol - 0.5}" x2="${nameCol - 0.5}" y1="${top}" y2="${vb}" stroke="${C.line}"/>`);
+  if (L.srcW) {
+    out.push(`<line x1="${nameCol - L.srcW - 0.5}" x2="${nameCol - L.srcW - 0.5}" y1="${lanesTop}" y2="${vb}" stroke="${C.line}" stroke-dasharray="2 3"/>`);
+    out.push(`<g clip-path="url(#ac)">`, ...lateArcs);
+    for (const o of originBadges) {
+      const ring = o.hi ? problemColor(pack, L, problem) : o.c.barEdge;
+      if (o.q.portrait) {
+        out.push(`<circle cx="${r(o.cx)}" cy="${r(o.cy)}" r="${r(o.R)}" fill="${C.bg}"/>`);
+        out.push(`<image href="${esc((pack._base || '') + o.q.portrait)}" x="${r(o.cx - o.R)}" y="${r(o.cy - o.R)}" width="${r(2 * o.R)}" height="${r(2 * o.R)}" clip-path="url(#bc)" preserveAspectRatio="xMidYMid slice" opacity="${o.op}"/>`);
+      } else {
+        out.push(`<circle cx="${r(o.cx)}" cy="${r(o.cy)}" r="${r(o.R)}" fill="${o.c.bar}" fill-opacity="${o.op}"/>`);
+        out.push(text(o.cx, o.cy + o.R * 0.42, [...o.q.name][0], { size: r(o.R * 1.15), fill: C.text, anchor: 'middle', weight: 700, opacity: o.op }));
+      }
+      out.push(`<circle cx="${r(o.cx)}" cy="${r(o.cy)}" r="${r(o.R)}" fill="none" stroke="${ring}" stroke-width="${o.hi ? 2.5 : 1.5}" stroke-opacity="${o.op}" stroke-dasharray="3 2"/>`);
+    }
+    out.push(`</g>`);
+  }
 
   // 纵向滚动条
   if (L.maxScroll > 0) {
@@ -489,7 +544,8 @@ export function render(state, pack, L) {
   out.push(`<rect x="3" y="${top + 3}" width="${nameCol - 6}" height="${L.tickY - top - 6}" rx="4" fill="${C.gold}" fill-opacity="0.12" stroke="${C.gold}" stroke-opacity="0.45"/>`);
   out.push(text(nameCol / 2, top + row1 - 2, String(fy0), { size: L.fs.axis + 1, fill: C.gold, anchor: 'middle', weight: 700 }));
   out.push(text(nameCol / 2, L.tickY - 8, `→ ${fy1}`, { size: L.fs.axis, fill: C.gold, anchor: 'middle' }));
-  out.push(text(nameCol / 2, L.tickY + L.evH / 2 + L.fs.event * 0.36, '事件', { size: L.fs.event, fill: C.text2, anchor: 'middle' }));
+  if (L.srcW) out.push(text(nameCol - L.srcW / 2, L.tickY + L.evH / 2 + L.fs.event * 0.36, '源头', { size: L.fs.event - 1, fill: C.text2, anchor: 'middle' }));
+  out.push(text((nameCol - L.srcW) / 2, L.tickY + L.evH / 2 + L.fs.event * 0.36, '事件', { size: L.fs.event, fill: C.text2, anchor: 'middle' }));
   out.push(`<line x1="0" x2="${nameCol}" y1="${top + axisH - 0.5}" y2="${top + axisH - 0.5}" stroke="${C.line}"/>`);
 
   // ---- 图例：问题线 ----
