@@ -2,7 +2,7 @@
   "id": "c19",
   "name": "漫长的 19 世纪",
   "range": [1789, 1914],
-  "keyYears": [1848],
+  "keyYears": [1815, 1830, 1848, 1859, 1871],
   "periods": [
     {"id": "p_frrev", "name": "法国大革命", "short": "法革", "from": 1789, "to": 1799},
     {"id": "p_nap", "name": "拿破仑时代", "short": "拿破仑", "from": 1799, "to": 1815},
