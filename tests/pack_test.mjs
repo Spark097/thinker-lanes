@@ -24,7 +24,8 @@ for (const pack of packs) {
       uniq(p.id);
       assert.ok(sch.has(p.school), `${p.id} 泳道不存在`);
       assert.ok(p.born < p.died, `${p.id} 生卒年`);
-      assert.ok(p.died >= pack.range[0] && p.born <= pack.range[1], `${p.id} 不在范围内`);
+      if (p.origin) assert.ok(p.died < pack.range[0], `${p.id} 标了源头却活进了范围`);
+      else assert.ok(p.died >= pack.range[0] && p.born <= pack.range[1], `${p.id} 不在范围内`);
       for (const w of p.works || []) assert.ok(w.year >= p.born + 10 && w.year <= p.died + 2, `${p.id} 著作年份 ${w.title}`);
       per.set(p.id, p);
     }

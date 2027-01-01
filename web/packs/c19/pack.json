@@ -1220,6 +1220,38 @@
     }
    ],
    "verified": false
+  },
+  {
+   "id": "p_vico",
+   "name": "维柯",
+   "full": "詹巴蒂斯塔·维柯",
+   "school": "sc_nationalism",
+   "born": 1668,
+   "died": 1744,
+   "origin": true,
+   "works": [
+    {
+     "title": "新科学",
+     "year": 1725
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_descartes",
+   "name": "笛卡尔",
+   "full": "勒内·笛卡尔",
+   "school": "sc_positivism",
+   "born": 1596,
+   "died": 1650,
+   "origin": true,
+   "works": [
+    {
+     "title": "方法论",
+     "year": 1637
+    }
+   ],
+   "verified": false
   }
  ],
  "events": [
@@ -2128,6 +2160,10 @@
     {
      "idea": "i_saintsimon",
      "kind": "inherit"
+    },
+    {
+     "idea": "i_descartes",
+     "kind": "affinity"
     }
    ],
    "verified": false
@@ -2557,7 +2593,13 @@
     "q_nation",
     "q_understand"
    ],
-   "verified": false
+   "verified": false,
+   "replies": [
+    {
+     "idea": "i_vico",
+     "kind": "affinity"
+    }
+   ]
   },
   {
    "id": "i_mill2",
@@ -2591,6 +2633,10 @@
     {
      "idea": "i_herder",
      "kind": "affinity"
+    },
+    {
+     "idea": "i_vico",
+     "kind": "inherit"
     }
    ],
    "verified": false
@@ -2607,6 +2653,32 @@
     {
      "idea": "i_dilthey",
      "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_descartes",
+   "person": "p_descartes",
+   "year": 1637,
+   "text": "用数学的方法认识一切",
+   "problems": [
+    "q_understand"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_vico",
+   "person": "p_vico",
+   "year": 1725,
+   "text": "人造的东西，人才能真懂",
+   "problems": [
+    "q_understand"
+   ],
+   "replies": [
+    {
+     "idea": "i_descartes",
+     "kind": "oppose"
     }
    ],
    "verified": false

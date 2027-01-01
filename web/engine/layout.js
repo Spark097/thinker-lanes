@@ -86,6 +86,9 @@ export function layout(w, h, pack, view = {}) {
     const maxW = Math.max(...schools.map((s) => textW(s.name, fs.lane)), ...families.map((f) => textW(f.name, fs.fam) + 14));
     nameCol = Math.ceil(laneX + 8 + maxW + 14);
   }
+  // 源头栏：范围以前的人（origin）只放徽章，不占时间轴比例；接在泳道名右边
+  const srcW = (pack.persons || []).some((p) => p.origin) ? rowH + 4 : 0;
+  nameCol += srcW;
   const minLaneH = desktop ? 40 : 2 * fs.lane * 1.2 + 8;
 
   const legend = legendLayout(pack, w, fs.legend, desktop);
@@ -170,7 +173,7 @@ export function layout(w, h, pack, view = {}) {
   return {
     w, h, portrait, desktop, top, row1, row2, axisH, tickY, evH, lanesTop, viewH, legendH, legend,
     stripRatio: portrait ? 0.28 : 0.18,
-    nameCol, spineW, famColW, laneX, fs, rowH, barH, gapH,
+    nameCol, srcW, spineW, famColW, laneX, fs, rowH, barH, gapH,
     lanes, gaps, famBlocks, contentH, maxScroll, scrollY, personY, focusMode,
   };
 }
