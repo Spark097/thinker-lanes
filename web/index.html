@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0e1116">
+<title>思想泳道</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0e1116; color: #eef1f5;
+    overscroll-behavior: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  body { position: fixed; inset: 0; }
+  svg { display: block; touch-action: none; cursor: grab;
+    font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", "WenQuanYi Zen Hei", sans-serif;
+    font-variant-numeric: tabular-nums; }
+  svg:active { cursor: grabbing; }
+</style>
+</head>
+<body>
+<svg id="stage" xmlns="http://www.w3.org/2000/svg" data-pack="packs/c19/pack.json"></svg>
+<script type="module">
+  import { start } from './engine/app.js';
+  const svg = document.getElementById('stage');
+  start(svg, svg.dataset.pack);
+</script>
+</body>
+</html>
