@@ -29,6 +29,9 @@ export function timeParams(state, pack, L) {
     width: L.w,
     left: L.nameCol,
     leftStrip: (L.w - L.nameCol) * (state.stripRatio ?? 0.18),
+    stripKnots: pack.keyYears || [],
+    // 压缩带里相邻关键年之间至少放得下一个年份标签
+    knotGap: textW('0000', L.fs.axis - 2) + 9,
   };
 }
 
@@ -43,8 +46,8 @@ export function render(state, pack, L) {
   out.push(`<rect width="${w}" height="${h}" fill="${C.bg}"/>`);
   out.push(
     `<defs><clipPath id="cc"><rect x="${nameCol}" y="${top}" width="${w - nameCol}" height="${h - top}"/></clipPath>` +
-      `<linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0.55"/>` +
-      `<stop offset="0.75" stop-color="#000" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0.15"/></linearGradient></defs>`,
+      `<linearGradient id="sg" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0.42"/>` +
+      `<stop offset="0.75" stop-color="#000" stop-opacity="0.25"/><stop offset="1" stop-color="#000" stop-opacity="0.1"/></linearGradient></defs>`,
   );
 
   // ---- 内容区（会随时间轴移动） ----
@@ -105,7 +108,9 @@ export function render(state, pack, L) {
     const inStrip = x < bx;
     out.push(`<line x1="${r(x)}" x2="${r(x)}" y1="${top + row1}" y2="${h}" stroke="${C.gold}" stroke-width="${inStrip ? 1 : 2}"${inStrip ? ' stroke-opacity="0.8"' : ''}/>`);
     const str = String(k);
-    keyLabels.push({ str, x, w: textW(str, L.fs.axis) + 6, tw: textW(str, L.fs.axis), pri: 10, anchor: 'middle', row: 2, fill: C.gold, weight: 700, bg: true, maxX: inStrip ? bx - 2 : Infinity, minX: inStrip ? nameCol : bx + 2 });
+    const ksz = inStrip ? L.fs.axis - 2 : L.fs.axis;
+    const pad = inStrip ? 2 : 3;
+    keyLabels.push({ str, x, size: ksz, pad, w: textW(str, ksz) + pad * 2, tw: textW(str, ksz), pri: inStrip ? 9 : 10, anchor: 'middle', row: 2, fill: C.gold, weight: 700, bg: true, maxX: inStrip ? bx - 2 : Infinity, minX: inStrip ? nameCol : bx + 2 });
   }
 
   // 分界线
@@ -143,14 +148,33 @@ export function render(state, pack, L) {
     out.push(`<path d="M${r(bx - 4)} ${yb + 3}l4 -8M${r(bx)} ${yb + 3}l4 -8" stroke="${C.text2}" stroke-width="1.5"/>`);
   }
 
-  const all = [...keyLabels, ...yearLabels, ...periodLabels].filter((l) => {
+  // 关键年标签一定要写：越界就往里挪，挤了就换到上一行
+  const keyRows = { 1: [], 2: [] };
+  const keysPlaced = [];
+  for (const l of keyLabels.sort((a, b) => a.x - b.x)) {
+    const lo = Math.max(l.minX, nameCol + 2) + l.w / 2;
+    const hi = Math.min(l.maxX, w - 2) - l.w / 2;
+    if (hi < lo) continue;
+    const x = Math.min(hi, Math.max(lo, l.x));
+    const x0 = x - l.w / 2;
+    const free = (row) => keyRows[row].every((q) => x0 >= q + 3);
+    const row = free(2) ? 2 : free(1) ? 1 : 0;
+    if (!row) continue;
+    keyRows[row].push(x0 + l.w);
+    keysPlaced.push({ ...l, x, row, pri: 100, minX: undefined, maxX: undefined });
+  }
+  const all = [...keysPlaced, ...yearLabels, ...periodLabels].filter((l) => {
     const x0 = l.anchor === 'middle' ? l.x - l.w / 2 : l.anchor === 'end' ? l.x - l.w : l.x;
     return x0 >= (l.minX ?? -Infinity) && x0 + l.w <= (l.maxX ?? Infinity);
   });
   const placed = placeLabels(all, { minX: nameCol + 2, maxX: w - 2 });
   for (const l of placed) {
     const y = l.row === 1 ? top + row1 - 5 : top + axisH - 7;
-    if (l.bg) out.push(`<rect x="${r(l.x - l.tw / 2 - 3)}" y="${top + row1 + 1}" width="${r(l.tw + 6)}" height="${L.row2 - 5}" rx="3" fill="${C.bg}" stroke="${C.gold}" stroke-opacity="0.5"/>`);
+    if (l.bg) {
+      const by = l.row === 1 ? top + 2 : top + row1 + 1;
+      const bh = l.row === 1 ? row1 - 3 : L.row2 - 5;
+      out.push(`<rect x="${r(l.x - l.tw / 2 - l.pad)}" y="${by}" width="${r(l.tw + l.pad * 2)}" height="${bh}" rx="3" fill="${C.bg}" stroke="${C.gold}" stroke-opacity="0.5"/>`);
+    }
     out.push(text(l.x, y, l.str, { size: l.size ?? (l.row === 1 ? L.fs.period : L.fs.axis), fill: l.fill, anchor: l.anchor, weight: l.weight }));
   }
 

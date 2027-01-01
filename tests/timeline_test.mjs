@@ -103,3 +103,35 @@ test('平移：内容跟手，且夹在起止年内', () => {
   assert.equal(pan(p, 1e6).focusStart, RANGE[0]);
   close(pan(p, -1e6).focusStart, maxFocusStart(p), 1e-6);
 });
+
+// ---- 压缩带里的关键年 ----
+const KEYS = [1026, 1041, 1059, 1070, 1082];
+const kp = (over = {}) => base({ stripKnots: KEYS, knotGap: 30, focusStart: 1095, ...over });
+
+test('有关键年时 timeX 仍单调、yearAt 仍是反函数', () => {
+  for (const p of [kp(), kp({ focusStart: 1060 }), kp({ width: 390 }), kp({ focusStart: 1003 })]) {
+    let prev = -Infinity;
+    for (let y = RANGE[0]; y <= RANGE[1]; y += 0.25) {
+      const x = timeX(y, p);
+      assert.ok(x > prev, `不单调 at ${y}`);
+      prev = x;
+    }
+    for (let y = RANGE[0]; y <= RANGE[1]; y += 3) close(yearAt(timeX(y, p), p), y, 1e-6);
+    close(timeX(RANGE[0], p), p.left);
+    close(timeX(p.focusStart, p), geometry(p).boundaryX);
+  }
+});
+
+test('压缩带放得下时，相邻关键年至少隔 knotGap', () => {
+  const p = kp({ knotGap: 25 });
+  const xs = KEYS.map((k) => timeX(k, p));
+  for (let i = 1; i < xs.length; i++) assert.ok(xs[i] - xs[i - 1] >= 25 - 1e-6, `${KEYS[i - 1]}–${KEYS[i]} 只隔 ${xs[i] - xs[i - 1]}`);
+});
+
+test('关键年滑进压缩带时画面不跳', () => {
+  for (const k of KEYS) {
+    const a = kp({ focusStart: k - 1e-4 });
+    const b = kp({ focusStart: k + 1e-4 });
+    for (const y of [RANGE[0] + 5, ...KEYS, k + 10]) assert.ok(Math.abs(timeX(y, a) - timeX(y, b)) < 0.05, `跳变 at ${k}, year ${y}`);
+  }
+});
