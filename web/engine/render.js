@@ -16,6 +16,8 @@ const C = {
 const esc = (s) =>
   String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const r = (n) => Math.round(n * 10) / 10;
+/** 年份：公元前写成“前384” */
+const fy = (y) => (y < 0 ? `前${-y}` : String(y));
 
 function text(x, y, str, { size, fill = C.text, anchor = 'start', weight, opacity, halo } = {}) {
   return `<text x="${r(x)}" y="${r(y)}" font-size="${size}" fill="${fill}" text-anchor="${anchor}"${
@@ -190,7 +192,7 @@ export function render(state, pack, L) {
       if (idea) pointOf.set(idea.id, { x: cx, y: P.cy, r: R + 1, origin: true });
       const tx = nameCol + 4;
       const limit = Math.min(rowNext.get(q.id) ?? Infinity, w) - 4;
-      const nm = fitText([`${q.name} ${q.born}–${q.died}`, q.name], limit - tx, fsN);
+      const nm = fitText([`${q.name} ${fy(q.born)}–${fy(q.died)}`, q.name], limit - tx, fsN);
       if (nm) topParts.push(text(tx, P.cy - 3, nm, { size: fsN, fill: C.text, weight: 600, opacity: op, halo: C.bg }));
       if (idea) {
         const chars = [...idea.text];
@@ -229,7 +231,7 @@ export function render(state, pack, L) {
     const limit = Math.min(rowNext.get(q.id) ?? Infinity, w) - 4;
     if (cx > ve - R + 0.5) {
       // 观点年还在屏幕右边：先在线左端写上名字和生卒年，徽章等观点年进屏再出现
-      const lab = fitText([`${q.name} ${q.born}–${q.alive ? '' : q.died}`, q.name], limit - vs - 6, fsN);
+      const lab = fitText([`${q.name} ${fy(q.born)}–${q.alive ? '' : fy(q.died)}`, q.name], limit - vs - 6, fsN);
       if (lab) topParts.push(text(vs + 6, P.cy - 4, lab, { size: fsN, fill: C.text2, opacity: op, halo: C.bg }));
       continue;
     }
@@ -253,7 +255,7 @@ export function render(state, pack, L) {
     // 名字 + 生卒年（线上方），观点气泡（线下方）
     const tx = cx + R + 4;
     let end = tx;
-    const yrs = q.alive ? `${q.born}–` : `${q.born}–${q.died}`;
+    const yrs = q.alive ? `${fy(q.born)}–` : `${fy(q.born)}–${fy(q.died)}`;
     const nw = textW(q.name, fsN);
     if (tx + nw <= limit) {
       topParts.push(text(tx, P.cy - 3, q.name, { size: fsN, fill: C.text, weight: 600, opacity: op, halo: C.bg }));

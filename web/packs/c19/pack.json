@@ -1252,6 +1252,85 @@
     }
    ],
    "verified": false
+  },
+  {
+   "id": "p_aristotle",
+   "name": "亚里士多德",
+   "full": "亚里士多德",
+   "school": "sc_hegel",
+   "born": -384,
+   "died": -322,
+   "works": [
+    {
+     "title": "尼各马可伦理学",
+     "year": -340
+    }
+   ],
+   "verified": false,
+   "origin": true
+  },
+  {
+   "id": "p_herodotus",
+   "name": "希罗多德",
+   "full": "希罗多德",
+   "school": "sc_nationalism",
+   "born": -484,
+   "died": -425,
+   "works": [
+    {
+     "title": "历史",
+     "year": -430
+    }
+   ],
+   "verified": false,
+   "origin": true
+  },
+  {
+   "id": "p_montaigne",
+   "name": "蒙田",
+   "full": "米歇尔·德·蒙田",
+   "school": "sc_independent",
+   "born": 1533,
+   "died": 1592,
+   "works": [
+    {
+     "title": "随笔集",
+     "year": 1580
+    }
+   ],
+   "verified": false,
+   "origin": true
+  },
+  {
+   "id": "p_rousseau",
+   "name": "卢梭",
+   "full": "让-雅克·卢梭",
+   "school": "sc_early_socialism",
+   "born": 1712,
+   "died": 1778,
+   "works": [
+    {
+     "title": "论人类不平等的起源和基础",
+     "year": 1755
+    }
+   ],
+   "verified": false,
+   "origin": true
+  },
+  {
+   "id": "p_kant",
+   "name": "康德",
+   "full": "伊曼努尔·康德",
+   "school": "sc_hegel",
+   "born": 1724,
+   "died": 1804,
+   "works": [
+    {
+     "title": "道德形而上学奠基",
+     "year": 1785
+    }
+   ],
+   "verified": false
   }
  ],
  "events": [
@@ -1411,6 +1490,10 @@
   {
    "id": "lhc",
    "name": "李厚辰"
+  },
+  {
+   "id": "second",
+   "name": "第二自然"
   }
  ],
  "problems": [
@@ -1496,6 +1579,20 @@
    "name": "理解与解释（人文与科学）",
    "short": "理解解释",
    "set": "common"
+  },
+  {
+   "id": "q_second",
+   "name": "第二自然是好是坏？（修养还是物化）",
+   "short": "修养物化",
+   "set": "second",
+   "verified": false
+  },
+  {
+   "id": "q_relativism",
+   "name": "会不会滑向相对主义？",
+   "short": "相对主义",
+   "set": "second",
+   "verified": false
   }
  ],
  "ideas": [
@@ -2591,7 +2688,8 @@
    "text": "每个民族有自己的精神",
    "problems": [
     "q_nation",
-    "q_understand"
+    "q_understand",
+    "q_relativism"
    ],
    "verified": false,
    "replies": [
@@ -2673,12 +2771,131 @@
    "year": 1725,
    "text": "人造的东西，人才能真懂",
    "problems": [
-    "q_understand"
+    "q_understand",
+    "q_relativism"
    ],
    "replies": [
     {
      "idea": "i_descartes",
      "kind": "oppose"
+    },
+    {
+     "idea": "i_montaigne",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_aristotle",
+   "person": "p_aristotle",
+   "year": -340,
+   "text": "美德与恶习都靠习惯养成",
+   "problems": [
+    "q_second"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_herodotus",
+   "person": "p_herodotus",
+   "year": -430,
+   "text": "习俗是万物之王",
+   "problems": [
+    "q_relativism"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_montaigne",
+   "person": "p_montaigne",
+   "year": 1580,
+   "text": "各有各的野蛮",
+   "problems": [
+    "q_relativism"
+   ],
+   "replies": [
+    {
+     "idea": "i_herodotus",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_rousseau",
+   "person": "p_rousseau",
+   "year": 1755,
+   "text": "社会把自爱变成攀比",
+   "problems": [
+    "q_second"
+   ],
+   "replies": [
+    {
+     "idea": "i_aristotle",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_kant",
+   "person": "p_kant",
+   "year": 1785,
+   "text": "道德在于自律",
+   "problems": [
+    "q_second"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_hegel3",
+   "person": "p_hegel",
+   "year": 1820,
+   "text": "伦理生活是好的第二自然",
+   "problems": [
+    "q_second"
+   ],
+   "replies": [
+    {
+     "idea": "i_aristotle",
+     "kind": "inherit"
+    },
+    {
+     "idea": "i_rousseau",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_marx4",
+   "person": "p_marx",
+   "year": 1867,
+   "text": "商品拜物教把关系变成物",
+   "problems": [
+    "q_second"
+   ],
+   "replies": [
+    {
+     "idea": "i_hegel3",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_dilthey2",
+   "person": "p_dilthey",
+   "year": 1910,
+   "text": "每种世界观都是历史的",
+   "problems": [
+    "q_relativism"
+   ],
+   "replies": [
+    {
+     "idea": "i_herder",
+     "kind": "inherit"
     }
    ],
    "verified": false

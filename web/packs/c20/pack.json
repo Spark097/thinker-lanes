@@ -3,7 +3,7 @@
  "name": "20 世纪",
  "range": [
   1914,
-  2020
+  2025
  ],
  "keyYears": [
   1917,
@@ -50,7 +50,7 @@
    "name": "全球化",
    "short": "全球",
    "from": 1991,
-   "to": 2020
+   "to": 2025
   }
  ],
  "families": [
@@ -970,6 +970,196 @@
     }
    ],
    "verified": false
+  },
+  {
+   "id": "p_aristotle",
+   "name": "亚里士多德",
+   "full": "亚里士多德",
+   "school": "sc_ethics",
+   "born": -384,
+   "died": -322,
+   "works": [
+    {
+     "title": "尼各马可伦理学",
+     "year": -340
+    }
+   ],
+   "verified": false,
+   "origin": true
+  },
+  {
+   "id": "p_herodotus",
+   "name": "希罗多德",
+   "full": "希罗多德",
+   "school": "sc_herm",
+   "born": -484,
+   "died": -425,
+   "works": [
+    {
+     "title": "历史",
+     "year": -430
+    }
+   ],
+   "verified": false,
+   "origin": true
+  },
+  {
+   "id": "p_rousseau",
+   "name": "卢梭",
+   "full": "让-雅克·卢梭",
+   "school": "sc_critical",
+   "born": 1712,
+   "died": 1778,
+   "works": [
+    {
+     "title": "论人类不平等的起源和基础",
+     "year": 1755
+    }
+   ],
+   "verified": false,
+   "origin": true
+  },
+  {
+   "id": "p_kant",
+   "name": "康德",
+   "full": "伊曼努尔·康德",
+   "school": "sc_ethics",
+   "born": 1724,
+   "died": 1804,
+   "works": [
+    {
+     "title": "道德形而上学奠基",
+     "year": 1785
+    }
+   ],
+   "verified": false,
+   "origin": true
+  },
+  {
+   "id": "p_herder",
+   "name": "赫尔德",
+   "full": "约翰·戈特弗里德·赫尔德",
+   "school": "sc_herm",
+   "born": 1744,
+   "died": 1803,
+   "works": [
+    {
+     "title": "关于人类历史哲学的观念",
+     "year": 1784
+    }
+   ],
+   "verified": false,
+   "origin": true
+  },
+  {
+   "id": "p_hegel",
+   "name": "黑格尔",
+   "full": "格奥尔格·威廉·弗里德里希·黑格尔",
+   "school": "sc_critical",
+   "born": 1770,
+   "died": 1831,
+   "works": [
+    {
+     "title": "法哲学原理",
+     "year": 1820
+    }
+   ],
+   "verified": false,
+   "origin": true
+  },
+  {
+   "id": "p_troeltsch",
+   "name": "特勒尔奇",
+   "full": "恩斯特·特勒尔奇",
+   "school": "sc_herm",
+   "born": 1865,
+   "died": 1923,
+   "works": [
+    {
+     "title": "历史主义及其问题",
+     "year": 1922
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_polanyi",
+   "name": "波兰尼",
+   "full": "迈克尔·波兰尼",
+   "school": "sc_philsci",
+   "born": 1891,
+   "died": 1976,
+   "works": [
+    {
+     "title": "个人知识",
+     "year": 1958
+    },
+    {
+     "title": "默会的维度",
+     "year": 1966
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_dreyfus",
+   "name": "德雷福斯",
+   "full": "休伯特·德雷福斯",
+   "school": "sc_phen",
+   "born": 1929,
+   "died": 2017,
+   "works": [
+    {
+     "title": "计算机不能做什么",
+     "year": 1972
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_mcdowell",
+   "name": "麦克道尔",
+   "full": "约翰·麦克道尔",
+   "school": "sc_ordinary",
+   "born": 1942,
+   "died": null,
+   "works": [
+    {
+     "title": "心灵与世界",
+     "year": 1994
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_korsgaard",
+   "name": "科斯嘉德",
+   "full": "克里斯汀·科斯嘉德",
+   "school": "sc_ethics",
+   "born": 1952,
+   "died": null,
+   "works": [
+    {
+     "title": "规范性的来源",
+     "year": 1996
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_stanley",
+   "name": "斯坦利",
+   "full": "杰森·斯坦利（与蒂莫西·威廉姆森合写）",
+   "school": "sc_ordinary",
+   "born": 1969,
+   "died": null,
+   "works": [
+    {
+     "title": "知道怎么做",
+     "year": 2001
+    }
+   ],
+   "verified": false
   }
  ],
  "events": [
@@ -1044,6 +1234,13 @@
    "verified": false
   },
   {
+   "id": "e_deepblue",
+   "name": "深蓝战胜卡斯帕罗夫",
+   "year": 1997,
+   "near": "f_sci",
+   "verified": false
+  },
+  {
    "id": "e_911",
    "name": "九一一事件",
    "year": 2001,
@@ -1056,12 +1253,23 @@
    "year": 2008,
    "near": "f_pol",
    "verified": false
+  },
+  {
+   "id": "e_llm",
+   "name": "大语言模型普及",
+   "year": 2022,
+   "near": "f_sci",
+   "verified": false
   }
  ],
  "problemSets": [
   {
    "id": "common",
    "name": "通说"
+  },
+  {
+   "id": "second",
+   "name": "第二自然"
   }
  ],
  "problems": [
@@ -1106,6 +1314,27 @@
    "short": "意义虚无",
    "set": "common",
    "verified": false
+  },
+  {
+   "id": "q_second",
+   "name": "第二自然是好是坏？（修养还是物化）",
+   "short": "修养物化",
+   "set": "second",
+   "verified": false
+  },
+  {
+   "id": "q_knowhow",
+   "name": "它算知识吗？（默会知识）",
+   "short": "默会知识",
+   "set": "second",
+   "verified": false
+  },
+  {
+   "id": "q_relativism",
+   "name": "会不会滑向相对主义？",
+   "short": "相对主义",
+   "set": "second",
+   "verified": false
   }
  ],
  "ideas": [
@@ -1126,7 +1355,8 @@
    "year": 1725,
    "text": "人造的东西，人才能真懂",
    "problems": [
-    "q_understand"
+    "q_understand",
+    "q_relativism"
    ],
    "replies": [
     {
@@ -1549,7 +1779,8 @@
    "year": 1923,
    "text": "物化渗透一切关系",
    "problems": [
-    "q_reason"
+    "q_reason",
+    "q_second"
    ],
    "event": "e_oct",
    "replies": [
@@ -1559,6 +1790,10 @@
     },
     {
      "idea": "i_weber",
+     "kind": "inherit"
+    },
+    {
+     "idea": "i_marx4",
      "kind": "inherit"
     }
    ],
@@ -1622,7 +1857,8 @@
    "text": "错误的生活里没有正确的",
    "problems": [
     "q_reason",
-    "q_total"
+    "q_total",
+    "q_second"
    ],
    "event": "e_ww2end",
    "replies": [
@@ -1750,7 +1986,8 @@
    "text": "历史主义通向虚无主义",
    "problems": [
     "q_meaning",
-    "q_total"
+    "q_total",
+    "q_relativism"
    ],
    "replies": [
     {
@@ -2007,6 +2244,308 @@
     {
      "idea": "i_williams",
      "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_aristotle",
+   "person": "p_aristotle",
+   "year": -340,
+   "text": "美德与恶习都靠习惯养成",
+   "problems": [
+    "q_second"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_aristotle2",
+   "person": "p_aristotle",
+   "year": -340,
+   "text": "理论、技艺、实践智慧有别",
+   "problems": [
+    "q_knowhow"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_herodotus",
+   "person": "p_herodotus",
+   "year": -430,
+   "text": "习俗是万物之王",
+   "problems": [
+    "q_relativism"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_rousseau",
+   "person": "p_rousseau",
+   "year": 1755,
+   "text": "社会把自爱变成攀比",
+   "problems": [
+    "q_second"
+   ],
+   "replies": [
+    {
+     "idea": "i_aristotle",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_kant",
+   "person": "p_kant",
+   "year": 1785,
+   "text": "道德在于自律",
+   "problems": [
+    "q_second"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_herder",
+   "person": "p_herder",
+   "year": 1784,
+   "text": "每个民族有自己的精神",
+   "problems": [
+    "q_relativism"
+   ],
+   "replies": [
+    {
+     "idea": "i_vico",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_hegel3",
+   "person": "p_hegel",
+   "year": 1820,
+   "text": "伦理生活是好的第二自然",
+   "problems": [
+    "q_second"
+   ],
+   "replies": [
+    {
+     "idea": "i_aristotle",
+     "kind": "inherit"
+    },
+    {
+     "idea": "i_rousseau",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_marx4",
+   "person": "p_marx",
+   "year": 1867,
+   "text": "商品拜物教把关系变成物",
+   "problems": [
+    "q_second"
+   ],
+   "replies": [
+    {
+     "idea": "i_hegel3",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_dilthey2",
+   "person": "p_dilthey",
+   "year": 1910,
+   "text": "每种世界观都是历史的",
+   "problems": [
+    "q_relativism"
+   ],
+   "replies": [
+    {
+     "idea": "i_herder",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_troeltsch",
+   "person": "p_troeltsch",
+   "year": 1922,
+   "text": "历史主义陷入相对主义危机",
+   "problems": [
+    "q_relativism"
+   ],
+   "event": "e_ww1",
+   "replies": [
+    {
+     "idea": "i_dilthey2",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_ryle2",
+   "person": "p_ryle",
+   "year": 1949,
+   "text": "知道怎么做不是知道那件事",
+   "problems": [
+    "q_knowhow"
+   ],
+   "replies": [
+    {
+     "idea": "i_aristotle2",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_polanyi",
+   "person": "p_polanyi",
+   "year": 1966,
+   "text": "我们知道的比说得出的多",
+   "problems": [
+    "q_knowhow"
+   ],
+   "replies": [
+    {
+     "idea": "i_ryle2",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_dreyfus",
+   "person": "p_dreyfus",
+   "year": 1972,
+   "text": "专家的本事写不成规则",
+   "problems": [
+    "q_knowhow"
+   ],
+   "replies": [
+    {
+     "idea": "i_heidegger",
+     "kind": "inherit"
+    },
+    {
+     "idea": "i_polanyi",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_stanley",
+   "person": "p_stanley",
+   "year": 2001,
+   "text": "会做也是一种知道那件事",
+   "problems": [
+    "q_knowhow"
+   ],
+   "replies": [
+    {
+     "idea": "i_ryle2",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_williams2",
+   "person": "p_williams",
+   "year": 1985,
+   "text": "反省会毁掉伦理知识",
+   "problems": [
+    "q_second"
+   ],
+   "replies": [
+    {
+     "idea": "i_kant",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_williams3",
+   "person": "p_williams",
+   "year": 1985,
+   "text": "离得太远的生活无从评判",
+   "problems": [
+    "q_relativism"
+   ],
+   "replies": [
+    {
+     "idea": "i_herder",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_macintyre2",
+   "person": "p_macintyre",
+   "year": 1988,
+   "text": "传统之间可以较量高下",
+   "problems": [
+    "q_relativism"
+   ],
+   "replies": [
+    {
+     "idea": "i_williams3",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_mcdowell",
+   "person": "p_mcdowell",
+   "year": 1994,
+   "text": "在船上修船，不必找地基",
+   "problems": [
+    "q_relativism",
+    "q_second"
+   ],
+   "replies": [
+    {
+     "idea": "i_neurath",
+     "kind": "inherit"
+    },
+    {
+     "idea": "i_aristotle",
+     "kind": "inherit"
+    },
+    {
+     "idea": "i_hegel3",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_korsgaard",
+   "person": "p_korsgaard",
+   "year": 1996,
+   "text": "经得起反省的才算数",
+   "problems": [
+    "q_second"
+   ],
+   "replies": [
+    {
+     "idea": "i_kant",
+     "kind": "inherit"
+    },
+    {
+     "idea": "i_williams2",
+     "kind": "oppose"
     }
    ],
    "verified": false
