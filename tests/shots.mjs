@@ -34,6 +34,7 @@ const shots = [
   ['2-phone-landscape-1840-1870.png', phoneL, '?start=1840&span=30', mobile],
   ['3-phone-portrait.png', { width: 390, height: 844 }, '', mobile],
   ['4-desktop-1440.png', { width: 1440, height: 900 }, '', {}],
+  ['6-phone-portrait-end.png', { width: 390, height: 844 }, '?start=1884', mobile],
 ];
 for (const [name, vp, q, opts] of shots) {
   const { ctx, page } = await open(vp, q, opts);
