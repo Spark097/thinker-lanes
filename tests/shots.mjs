@@ -49,6 +49,8 @@ const shots = [
   ['19-desktop-c19-relativism.png', { width: 1440, height: 900 }, '?start=1789&span=60&problem=q_relativism', {}],
   ['20-desktop-c20-ideas.png', { width: 1440, height: 900 }, '?pack=c20&start=1915&span=40', {}],
   ['21-desktop-c19-ideas.png', { width: 1440, height: 900 }, '?start=1836&span=40&scroll=1500', {}],
+  ['22-desktop-c20-work.png', { width: 1440, height: 900 }, '?pack=c20&start=1960&span=60&problem=q_work', {}],
+  ['23-desktop-c20-love.png', { width: 1440, height: 900 }, '?pack=c20&start=1960&span=60&problem=q_love', {}],
   ['11-phone-debate-utopia.png', phoneL, '?start=1868&span=40&problem=l_utopia', mobile],
 ];
 for (const [name, vp, q, opts] of shots) {

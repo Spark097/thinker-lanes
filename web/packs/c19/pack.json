@@ -1331,6 +1331,22 @@
     }
    ],
    "verified": false
+  },
+  {
+   "id": "p_luther",
+   "name": "路德",
+   "full": "马丁·路德",
+   "school": "sc_independent",
+   "born": 1483,
+   "died": 1546,
+   "works": [
+    {
+     "title": "论基督徒的自由",
+     "year": 1520
+    }
+   ],
+   "verified": false,
+   "origin": true
   }
  ],
  "events": [
@@ -1494,6 +1510,10 @@
   {
    "id": "second",
    "name": "第二自然"
+  },
+  {
+   "id": "virtue",
+   "name": "美德的场所"
   }
  ],
  "problems": [
@@ -1592,6 +1612,13 @@
    "name": "会不会滑向相对主义？",
    "short": "相对主义",
    "set": "second",
+   "verified": false
+  },
+  {
+   "id": "q_work",
+   "name": "工作：内在善还是外在善？",
+   "short": "工作绩效",
+   "set": "virtue",
    "verified": false
   }
  ],
@@ -2671,12 +2698,17 @@
    "text": "新教伦理催生资本主义",
    "problems": [
     "l_rational",
-    "l_disenchant"
+    "l_disenchant",
+    "q_work"
    ],
    "replies": [
     {
      "idea": "i_marx",
      "kind": "oppose"
+    },
+    {
+     "idea": "i_luther",
+     "kind": "inherit"
     }
    ],
    "verified": false
@@ -2874,12 +2906,17 @@
    "year": 1844,
    "text": "异化劳动让人与自身分离",
    "problems": [
-    "q_second"
+    "q_second",
+    "q_work"
    ],
    "replies": [
     {
      "idea": "i_hegel3",
      "kind": "oppose"
+    },
+    {
+     "idea": "i_aristotle3",
+     "kind": "affinity"
     }
    ],
    "verified": false
@@ -3049,6 +3086,32 @@
    "text": "历史是伟人的传记",
    "problems": [
     "q_history"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_aristotle3",
+   "person": "p_aristotle",
+   "year": -340,
+   "text": "制作与实践目的不同",
+   "problems": [
+    "q_work"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_luther",
+   "person": "p_luther",
+   "year": 1520,
+   "text": "劳动是服事上帝的天职",
+   "problems": [
+    "q_work"
+   ],
+   "replies": [
+    {
+     "idea": "i_aristotle3",
+     "kind": "oppose"
+    }
    ],
    "verified": false
   }

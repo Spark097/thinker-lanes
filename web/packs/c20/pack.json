@@ -1160,6 +1160,87 @@
     }
    ],
    "verified": false
+  },
+  {
+   "id": "p_luther",
+   "name": "路德",
+   "full": "马丁·路德",
+   "school": "sc_ethics",
+   "born": 1483,
+   "died": 1546,
+   "works": [
+    {
+     "title": "论基督徒的自由",
+     "year": 1520
+    }
+   ],
+   "verified": false,
+   "origin": true
+  },
+  {
+   "id": "p_kierkegaard",
+   "name": "克尔凯郭尔",
+   "full": "索伦·克尔凯郭尔",
+   "school": "sc_exist",
+   "born": 1813,
+   "died": 1855,
+   "works": [
+    {
+     "title": "爱的作为",
+     "year": 1847
+    }
+   ],
+   "verified": false,
+   "origin": true
+  },
+  {
+   "id": "p_murdoch",
+   "name": "默多克",
+   "full": "艾丽丝·默多克",
+   "school": "sc_ethics",
+   "born": 1919,
+   "died": 1999,
+   "works": [
+    {
+     "title": "善的至高无上",
+     "year": 1970
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_hauerwas",
+   "name": "豪尔瓦斯",
+   "full": "斯坦利·豪尔瓦斯",
+   "school": "sc_ethics",
+   "born": 1940,
+   "died": null,
+   "works": [
+    {
+     "title": "品格的群体",
+     "year": 1981
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_sennett",
+   "name": "桑内特",
+   "full": "理查德·桑内特",
+   "school": "sc_critical",
+   "born": 1943,
+   "died": null,
+   "works": [
+    {
+     "title": "品格的腐蚀",
+     "year": 1998
+    },
+    {
+     "title": "匠人",
+     "year": 2008
+    }
+   ],
+   "verified": false
   }
  ],
  "events": [
@@ -1270,6 +1351,10 @@
   {
    "id": "second",
    "name": "第二自然"
+  },
+  {
+   "id": "virtue",
+   "name": "美德的场所"
   }
  ],
  "problems": [
@@ -1334,6 +1419,20 @@
    "name": "会不会滑向相对主义？",
    "short": "相对主义",
    "set": "second",
+   "verified": false
+  },
+  {
+   "id": "q_work",
+   "name": "工作：内在善还是外在善？",
+   "short": "工作绩效",
+   "set": "virtue",
+   "verified": false
+  },
+  {
+   "id": "q_love",
+   "name": "亲密关系：爱是看见还是承诺？",
+   "short": "亲密关系",
+   "set": "virtue",
    "verified": false
   }
  ],
@@ -2463,12 +2562,17 @@
    "year": 1981,
    "text": "救妻子时多了一个念头",
    "problems": [
-    "q_second"
+    "q_second",
+    "q_love"
    ],
    "replies": [
     {
      "idea": "i_kant",
      "kind": "oppose"
+    },
+    {
+     "idea": "i_murdoch",
+     "kind": "affinity"
     }
    ],
    "verified": false
@@ -2688,6 +2792,187 @@
    "year": 2001,
    "text": "网络替代不了身体在场",
    "problems": [],
+   "verified": false
+  },
+  {
+   "id": "i_aristotle3",
+   "person": "p_aristotle",
+   "year": -340,
+   "text": "制作与实践目的不同",
+   "problems": [
+    "q_work"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_aristotle4",
+   "person": "p_aristotle",
+   "year": -340,
+   "text": "真正的友爱为对方本身",
+   "problems": [
+    "q_love"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_luther",
+   "person": "p_luther",
+   "year": 1520,
+   "text": "劳动是服事上帝的天职",
+   "problems": [
+    "q_work"
+   ],
+   "replies": [
+    {
+     "idea": "i_aristotle3",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_kierkegaard",
+   "person": "p_kierkegaard",
+   "year": 1847,
+   "text": "爱是命令，不只是感觉",
+   "problems": [
+    "q_love"
+   ],
+   "replies": [
+    {
+     "idea": "i_aristotle4",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_marx5",
+   "person": "p_marx",
+   "year": 1844,
+   "text": "异化劳动让人与自身分离",
+   "problems": [
+    "q_work"
+   ],
+   "replies": [
+    {
+     "idea": "i_aristotle3",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_weber3",
+   "person": "p_weber",
+   "year": 1905,
+   "text": "天职伦理催生资本主义",
+   "problems": [
+    "q_work"
+   ],
+   "replies": [
+    {
+     "idea": "i_luther",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_murdoch",
+   "person": "p_murdoch",
+   "year": 1970,
+   "text": "爱是公正而有爱的注视",
+   "problems": [
+    "q_love"
+   ],
+   "replies": [
+    {
+     "idea": "i_aristotle4",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_macintyre3",
+   "person": "p_macintyre",
+   "year": 1981,
+   "text": "实践有内在善与外在善",
+   "problems": [
+    "q_work"
+   ],
+   "replies": [
+    {
+     "idea": "i_aristotle3",
+     "kind": "inherit"
+    },
+    {
+     "idea": "i_weber3",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_hauerwas",
+   "person": "p_hauerwas",
+   "year": 1981,
+   "text": "你总会娶错人",
+   "problems": [
+    "q_love"
+   ],
+   "replies": [
+    {
+     "idea": "i_kierkegaard",
+     "kind": "inherit"
+    },
+    {
+     "idea": "i_macintyre3",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_taylor3",
+   "person": "p_taylor",
+   "year": 1989,
+   "text": "日常生活得到肯定",
+   "problems": [
+    "q_work",
+    "q_love"
+   ],
+   "replies": [
+    {
+     "idea": "i_luther",
+     "kind": "inherit"
+    },
+    {
+     "idea": "i_weber3",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_sennett",
+   "person": "p_sennett",
+   "year": 1998,
+   "text": "灵活工作腐蚀品格",
+   "problems": [
+    "q_work"
+   ],
+   "replies": [
+    {
+     "idea": "i_macintyre3",
+     "kind": "affinity"
+    },
+    {
+     "idea": "i_marx5",
+     "kind": "affinity"
+    }
+   ],
    "verified": false
   }
  ]
