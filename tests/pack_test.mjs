@@ -8,9 +8,12 @@ import { prepare } from '../web/engine/ideas.js';
 const root = new URL('..', import.meta.url).pathname;
 const packsDir = join(root, 'web/packs');
 const packs = readdirSync(packsDir).map((id) => JSON.parse(readFileSync(join(packsDir, id, 'pack.json'), 'utf8')));
+const packIds = new Set(packs.map((p) => p.id));
 
 for (const pack of packs) {
   test(`${pack.id}: 数据互相对得上`, () => {
+    for (const k of ['next', 'prev']) if (pack[k]) assert.ok(packIds.has(pack[k].id), `${k} 指向的包不存在`);
+    for (const p of pack.persons || []) if (p.died == null) p.died = pack.range[1]; // 在世
     const ids = new Set();
     const uniq = (id) => {
       assert.ok(!ids.has(id), `id 重复: ${id}`);

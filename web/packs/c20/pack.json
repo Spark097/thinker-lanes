@@ -1,0 +1,2015 @@
+{
+ "id": "c20",
+ "name": "20 世纪",
+ "range": [
+  1914,
+  2020
+ ],
+ "keyYears": [
+  1917,
+  1933,
+  1945,
+  1968,
+  1989
+ ],
+ "prev": {
+  "id": "c19",
+  "name": "19 世纪"
+ },
+ "periods": [
+  {
+   "id": "p_ww1",
+   "name": "一战",
+   "short": "一战",
+   "from": 1914,
+   "to": 1918
+  },
+  {
+   "id": "p_inter",
+   "name": "两战之间",
+   "short": "战间",
+   "from": 1918,
+   "to": 1939
+  },
+  {
+   "id": "p_ww2",
+   "name": "二战",
+   "short": "二战",
+   "from": 1939,
+   "to": 1945
+  },
+  {
+   "id": "p_cold",
+   "name": "冷战",
+   "short": "冷战",
+   "from": 1947,
+   "to": 1991
+  },
+  {
+   "id": "p_glob",
+   "name": "全球化",
+   "short": "全球",
+   "from": 1991,
+   "to": 2020
+  }
+ ],
+ "families": [
+  {
+   "id": "f_lang",
+   "name": "语言转向与分析",
+   "short": "分析",
+   "order": 1,
+   "verified": false
+  },
+  {
+   "id": "f_exist",
+   "name": "现象学与存在",
+   "short": "现象",
+   "order": 2,
+   "verified": false
+  },
+  {
+   "id": "f_crit",
+   "name": "批判与结构",
+   "short": "批判",
+   "order": 3,
+   "verified": false
+  },
+  {
+   "id": "f_pol",
+   "name": "自由与政治",
+   "short": "政治",
+   "order": 4,
+   "verified": false
+  },
+  {
+   "id": "f_sci",
+   "name": "科学的边界",
+   "short": "科学",
+   "order": 5,
+   "verified": false
+  },
+  {
+   "id": "f_eth",
+   "name": "伦理与说理",
+   "short": "伦理",
+   "order": 6,
+   "verified": false
+  }
+ ],
+ "schools": [
+  {
+   "id": "sc_logpos",
+   "name": "逻辑实证主义",
+   "short": "逻辑|实证",
+   "family": "f_lang",
+   "order": 1,
+   "verified": false
+  },
+  {
+   "id": "sc_ordinary",
+   "name": "日常语言/后期维特根斯坦",
+   "short": "日常|语言",
+   "family": "f_lang",
+   "order": 2,
+   "verified": false
+  },
+  {
+   "id": "sc_phen",
+   "name": "现象学",
+   "short": "现象学",
+   "family": "f_exist",
+   "order": 3,
+   "verified": false
+  },
+  {
+   "id": "sc_exist",
+   "name": "存在主义",
+   "short": "存在|主义",
+   "family": "f_exist",
+   "order": 4,
+   "verified": false
+  },
+  {
+   "id": "sc_herm",
+   "name": "诠释学",
+   "short": "诠释学",
+   "family": "f_exist",
+   "order": 5,
+   "verified": false
+  },
+  {
+   "id": "sc_critical",
+   "name": "西方马克思主义/法兰克福学派",
+   "short": "西马|批判",
+   "family": "f_crit",
+   "order": 6,
+   "verified": false
+  },
+  {
+   "id": "sc_struct",
+   "name": "结构主义/后结构主义",
+   "short": "结构|后结构",
+   "family": "f_crit",
+   "order": 7,
+   "verified": false
+  },
+  {
+   "id": "sc_political",
+   "name": "政治哲学",
+   "short": "政治|哲学",
+   "family": "f_pol",
+   "order": 8,
+   "verified": false
+  },
+  {
+   "id": "sc_liberal20",
+   "name": "自由主义",
+   "short": "自由|主义",
+   "family": "f_pol",
+   "order": 9,
+   "verified": false
+  },
+  {
+   "id": "sc_philsci",
+   "name": "科学哲学",
+   "short": "科学|哲学",
+   "family": "f_sci",
+   "order": 10,
+   "verified": false
+  },
+  {
+   "id": "sc_ethics",
+   "name": "伦理学与说理",
+   "short": "伦理|说理",
+   "family": "f_eth",
+   "order": 11,
+   "verified": false
+  }
+ ],
+ "persons": [
+  {
+   "id": "p_vico",
+   "name": "维柯",
+   "full": "詹巴蒂斯塔·维柯",
+   "school": "sc_herm",
+   "born": 1668,
+   "died": 1744,
+   "works": [
+    {
+     "title": "新科学",
+     "year": 1725
+    }
+   ],
+   "verified": false,
+   "origin": true
+  },
+  {
+   "id": "p_descartes",
+   "name": "笛卡尔",
+   "full": "勒内·笛卡尔",
+   "school": "sc_philsci",
+   "born": 1596,
+   "died": 1650,
+   "works": [
+    {
+     "title": "方法论",
+     "year": 1637
+    }
+   ],
+   "verified": false,
+   "origin": true
+  },
+  {
+   "id": "p_marx",
+   "name": "马克思",
+   "full": "卡尔·马克思",
+   "school": "sc_critical",
+   "born": 1818,
+   "died": 1883,
+   "works": [
+    {
+     "title": "资本论",
+     "year": 1867
+    }
+   ],
+   "verified": false,
+   "origin": true
+  },
+  {
+   "id": "p_nietzsche",
+   "name": "尼采",
+   "full": "弗里德里希·尼采",
+   "school": "sc_exist",
+   "born": 1844,
+   "died": 1900,
+   "works": [
+    {
+     "title": "查拉图斯特拉如是说",
+     "year": 1883
+    }
+   ],
+   "verified": false,
+   "origin": true
+  },
+  {
+   "id": "p_dilthey",
+   "name": "狄尔泰",
+   "full": "威廉·狄尔泰",
+   "school": "sc_herm",
+   "born": 1833,
+   "died": 1911,
+   "works": [
+    {
+     "title": "精神科学引论",
+     "year": 1883
+    }
+   ],
+   "verified": false,
+   "origin": true
+  },
+  {
+   "id": "p_frege",
+   "name": "弗雷格",
+   "full": "戈特洛布·弗雷格",
+   "school": "sc_logpos",
+   "born": 1848,
+   "died": 1925,
+   "works": [
+    {
+     "title": "算术基础",
+     "year": 1884
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_russell",
+   "name": "罗素",
+   "full": "伯特兰·罗素",
+   "school": "sc_logpos",
+   "born": 1872,
+   "died": 1970,
+   "works": [
+    {
+     "title": "数学原理",
+     "year": 1910
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_schlick",
+   "name": "石里克",
+   "full": "莫里茨·石里克",
+   "school": "sc_logpos",
+   "born": 1882,
+   "died": 1936,
+   "works": [
+    {
+     "title": "普通认识论",
+     "year": 1918
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_neurath",
+   "name": "纽拉特",
+   "full": "奥托·纽拉特",
+   "school": "sc_logpos",
+   "born": 1882,
+   "died": 1945,
+   "works": [
+    {
+     "title": "统一科学的基础",
+     "year": 1938
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_carnap",
+   "name": "卡尔纳普",
+   "full": "鲁道夫·卡尔纳普",
+   "school": "sc_logpos",
+   "born": 1891,
+   "died": 1970,
+   "works": [
+    {
+     "title": "世界的逻辑构造",
+     "year": 1928
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_ayer",
+   "name": "艾耶尔",
+   "full": "A. J. 艾耶尔",
+   "school": "sc_logpos",
+   "born": 1910,
+   "died": 1989,
+   "works": [
+    {
+     "title": "语言、真理与逻辑",
+     "year": 1936
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_wittgenstein",
+   "name": "维特根斯坦",
+   "full": "路德维希·维特根斯坦",
+   "school": "sc_ordinary",
+   "born": 1889,
+   "died": 1951,
+   "works": [
+    {
+     "title": "逻辑哲学论",
+     "year": 1921
+    },
+    {
+     "title": "哲学研究",
+     "year": 1953
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_ryle",
+   "name": "赖尔",
+   "full": "吉尔伯特·赖尔",
+   "school": "sc_ordinary",
+   "born": 1900,
+   "died": 1976,
+   "works": [
+    {
+     "title": "心的概念",
+     "year": 1949
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_austin",
+   "name": "奥斯汀",
+   "full": "J. L. 奥斯汀",
+   "school": "sc_ordinary",
+   "born": 1911,
+   "died": 1960,
+   "works": [
+    {
+     "title": "如何以言行事",
+     "year": 1962
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_rorty",
+   "name": "罗蒂",
+   "full": "理查德·罗蒂",
+   "school": "sc_ordinary",
+   "born": 1931,
+   "died": 2007,
+   "works": [
+    {
+     "title": "哲学和自然之镜",
+     "year": 1979
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_husserl",
+   "name": "胡塞尔",
+   "full": "埃德蒙德·胡塞尔",
+   "school": "sc_phen",
+   "born": 1859,
+   "died": 1938,
+   "works": [
+    {
+     "title": "逻辑研究",
+     "year": 1900
+    },
+    {
+     "title": "欧洲科学的危机与超越论的现象学",
+     "year": 1936
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_heidegger",
+   "name": "海德格尔",
+   "full": "马丁·海德格尔",
+   "school": "sc_phen",
+   "born": 1889,
+   "died": 1976,
+   "works": [
+    {
+     "title": "存在与时间",
+     "year": 1927
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_merleau",
+   "name": "梅洛-庞蒂",
+   "full": "莫里斯·梅洛-庞蒂",
+   "school": "sc_phen",
+   "born": 1908,
+   "died": 1961,
+   "works": [
+    {
+     "title": "知觉现象学",
+     "year": 1945
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_jaspers",
+   "name": "雅斯贝尔斯",
+   "full": "卡尔·雅斯贝尔斯",
+   "school": "sc_exist",
+   "born": 1883,
+   "died": 1969,
+   "works": [
+    {
+     "title": "时代的精神状况",
+     "year": 1931
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_sartre",
+   "name": "萨特",
+   "full": "让-保罗·萨特",
+   "school": "sc_exist",
+   "born": 1905,
+   "died": 1980,
+   "works": [
+    {
+     "title": "存在与虚无",
+     "year": 1943
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_beauvoir",
+   "name": "波伏娃",
+   "full": "西蒙娜·德·波伏娃",
+   "school": "sc_exist",
+   "born": 1908,
+   "died": 1986,
+   "works": [
+    {
+     "title": "第二性",
+     "year": 1949
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_camus",
+   "name": "加缪",
+   "full": "阿尔贝·加缪",
+   "school": "sc_exist",
+   "born": 1913,
+   "died": 1960,
+   "works": [
+    {
+     "title": "西西弗神话",
+     "year": 1942
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_gadamer",
+   "name": "伽达默尔",
+   "full": "汉斯-格奥尔格·伽达默尔",
+   "school": "sc_herm",
+   "born": 1900,
+   "died": 2002,
+   "works": [
+    {
+     "title": "真理与方法",
+     "year": 1960
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_ricoeur",
+   "name": "利科",
+   "full": "保罗·利科",
+   "school": "sc_herm",
+   "born": 1913,
+   "died": 2005,
+   "works": [
+    {
+     "title": "活的隐喻",
+     "year": 1975
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_lukacs",
+   "name": "卢卡奇",
+   "full": "格奥尔格·卢卡奇",
+   "school": "sc_critical",
+   "born": 1885,
+   "died": 1971,
+   "works": [
+    {
+     "title": "历史与阶级意识",
+     "year": 1923
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_benjamin",
+   "name": "本雅明",
+   "full": "瓦尔特·本雅明",
+   "school": "sc_critical",
+   "born": 1892,
+   "died": 1940,
+   "works": [
+    {
+     "title": "机械复制时代的艺术作品",
+     "year": 1935
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_horkheimer",
+   "name": "霍克海默",
+   "full": "马克斯·霍克海默",
+   "school": "sc_critical",
+   "born": 1895,
+   "died": 1973,
+   "works": [
+    {
+     "title": "启蒙辩证法",
+     "year": 1947
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_marcuse",
+   "name": "马尔库塞",
+   "full": "赫伯特·马尔库塞",
+   "school": "sc_critical",
+   "born": 1898,
+   "died": 1979,
+   "works": [
+    {
+     "title": "单向度的人",
+     "year": 1964
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_adorno",
+   "name": "阿多诺",
+   "full": "特奥多尔·阿多诺",
+   "school": "sc_critical",
+   "born": 1903,
+   "died": 1969,
+   "works": [
+    {
+     "title": "最低限度的道德",
+     "year": 1951
+    },
+    {
+     "title": "否定的辩证法",
+     "year": 1966
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_habermas",
+   "name": "哈贝马斯",
+   "full": "尤尔根·哈贝马斯",
+   "school": "sc_critical",
+   "born": 1929,
+   "died": null,
+   "works": [
+    {
+     "title": "交往行为理论",
+     "year": 1981
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_levistrauss",
+   "name": "列维-斯特劳斯",
+   "full": "克洛德·列维-斯特劳斯",
+   "school": "sc_struct",
+   "born": 1908,
+   "died": 2009,
+   "works": [
+    {
+     "title": "野性的思维",
+     "year": 1962
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_foucault",
+   "name": "福柯",
+   "full": "米歇尔·福柯",
+   "school": "sc_struct",
+   "born": 1926,
+   "died": 1984,
+   "works": [
+    {
+     "title": "词与物",
+     "year": 1966
+    },
+    {
+     "title": "规训与惩罚",
+     "year": 1975
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_derrida",
+   "name": "德里达",
+   "full": "雅克·德里达",
+   "school": "sc_struct",
+   "born": 1930,
+   "died": 2004,
+   "works": [
+    {
+     "title": "论文字学",
+     "year": 1967
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_weber",
+   "name": "韦伯",
+   "full": "马克斯·韦伯",
+   "school": "sc_political",
+   "born": 1864,
+   "died": 1920,
+   "works": [
+    {
+     "title": "以学术为业",
+     "year": 1917
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_schmitt",
+   "name": "施米特",
+   "full": "卡尔·施米特",
+   "school": "sc_political",
+   "born": 1888,
+   "died": 1985,
+   "works": [
+    {
+     "title": "政治的概念",
+     "year": 1932
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_lstrauss",
+   "name": "施特劳斯",
+   "full": "列奥·施特劳斯",
+   "school": "sc_political",
+   "born": 1899,
+   "died": 1973,
+   "works": [
+    {
+     "title": "自然权利与历史",
+     "year": 1953
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_arendt",
+   "name": "阿伦特",
+   "full": "汉娜·阿伦特",
+   "school": "sc_political",
+   "born": 1906,
+   "died": 1975,
+   "works": [
+    {
+     "title": "极权主义的起源",
+     "year": 1951
+    },
+    {
+     "title": "人的境况",
+     "year": 1958
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_hayek",
+   "name": "哈耶克",
+   "full": "弗里德里希·哈耶克",
+   "school": "sc_liberal20",
+   "born": 1899,
+   "died": 1992,
+   "works": [
+    {
+     "title": "通往奴役之路",
+     "year": 1944
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_berlin",
+   "name": "伯林",
+   "full": "以赛亚·伯林",
+   "school": "sc_liberal20",
+   "born": 1909,
+   "died": 1997,
+   "works": [
+    {
+     "title": "两种自由概念",
+     "year": 1958
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_rawls",
+   "name": "罗尔斯",
+   "full": "约翰·罗尔斯",
+   "school": "sc_liberal20",
+   "born": 1921,
+   "died": 2002,
+   "works": [
+    {
+     "title": "正义论",
+     "year": 1971
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_nozick",
+   "name": "诺齐克",
+   "full": "罗伯特·诺齐克",
+   "school": "sc_liberal20",
+   "born": 1938,
+   "died": 2002,
+   "works": [
+    {
+     "title": "无政府、国家与乌托邦",
+     "year": 1974
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_popper",
+   "name": "波普尔",
+   "full": "卡尔·波普尔",
+   "school": "sc_philsci",
+   "born": 1902,
+   "died": 1994,
+   "works": [
+    {
+     "title": "科学发现的逻辑",
+     "year": 1934
+    },
+    {
+     "title": "开放社会及其敌人",
+     "year": 1945
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_quine",
+   "name": "蒯因",
+   "full": "W. V. O. 蒯因",
+   "school": "sc_philsci",
+   "born": 1908,
+   "died": 2000,
+   "works": [
+    {
+     "title": "经验论的两个教条",
+     "year": 1951
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_kuhn",
+   "name": "库恩",
+   "full": "托马斯·库恩",
+   "school": "sc_philsci",
+   "born": 1922,
+   "died": 1996,
+   "works": [
+    {
+     "title": "科学革命的结构",
+     "year": 1962
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_feyerabend",
+   "name": "费耶阿本德",
+   "full": "保罗·费耶阿本德",
+   "school": "sc_philsci",
+   "born": 1924,
+   "died": 1994,
+   "works": [
+    {
+     "title": "反对方法",
+     "year": 1975
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_anscombe",
+   "name": "安斯康姆",
+   "full": "G. E. M. 安斯康姆",
+   "school": "sc_ethics",
+   "born": 1919,
+   "died": 2001,
+   "works": [
+    {
+     "title": "现代道德哲学",
+     "year": 1958
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_williams",
+   "name": "威廉斯",
+   "full": "伯纳德·威廉斯",
+   "school": "sc_ethics",
+   "born": 1929,
+   "died": 2003,
+   "works": [
+    {
+     "title": "伦理学与哲学的限度",
+     "year": 1985
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_macintyre",
+   "name": "麦金太尔",
+   "full": "阿拉斯代尔·麦金太尔",
+   "school": "sc_ethics",
+   "born": 1929,
+   "died": 2025,
+   "works": [
+    {
+     "title": "追寻美德",
+     "year": 1981
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_taylor",
+   "name": "泰勒",
+   "full": "查尔斯·泰勒",
+   "school": "sc_ethics",
+   "born": 1931,
+   "died": null,
+   "works": [
+    {
+     "title": "自我的根源",
+     "year": 1989
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_chenjiaying",
+   "name": "陈嘉映",
+   "full": "陈嘉映",
+   "school": "sc_ethics",
+   "born": 1952,
+   "died": null,
+   "works": [
+    {
+     "title": "哲学 科学 常识",
+     "year": 2007
+    },
+    {
+     "title": "说理",
+     "year": 2011
+    }
+   ],
+   "verified": false
+  }
+ ],
+ "events": [
+  {
+   "id": "e_ww1",
+   "name": "第一次世界大战",
+   "year": 1914,
+   "near": "f_pol",
+   "verified": false
+  },
+  {
+   "id": "e_oct",
+   "name": "俄国十月革命",
+   "year": 1917,
+   "near": "f_crit",
+   "verified": false
+  },
+  {
+   "id": "e_crash",
+   "name": "大萧条",
+   "year": 1929,
+   "near": "f_pol",
+   "verified": false
+  },
+  {
+   "id": "e_nazi",
+   "name": "纳粹上台",
+   "year": 1933,
+   "near": "f_pol",
+   "verified": false
+  },
+  {
+   "id": "e_ww2",
+   "name": "第二次世界大战",
+   "year": 1939,
+   "near": "f_pol",
+   "verified": false
+  },
+  {
+   "id": "e_ww2end",
+   "name": "二战结束",
+   "year": 1945,
+   "near": "f_pol",
+   "verified": false
+  },
+  {
+   "id": "e_hungary",
+   "name": "匈牙利事件",
+   "year": 1956,
+   "near": "f_crit",
+   "verified": false
+  },
+  {
+   "id": "e_may68",
+   "name": "五月风暴",
+   "year": 1968,
+   "near": "f_crit",
+   "verified": false
+  },
+  {
+   "id": "e_wall",
+   "name": "柏林墙倒塌",
+   "year": 1989,
+   "near": "f_pol",
+   "verified": false
+  },
+  {
+   "id": "e_ussr",
+   "name": "苏联解体",
+   "year": 1991,
+   "near": "f_pol",
+   "verified": false
+  },
+  {
+   "id": "e_911",
+   "name": "九一一事件",
+   "year": 2001,
+   "near": "f_pol",
+   "verified": false
+  },
+  {
+   "id": "e_crisis",
+   "name": "全球金融危机",
+   "year": 2008,
+   "near": "f_pol",
+   "verified": false
+  }
+ ],
+ "problemSets": [
+  {
+   "id": "common",
+   "name": "通说"
+  }
+ ],
+ "problems": [
+  {
+   "id": "q_understand",
+   "name": "理解与解释（人文与科学）",
+   "short": "理解解释",
+   "set": "common",
+   "verified": false
+  },
+  {
+   "id": "q_language",
+   "name": "语言转向",
+   "short": "语言转向",
+   "set": "common",
+   "verified": false
+  },
+  {
+   "id": "q_science",
+   "name": "科学的边界",
+   "short": "科学边界",
+   "set": "common",
+   "verified": false
+  },
+  {
+   "id": "q_reason",
+   "name": "理性批判",
+   "short": "理性批判",
+   "set": "common",
+   "verified": false
+  },
+  {
+   "id": "q_total",
+   "name": "极权与自由",
+   "short": "极权自由",
+   "set": "common",
+   "verified": false
+  },
+  {
+   "id": "q_meaning",
+   "name": "意义与虚无",
+   "short": "意义虚无",
+   "set": "common",
+   "verified": false
+  }
+ ],
+ "ideas": [
+  {
+   "id": "i_descartes",
+   "person": "p_descartes",
+   "year": 1637,
+   "text": "用数学的方法认识一切",
+   "problems": [
+    "q_understand",
+    "q_science"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_vico",
+   "person": "p_vico",
+   "year": 1725,
+   "text": "人造的东西，人才能真懂",
+   "problems": [
+    "q_understand"
+   ],
+   "replies": [
+    {
+     "idea": "i_descartes",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_marx",
+   "person": "p_marx",
+   "year": 1867,
+   "text": "商品掩盖了人的关系",
+   "problems": [
+    "q_reason"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_nietzsche",
+   "person": "p_nietzsche",
+   "year": 1883,
+   "text": "上帝死了",
+   "problems": [
+    "q_meaning"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_dilthey",
+   "person": "p_dilthey",
+   "year": 1883,
+   "text": "自然靠说明，精神靠理解",
+   "problems": [
+    "q_understand"
+   ],
+   "replies": [
+    {
+     "idea": "i_vico",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_frege",
+   "person": "p_frege",
+   "year": 1892,
+   "text": "意义不同于指称",
+   "problems": [
+    "q_language"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_russell",
+   "person": "p_russell",
+   "year": 1914,
+   "text": "哲学的本质是逻辑",
+   "problems": [
+    "q_language"
+   ],
+   "replies": [
+    {
+     "idea": "i_frege",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_schlick",
+   "person": "p_schlick",
+   "year": 1930,
+   "text": "意义就是证实的方法",
+   "problems": [
+    "q_language",
+    "q_science"
+   ],
+   "replies": [
+    {
+     "idea": "i_wittgenstein2",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_neurath",
+   "person": "p_neurath",
+   "year": 1932,
+   "text": "在海上重建我们的船",
+   "problems": [
+    "q_science"
+   ],
+   "replies": [
+    {
+     "idea": "i_schlick",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_carnap",
+   "person": "p_carnap",
+   "year": 1932,
+   "text": "形而上学是无意义的",
+   "problems": [
+    "q_language",
+    "q_science"
+   ],
+   "replies": [
+    {
+     "idea": "i_heidegger",
+     "kind": "oppose"
+    },
+    {
+     "idea": "i_schlick",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_ayer",
+   "person": "p_ayer",
+   "year": 1936,
+   "text": "伦理判断只是表达情感",
+   "problems": [
+    "q_language",
+    "q_meaning"
+   ],
+   "replies": [
+    {
+     "idea": "i_carnap",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_wittgenstein",
+   "person": "p_wittgenstein",
+   "year": 1953,
+   "text": "意义在于使用",
+   "problems": [
+    "q_understand",
+    "q_language"
+   ],
+   "replies": [
+    {
+     "idea": "i_wittgenstein2",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_wittgenstein2",
+   "person": "p_wittgenstein",
+   "year": 1921,
+   "text": "凡能说的都能说清楚",
+   "problems": [
+    "q_language",
+    "q_science"
+   ],
+   "event": "e_ww1",
+   "replies": [
+    {
+     "idea": "i_russell",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_ryle",
+   "person": "p_ryle",
+   "year": 1949,
+   "text": "心灵不是机器里的幽灵",
+   "problems": [
+    "q_language"
+   ],
+   "replies": [
+    {
+     "idea": "i_descartes",
+     "kind": "oppose"
+    },
+    {
+     "idea": "i_wittgenstein2",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_austin",
+   "person": "p_austin",
+   "year": 1955,
+   "text": "说话就是做事",
+   "problems": [
+    "q_language"
+   ],
+   "replies": [
+    {
+     "idea": "i_wittgenstein",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_rorty",
+   "person": "p_rorty",
+   "year": 1979,
+   "text": "哲学不是自然之镜",
+   "problems": [
+    "q_understand",
+    "q_science"
+   ],
+   "replies": [
+    {
+     "idea": "i_descartes",
+     "kind": "oppose"
+    },
+    {
+     "idea": "i_wittgenstein",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_husserl",
+   "person": "p_husserl",
+   "year": 1936,
+   "text": "科学遗忘了生活世界",
+   "problems": [
+    "q_understand",
+    "q_science"
+   ],
+   "event": "e_nazi",
+   "replies": [
+    {
+     "idea": "i_descartes",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_husserl2",
+   "person": "p_husserl",
+   "year": 1913,
+   "text": "回到事物本身",
+   "problems": [
+    "q_understand"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_heidegger",
+   "person": "p_heidegger",
+   "year": 1927,
+   "text": "理解是此在的存在方式",
+   "problems": [
+    "q_understand",
+    "q_meaning"
+   ],
+   "replies": [
+    {
+     "idea": "i_dilthey",
+     "kind": "inherit"
+    },
+    {
+     "idea": "i_husserl2",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_heidegger2",
+   "person": "p_heidegger",
+   "year": 1954,
+   "text": "技术把世界变成资源",
+   "problems": [
+    "q_reason"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_merleau",
+   "person": "p_merleau",
+   "year": 1945,
+   "text": "身体是通向世界的媒介",
+   "problems": [
+    "q_understand"
+   ],
+   "replies": [
+    {
+     "idea": "i_descartes",
+     "kind": "oppose"
+    },
+    {
+     "idea": "i_husserl2",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_jaspers",
+   "person": "p_jaspers",
+   "year": 1931,
+   "text": "人在界限处境中觉醒",
+   "problems": [
+    "q_meaning"
+   ],
+   "event": "e_crash",
+   "replies": [
+    {
+     "idea": "i_nietzsche",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_sartre",
+   "person": "p_sartre",
+   "year": 1946,
+   "text": "存在先于本质",
+   "problems": [
+    "q_meaning"
+   ],
+   "event": "e_ww2end",
+   "replies": [
+    {
+     "idea": "i_heidegger",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_beauvoir",
+   "person": "p_beauvoir",
+   "year": 1949,
+   "text": "女人不是天生的",
+   "problems": [
+    "q_meaning"
+   ],
+   "replies": [
+    {
+     "idea": "i_sartre",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_camus",
+   "person": "p_camus",
+   "year": 1942,
+   "text": "荒谬中也要反抗",
+   "problems": [
+    "q_meaning"
+   ],
+   "event": "e_ww2",
+   "replies": [
+    {
+     "idea": "i_nietzsche",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_gadamer",
+   "person": "p_gadamer",
+   "year": 1960,
+   "text": "理解总在传统之中",
+   "problems": [
+    "q_understand"
+   ],
+   "replies": [
+    {
+     "idea": "i_heidegger",
+     "kind": "inherit"
+    },
+    {
+     "idea": "i_dilthey",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_ricoeur",
+   "person": "p_ricoeur",
+   "year": 1975,
+   "text": "解释越多，理解越深",
+   "problems": [
+    "q_understand"
+   ],
+   "replies": [
+    {
+     "idea": "i_gadamer",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_lukacs",
+   "person": "p_lukacs",
+   "year": 1923,
+   "text": "物化渗透一切关系",
+   "problems": [
+    "q_reason"
+   ],
+   "event": "e_oct",
+   "replies": [
+    {
+     "idea": "i_marx",
+     "kind": "inherit"
+    },
+    {
+     "idea": "i_weber",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_benjamin",
+   "person": "p_benjamin",
+   "year": 1935,
+   "text": "复制让灵光消失",
+   "problems": [
+    "q_reason",
+    "q_meaning"
+   ],
+   "replies": [
+    {
+     "idea": "i_lukacs",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_horkheimer",
+   "person": "p_horkheimer",
+   "year": 1947,
+   "text": "启蒙倒退为神话",
+   "problems": [
+    "q_reason",
+    "q_total"
+   ],
+   "event": "e_ww2end",
+   "replies": [
+    {
+     "idea": "i_lukacs",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_marcuse",
+   "person": "p_marcuse",
+   "year": 1964,
+   "text": "丰裕社会造出单向度的人",
+   "problems": [
+    "q_reason"
+   ],
+   "replies": [
+    {
+     "idea": "i_horkheimer",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_adorno",
+   "person": "p_adorno",
+   "year": 1951,
+   "text": "错误的生活里没有正确的",
+   "problems": [
+    "q_reason",
+    "q_total"
+   ],
+   "event": "e_ww2end",
+   "replies": [
+    {
+     "idea": "i_horkheimer",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_habermas",
+   "person": "p_habermas",
+   "year": 1981,
+   "text": "交往理性抵抗系统殖民",
+   "problems": [
+    "q_reason",
+    "q_understand"
+   ],
+   "replies": [
+    {
+     "idea": "i_horkheimer",
+     "kind": "oppose"
+    },
+    {
+     "idea": "i_gadamer",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_levistrauss",
+   "person": "p_levistrauss",
+   "year": 1962,
+   "text": "神话有自己的逻辑",
+   "problems": [
+    "q_language"
+   ],
+   "replies": [
+    {
+     "idea": "i_sartre",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_foucault",
+   "person": "p_foucault",
+   "year": 1975,
+   "text": "知识与权力交织",
+   "problems": [
+    "q_reason",
+    "q_total"
+   ],
+   "event": "e_may68",
+   "replies": [
+    {
+     "idea": "i_nietzsche",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_derrida",
+   "person": "p_derrida",
+   "year": 1967,
+   "text": "文本之外别无他物",
+   "problems": [
+    "q_language"
+   ],
+   "replies": [
+    {
+     "idea": "i_husserl2",
+     "kind": "oppose"
+    },
+    {
+     "idea": "i_levistrauss",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_weber",
+   "person": "p_weber",
+   "year": 1917,
+   "text": "世界已经祛魅",
+   "problems": [
+    "q_meaning",
+    "q_reason"
+   ],
+   "event": "e_ww1",
+   "replies": [
+    {
+     "idea": "i_nietzsche",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_schmitt",
+   "person": "p_schmitt",
+   "year": 1932,
+   "text": "政治就是区分敌友",
+   "problems": [
+    "q_total"
+   ],
+   "event": "e_nazi",
+   "replies": [
+    {
+     "idea": "i_weber",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_lstrauss",
+   "person": "p_lstrauss",
+   "year": 1953,
+   "text": "历史主义通向虚无主义",
+   "problems": [
+    "q_meaning",
+    "q_total"
+   ],
+   "replies": [
+    {
+     "idea": "i_weber",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_arendt",
+   "person": "p_arendt",
+   "year": 1951,
+   "text": "极权靠孤立的个人",
+   "problems": [
+    "q_total"
+   ],
+   "event": "e_ww2end",
+   "replies": [
+    {
+     "idea": "i_heidegger",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_hayek",
+   "person": "p_hayek",
+   "year": 1944,
+   "text": "计划经济通向奴役",
+   "problems": [
+    "q_total"
+   ],
+   "event": "e_ww2",
+   "verified": false
+  },
+  {
+   "id": "i_berlin",
+   "person": "p_berlin",
+   "year": 1958,
+   "text": "价值多元且不可通约",
+   "problems": [
+    "q_total"
+   ],
+   "replies": [
+    {
+     "idea": "i_hayek",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_rawls",
+   "person": "p_rawls",
+   "year": 1971,
+   "text": "无知之幕后选择正义",
+   "problems": [
+    "q_total"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_nozick",
+   "person": "p_nozick",
+   "year": 1974,
+   "text": "最小国家就已足够",
+   "problems": [
+    "q_total"
+   ],
+   "replies": [
+    {
+     "idea": "i_rawls",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_popper",
+   "person": "p_popper",
+   "year": 1934,
+   "text": "科学理论只能被证伪",
+   "problems": [
+    "q_science"
+   ],
+   "replies": [
+    {
+     "idea": "i_schlick",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_popper2",
+   "person": "p_popper",
+   "year": 1945,
+   "text": "历史没有必然规律",
+   "problems": [
+    "q_total"
+   ],
+   "event": "e_ww2end",
+   "replies": [
+    {
+     "idea": "i_marx",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_quine",
+   "person": "p_quine",
+   "year": 1951,
+   "text": "分析与综合没有界线",
+   "problems": [
+    "q_language",
+    "q_science"
+   ],
+   "replies": [
+    {
+     "idea": "i_carnap",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_kuhn",
+   "person": "p_kuhn",
+   "year": 1962,
+   "text": "科学靠范式转换前进",
+   "problems": [
+    "q_science",
+    "q_understand"
+   ],
+   "replies": [
+    {
+     "idea": "i_popper",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_feyerabend",
+   "person": "p_feyerabend",
+   "year": 1975,
+   "text": "怎么都行",
+   "problems": [
+    "q_science"
+   ],
+   "replies": [
+    {
+     "idea": "i_popper",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_anscombe",
+   "person": "p_anscombe",
+   "year": 1958,
+   "text": "义务概念已失去根基",
+   "problems": [
+    "q_meaning"
+   ],
+   "replies": [
+    {
+     "idea": "i_wittgenstein",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_williams",
+   "person": "p_williams",
+   "year": 1985,
+   "text": "伦理不能靠理论奠基",
+   "problems": [
+    "q_understand",
+    "q_meaning"
+   ],
+   "replies": [
+    {
+     "idea": "i_rawls",
+     "kind": "oppose"
+    },
+    {
+     "idea": "i_wittgenstein",
+     "kind": "affinity"
+    },
+    {
+     "idea": "i_nietzsche",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_macintyre",
+   "person": "p_macintyre",
+   "year": 1981,
+   "text": "回到美德的传统",
+   "problems": [
+    "q_meaning"
+   ],
+   "replies": [
+    {
+     "idea": "i_anscombe",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_taylor",
+   "person": "p_taylor",
+   "year": 1989,
+   "text": "人是自我解释的动物",
+   "problems": [
+    "q_understand"
+   ],
+   "replies": [
+    {
+     "idea": "i_gadamer",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_chenjiaying",
+   "person": "p_chenjiaying",
+   "year": 2007,
+   "text": "哲学是说理，不是理论",
+   "problems": [
+    "q_understand",
+    "q_science"
+   ],
+   "replies": [
+    {
+     "idea": "i_wittgenstein",
+     "kind": "inherit"
+    },
+    {
+     "idea": "i_heidegger",
+     "kind": "inherit"
+    },
+    {
+     "idea": "i_williams",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  }
+ ]
+}

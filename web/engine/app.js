@@ -6,6 +6,9 @@ import { attachGestures } from './gestures.js';
 import { prepare } from './ideas.js';
 
 export async function start(svg, packUrl) {
+  const q0 = new URLSearchParams(location.search);
+  const pid = q0.get('pack');
+  if (pid && /^[a-z0-9_-]+$/.test(pid)) packUrl = packUrl.replace(/packs\/[^/]+\//, `packs/${pid}/`);
   const pack = prepare(await (await fetch(packUrl)).json());
   pack._base = new URL('.', new URL(packUrl, location.href)).href;
   // 先把肖像载入缓存，首屏就有图（最多等 4 秒）
@@ -19,7 +22,7 @@ export async function start(svg, packUrl) {
   ]);
   const q = new URLSearchParams(location.search);
   let state = {
-    focusStart: Number(q.get('start')) || pack.range[0],
+    focusStart: q.get('at') === 'end' ? pack.range[1] : Number(q.get('start')) || pack.range[0],
     focusSpan: clampSpan(Number(q.get('span')) || DEFAULTS.focusSpan),
     problem: q.get('problem') || null,
   };
@@ -73,6 +76,14 @@ export async function start(svg, packUrl) {
     onTap: (x, y) => {
       const hit = hitTest(x, y, pack, L);
       if (!hit) return;
+      if (hit.kind === 'pack') {
+        // 换内容包：往后从头看，往回从尾看；同一个问题线两边都有就保留
+        const n = new URLSearchParams({ pack: hit.id });
+        if (pack.prev?.id === hit.id) n.set('at', 'end');
+        if (state.problem) n.set('problem', state.problem);
+        location.search = n.toString();
+        return;
+      }
       if (hit.kind === 'problem') {
         state = { ...state, problem: state.problem === hit.id ? null : hit.id };
         view.scrollY = 0; // 换了视图，从顶上看起

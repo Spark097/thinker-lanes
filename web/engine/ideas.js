@@ -2,6 +2,13 @@
 
 /** 给数据包补上派生字段：每人的观点列表、每个问题的成员。返回同一个对象。 */
 export function prepare(pack) {
+  // 在世的人 died 写 null：画到范围末尾，年份只写生年加“–”
+  for (const p of pack.persons || []) {
+    if (p.died == null) {
+      p.alive = true;
+      p.died = pack.range[1];
+    }
+  }
   const ideas = pack.ideas || [];
   const byPerson = new Map();
   const byId = new Map();
