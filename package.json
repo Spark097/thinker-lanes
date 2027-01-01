@@ -1,0 +1,11 @@
+{
+  "name": "thinker-lanes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*_test.mjs && node tests/shots.mjs",
+    "unit": "node --test tests/*_test.mjs",
+    "shots": "node tests/shots.mjs",
+    "serve": "node -e \"import('./tests/serve.mjs').then(m=>m.serve('web',8080)).then(()=>console.log('http://127.0.0.1:8080/'))\""
+  }
+}

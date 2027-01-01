@@ -1,0 +1,31 @@
+{
+  "id": "c19",
+  "name": "漫长的 19 世纪",
+  "range": [1789, 1914],
+  "keyYears": [1848],
+  "periods": [
+    {"id": "p_frrev", "name": "法国大革命", "short": "法革", "from": 1789, "to": 1799},
+    {"id": "p_nap", "name": "拿破仑时代", "short": "拿破仑", "from": 1799, "to": 1815},
+    {"id": "p_vienna", "name": "维也纳体系", "short": "维也纳", "from": 1815, "to": 1848},
+    {"id": "p_unif", "name": "民族统一战争", "short": "民族统一", "from": 1859, "to": 1871},
+    {"id": "p_imp", "name": "帝国主义时代", "short": "帝国主义", "from": 1871, "to": 1914}
+  ],
+  "families": [
+    {"id": "f_order", "name": "回应革命与秩序", "short": "革命", "order": 1, "verified": false},
+    {"id": "f_class", "name": "回应工业化与阶级", "short": "工业", "order": 2, "verified": false},
+    {"id": "f_nation", "name": "回应民族与统一", "short": "民族", "order": 3, "verified": false},
+    {"id": "f_science", "name": "回应科学与宗教", "short": "科学", "order": 4, "verified": false},
+    {"id": "f_other", "name": "另开一条", "short": "另开", "order": 5, "verified": false}
+  ],
+  "schools": [
+    {"id": "sc_conservative", "name": "保守主义/反革命", "short": "保守", "family": "f_order", "order": 1, "verified": false},
+    {"id": "sc_liberal", "name": "自由主义", "short": "自由", "family": "f_order", "order": 2, "verified": false},
+    {"id": "sc_early_socialism", "name": "早期社会主义", "short": "早期社会", "family": "f_class", "order": 1, "verified": false},
+    {"id": "sc_marxism", "name": "马克思主义", "short": "马克思", "family": "f_class", "order": 2, "verified": false},
+    {"id": "sc_anarchism", "name": "无政府主义", "short": "无政府", "family": "f_class", "order": 3, "verified": false},
+    {"id": "sc_nationalism", "name": "民族主义", "short": "民族", "family": "f_nation", "order": 1, "verified": false},
+    {"id": "sc_positivism", "name": "实证主义/进化论", "short": "实证进化", "family": "f_science", "order": 1, "verified": false},
+    {"id": "sc_hegel", "name": "黑格尔及其左派", "short": "黑格尔", "family": "f_science", "order": 2, "verified": false},
+    {"id": "sc_independent", "name": "独立者/反叛", "short": "独立反叛", "family": "f_other", "order": 1, "verified": false}
+  ]
+}
