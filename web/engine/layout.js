@@ -5,7 +5,7 @@ import { assignRows } from './people.js';
 // 大类底色的色相，按大类顺序循环取用（与具体大类无关）
 const HUES = [212, 18, 150, 275, 42, 190, 330];
 // 问题线的颜色，按问题顺序循环取用
-const LINE_COLORS = ['#ff6b6b', '#4dabf7', '#69db7c', '#f783ac', '#ffa94d', '#9775fa', '#3bc9db', '#ffd43b', '#e599f7', '#a9e34b', '#ff8787'];
+const LINE_COLORS = ['#ff6b6b', '#4dabf7', '#69db7c', '#f783ac', '#ffa94d', '#9775fa', '#3bc9db', '#e64980', '#e599f7', '#a9e34b', '#ff8787'];
 
 export function famColors(i) {
   const h = HUES[i % HUES.length];
@@ -52,21 +52,24 @@ export function layout(w, h, pack, view = {}) {
     fam: desktop ? 12 : 10,
     axis: desktop ? 12 : 11,
     period: desktop ? 12 : 11,
-    person: desktop ? 12 : 10,
+    person: desktop ? 11 : 10,
+    idea: desktop ? 13 : 11,
     work: desktop ? 11 : 10,
     event: desktop ? 11 : 10,
     legend: desktop ? 12 : 10,
   };
   const row1 = desktop ? 22 : 17;
   const row2 = desktop ? 24 : 19;
-  const axisH = row1 + row2;
+  const evH = desktop ? 22 : 17; // 事件带
+  const tickY = top + row1 + row2;
+  const axisH = row1 + row2 + evH;
   const spineW = 3;
   const famColW = 0; // 大类名改写在大类上方的空隙里
   const laneX = spineW + famColW + 1;
-  const rowH = desktop ? 22 : 16;
+  const rowH = desktop ? 36 : 28; // 一行放得下徽章、名字和观点气泡
   const barH = rowH - (desktop ? 6 : 4);
   const lanePad = desktop ? 5 : 3;
-  const gapH = desktop ? 18 : 14; // 大类之间的空隙，放事件名
+  const gapH = desktop ? 18 : 14; // 大类之间的空隙，放大类名
   const foldRow = 4;
 
   const families = [...pack.families].sort((a, b) => a.order - b.order);
@@ -165,7 +168,7 @@ export function layout(w, h, pack, view = {}) {
   };
 
   return {
-    w, h, portrait, desktop, top, row1, row2, axisH, lanesTop, viewH, legendH, legend,
+    w, h, portrait, desktop, top, row1, row2, axisH, tickY, evH, lanesTop, viewH, legendH, legend,
     stripRatio: portrait ? 0.28 : 0.18,
     nameCol, spineW, famColW, laneX, fs, rowH, barH, gapH,
     lanes, gaps, famBlocks, contentH, maxScroll, scrollY, personY, focusMode,
@@ -188,7 +191,7 @@ function legendLayout(pack, w, fsz, desktop) {
       x = 6;
     }
     const at = { x, line };
-    x += wd + 5;
+    x += wd + (desktop ? 5 : 3);
     return at;
   };
   const colorOf = new Map(problems.map((q, i) => [q.id, lineColor(i)]));
@@ -201,10 +204,18 @@ function legendLayout(pack, w, fsz, desktop) {
     }
     for (const q of list) {
       const text = q.short || q.name;
-      const wd = textW(text, fsz) + 18;
+      const wd = textW(text, fsz) + (desktop ? 18 : 13);
       chips.push({ kind: 'problem', id: q.id, text, color: colorOf.get(q.id), w: wd, ...place(wd) });
     }
-    x += 8;
+    x += desktop ? 8 : 4;
+  }
+  // 关系线的图例（不能点）
+  if (pack.ideas?.some((i) => i.replies?.length)) {
+    for (const [style, t] of [['inherit', '继承'], ['oppose', '反驳']]) {
+      const wd = textW(t, fsz) + (desktop ? 22 : 20);
+      if (x + wd > w - 6) break; // 放不下就不占一行
+      chips.push({ kind: 'note', style, text: t, w: wd, ...place(wd) });
+    }
   }
   return { h: (line + 1) * lineH + 4, chips, chipH, lineH, colorOf };
 }

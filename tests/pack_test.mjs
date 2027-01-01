@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { assignRows } from '../web/engine/people.js';
+import { prepare } from '../web/engine/ideas.js';
 
 const root = new URL('..', import.meta.url).pathname;
 const packsDir = join(root, 'web/packs');
@@ -33,19 +34,35 @@ for (const pack of packs) {
       assert.ok(e.year >= pack.range[0] && e.year <= pack.range[1], `${e.id} 年份`);
     }
     const sets = new Set((pack.problemSets || []).map((s) => s.id));
+    const probs = new Set();
     for (const q of pack.problems || []) {
       uniq(q.id);
+      probs.add(q.id);
       if (sets.size) assert.ok(sets.has(q.set), `${q.id} set`);
-      for (const m of q.members) {
-        const p = per.get(m.person);
-        assert.ok(p, `${q.id} 成员 ${m.person} 不存在`);
-        assert.ok(m.year >= p.born && m.year <= p.died + 2, `${q.id}: ${m.person} ${m.year} 不在生卒年内`);
+    }
+    const evs = new Set((pack.events || []).map((e) => e.id));
+    const ideas = new Map();
+    for (const i of pack.ideas || []) {
+      uniq(i.id);
+      ideas.set(i.id, i);
+      const p = per.get(i.person);
+      assert.ok(p, `${i.id} 人物不存在`);
+      assert.ok(i.year >= p.born + 15 && i.year <= p.died + 2, `${i.id} 年份不在生卒年内`);
+      assert.ok([...i.text].length <= 12, `观点一句话不超过 12 字: ${i.text}`);
+      for (const q of i.problems || []) assert.ok(probs.has(q), `${i.id} 问题 ${q}`);
+      assert.ok(!i.event || evs.has(i.event), `${i.id} 事件 ${i.event}`);
+    }
+    for (const i of pack.ideas || []) {
+      for (const r of i.replies || []) {
+        const t = ideas.get(r.idea);
+        assert.ok(t, `${i.id} 回应的 ${r.idea} 不存在`);
+        assert.ok(['inherit', 'oppose'].includes(r.kind), `${i.id} 关系类型`);
+        assert.ok(t.year <= i.year, `${i.id} 回应了更晚的 ${r.idea}`);
       }
     }
-    for (const f of pack.influences || []) {
-      assert.ok(per.has(f.from) && per.has(f.to), `影响线 ${f.from}→${f.to}`);
-      assert.ok(per.get(f.from).born < per.get(f.to).died, `影响线时间倒置 ${f.from}→${f.to}`);
-    }
+    for (const p of pack.persons || []) assert.ok((pack.ideas || []).some((i) => i.person === p.id), `${p.id} 没有观点`);
+    prepare(pack);
+    for (const q of pack.problems || []) assert.ok(q.members.length >= 3, `${q.id} 成员太少`);
   });
 
   test(`${pack.id}: 同一行的人生命条不重叠`, () => {

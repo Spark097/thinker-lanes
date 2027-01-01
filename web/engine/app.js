@@ -3,9 +3,20 @@ import { layout } from './layout.js';
 import { render, timeParams, hitTest } from './render.js';
 import { pan, zoom, clampFocus, clampSpan, DEFAULTS } from './timeline.js';
 import { attachGestures } from './gestures.js';
+import { prepare } from './ideas.js';
 
 export async function start(svg, packUrl) {
-  const pack = await (await fetch(packUrl)).json();
+  const pack = prepare(await (await fetch(packUrl)).json());
+  pack._base = new URL('.', new URL(packUrl, location.href)).href;
+  // 先把肖像载入缓存，首屏就有图（最多等 4 秒）
+  await Promise.race([
+    Promise.all((pack.persons || []).filter((x) => x.portrait).map((x) => new Promise((ok) => {
+      const im = new Image();
+      im.onload = im.onerror = ok;
+      im.src = pack._base + x.portrait;
+    }))),
+    new Promise((ok) => setTimeout(ok, 4000)),
+  ]);
   const q = new URLSearchParams(location.search);
   let state = {
     focusStart: Number(q.get('start')) || pack.range[0],

@@ -174,7 +174,8 @@
      "year": 1790
     }
    ],
-   "verified": false
+   "verified": false,
+   "portrait": "portraits/p_burke.png"
   },
   {
    "id": "p_maistre",
@@ -1228,6 +1229,13 @@
    "verified": false
   },
   {
+   "id": "e_july",
+   "name": "七月革命",
+   "year": 1830,
+   "near": "f_order",
+   "verified": false
+  },
+  {
    "id": "e_reform",
    "name": "英国议会改革",
    "year": 1832,
@@ -1246,6 +1254,13 @@
    "name": "爱尔兰大饥荒",
    "year": 1845,
    "near": "f_nation",
+   "verified": false
+  },
+  {
+   "id": "e_1848",
+   "name": "1848 欧洲革命",
+   "year": 1848,
+   "near": "f_order",
    "verified": false
   },
   {
@@ -1288,6 +1303,13 @@
    "name": "普法战争",
    "year": 1870,
    "near": "f_nation",
+   "verified": false
+  },
+  {
+   "id": "e_commune",
+   "name": "巴黎公社",
+   "year": 1871,
+   "near": "f_class",
    "verified": false
   },
   {
@@ -1335,516 +1357,1151 @@
    "name": "社会问题（劳工与贫困）",
    "short": "社会问题",
    "set": "common",
-   "verified": false,
-   "members": [
-    {
-     "person": "p_fourier",
-     "year": 1808
-    },
-    {
-     "person": "p_owen",
-     "year": 1813
-    },
-    {
-     "person": "p_saintsimon",
-     "year": 1825
-    },
-    {
-     "person": "p_blanc",
-     "year": 1839
-    },
-    {
-     "person": "p_proudhon",
-     "year": 1840
-    },
-    {
-     "person": "p_marx",
-     "year": 1848
-    },
-    {
-     "person": "p_mill",
-     "year": 1848
-    },
-    {
-     "person": "p_bakunin",
-     "year": 1873
-    },
-    {
-     "person": "p_bernstein",
-     "year": 1899
-    },
-    {
-     "person": "p_kropotkin",
-     "year": 1902
-    }
-   ]
+   "verified": false
   },
   {
    "id": "q_nation",
    "name": "民族与国家",
    "short": "民族国家",
    "set": "common",
-   "verified": false,
-   "members": [
-    {
-     "person": "p_fichte",
-     "year": 1808
-    },
-    {
-     "person": "p_mickiewicz",
-     "year": 1832
-    },
-    {
-     "person": "p_list",
-     "year": 1841
-    },
-    {
-     "person": "p_mazzini",
-     "year": 1860
-    },
-    {
-     "person": "p_treitschke",
-     "year": 1879
-    },
-    {
-     "person": "p_renan",
-     "year": 1882
-    },
-    {
-     "person": "p_herzl",
-     "year": 1896
-    }
-   ]
+   "verified": false
   },
   {
    "id": "q_faith",
    "name": "科学与信仰",
    "short": "科学信仰",
    "set": "common",
-   "verified": false,
-   "members": [
-    {
-     "person": "p_comte",
-     "year": 1830
-    },
-    {
-     "person": "p_strauss",
-     "year": 1835
-    },
-    {
-     "person": "p_feuerbach",
-     "year": 1841
-    },
-    {
-     "person": "p_kierkegaard",
-     "year": 1843
-    },
-    {
-     "person": "p_darwin",
-     "year": 1859
-    },
-    {
-     "person": "p_renan",
-     "year": 1863
-    },
-    {
-     "person": "p_nietzsche",
-     "year": 1883
-    },
-    {
-     "person": "p_huxley",
-     "year": 1893
-    },
-    {
-     "person": "p_haeckel",
-     "year": 1899
-    }
-   ]
+   "verified": false
   },
   {
    "id": "q_liberty",
    "name": "自由与权威",
    "short": "自由权威",
    "set": "common",
-   "verified": false,
-   "members": [
-    {
-     "person": "p_burke",
-     "year": 1790
-    },
-    {
-     "person": "p_maistre",
-     "year": 1796
-    },
-    {
-     "person": "p_constant",
-     "year": 1819
-    },
-    {
-     "person": "p_tocqueville",
-     "year": 1835
-    },
-    {
-     "person": "p_donoso",
-     "year": 1851
-    },
-    {
-     "person": "p_mill",
-     "year": 1859
-    }
-   ]
+   "verified": false
   },
   {
    "id": "q_history",
    "name": "历史与进步",
    "short": "历史进步",
    "set": "common",
-   "verified": false,
-   "members": [
-    {
-     "person": "p_hegel",
-     "year": 1807
-    },
-    {
-     "person": "p_comte",
-     "year": 1830
-    },
-    {
-     "person": "p_spencer",
-     "year": 1851
-    },
-    {
-     "person": "p_darwin",
-     "year": 1859
-    },
-    {
-     "person": "p_marx",
-     "year": 1867
-    },
-    {
-     "person": "p_nietzsche",
-     "year": 1874
-    }
-   ]
+   "verified": false
   },
   {
    "id": "l_utopia",
    "name": "乌托邦的衰落",
    "short": "乌托邦衰落",
    "set": "lhc",
-   "verified": false,
-   "members": [
-    {
-     "person": "p_fourier",
-     "year": 1808
-    },
-    {
-     "person": "p_owen",
-     "year": 1813
-    },
-    {
-     "person": "p_saintsimon",
-     "year": 1825
-    },
-    {
-     "person": "p_cabet",
-     "year": 1840
-    },
-    {
-     "person": "p_marx",
-     "year": 1848
-    },
-    {
-     "person": "p_dostoevsky",
-     "year": 1864
-    },
-    {
-     "person": "p_bernstein",
-     "year": 1899
-    }
-   ]
+   "verified": false
   },
   {
    "id": "l_individual",
    "name": "个人与大型社会",
    "short": "个人与社会",
    "set": "lhc",
-   "verified": false,
-   "members": [
-    {
-     "person": "p_tocqueville",
-     "year": 1835
-    },
-    {
-     "person": "p_kierkegaard",
-     "year": 1843
-    },
-    {
-     "person": "p_stirner",
-     "year": 1844
-    },
-    {
-     "person": "p_mill",
-     "year": 1859
-    },
-    {
-     "person": "p_nietzsche",
-     "year": 1883
-    },
-    {
-     "person": "p_durkheim",
-     "year": 1897
-    },
-    {
-     "person": "p_simmel",
-     "year": 1900
-    }
-   ]
+   "verified": false
   },
   {
    "id": "l_civil",
    "name": "市民社会与劳动",
    "short": "市民社会",
    "set": "lhc",
-   "verified": false,
-   "members": [
-    {
-     "person": "p_hegel",
-     "year": 1820
-    },
-    {
-     "person": "p_blanc",
-     "year": 1839
-    },
-    {
-     "person": "p_proudhon",
-     "year": 1840
-    },
-    {
-     "person": "p_marx",
-     "year": 1867
-    },
-    {
-     "person": "p_durkheim",
-     "year": 1893
-    },
-    {
-     "person": "p_weber",
-     "year": 1905
-    }
-   ]
+   "verified": false
   },
   {
    "id": "l_disenchant",
    "name": "去魅",
    "short": "去魅",
    "set": "lhc",
-   "verified": false,
-   "members": [
-    {
-     "person": "p_strauss",
-     "year": 1835
-    },
-    {
-     "person": "p_feuerbach",
-     "year": 1841
-    },
-    {
-     "person": "p_darwin",
-     "year": 1859
-    },
-    {
-     "person": "p_nietzsche",
-     "year": 1883
-    },
-    {
-     "person": "p_weber",
-     "year": 1905
-    }
-   ]
+   "verified": false
   },
   {
    "id": "l_rational",
    "name": "理性化",
    "short": "理性化",
    "set": "lhc",
-   "verified": false,
-   "members": [
-    {
-     "person": "p_bentham",
-     "year": 1789
-    },
-    {
-     "person": "p_comte",
-     "year": 1830
-    },
-    {
-     "person": "p_spencer",
-     "year": 1851
-    },
-    {
-     "person": "p_simmel",
-     "year": 1900
-    },
-    {
-     "person": "p_weber",
-     "year": 1905
-    }
-   ]
+   "verified": false
   },
   {
    "id": "l_style",
    "name": "文化风格",
    "short": "文化风格",
    "set": "lhc",
-   "verified": false,
-   "members": [
-    {
-     "person": "p_chateaubriand",
-     "year": 1802
-    },
-    {
-     "person": "p_carlyle",
-     "year": 1843
-    },
-    {
-     "person": "p_baudelaire",
-     "year": 1857
-    },
-    {
-     "person": "p_taine",
-     "year": 1863
-    },
-    {
-     "person": "p_tolstoy",
-     "year": 1869
-    },
-    {
-     "person": "p_nietzsche",
-     "year": 1872
-    }
-   ]
+   "verified": false
   }
  ],
- "influences": [
+ "ideas": [
   {
-   "from": "p_fichte",
-   "to": "p_hegel",
+   "id": "i_burke",
+   "person": "p_burke",
+   "year": 1790,
+   "text": "传统是世代之间的契约",
+   "problems": [
+    "q_liberty",
+    "l_utopia"
+   ],
+   "event": "e_bastille",
    "verified": false
   },
   {
-   "from": "p_hegel",
-   "to": "p_strauss",
+   "id": "i_maistre",
+   "person": "p_maistre",
+   "year": 1796,
+   "text": "革命是神意的惩罚",
+   "problems": [
+    "q_faith"
+   ],
+   "event": "e_terror",
+   "replies": [
+    {
+     "idea": "i_burke",
+     "kind": "inherit"
+    }
+   ],
    "verified": false
   },
   {
-   "from": "p_hegel",
-   "to": "p_feuerbach",
+   "id": "i_bonald",
+   "person": "p_bonald",
+   "year": 1796,
+   "text": "社会先于个人",
+   "problems": [
+    "l_individual"
+   ],
+   "replies": [
+    {
+     "idea": "i_maistre",
+     "kind": "inherit"
+    }
+   ],
    "verified": false
   },
   {
-   "from": "p_hegel",
-   "to": "p_stirner",
+   "id": "i_chateaubriand",
+   "person": "p_chateaubriand",
+   "year": 1802,
+   "text": "宗教是美的源泉",
+   "problems": [
+    "l_style",
+    "q_faith"
+   ],
    "verified": false
   },
   {
-   "from": "p_hegel",
-   "to": "p_marx",
+   "id": "i_carlyle",
+   "person": "p_carlyle",
+   "year": 1843,
+   "text": "现金不是人间唯一纽带",
+   "problems": [
+    "q_social",
+    "l_civil"
+   ],
+   "event": "e_chartism",
    "verified": false
   },
   {
-   "from": "p_feuerbach",
-   "to": "p_marx",
+   "id": "i_donoso",
+   "person": "p_donoso",
+   "year": 1851,
+   "text": "自由主义只会拖延决断",
+   "problems": [
+    "q_liberty"
+   ],
+   "event": "e_1848",
+   "replies": [
+    {
+     "idea": "i_proudhon",
+     "kind": "oppose"
+    }
+   ],
    "verified": false
   },
   {
-   "from": "p_saintsimon",
-   "to": "p_comte",
+   "id": "i_bentham",
+   "person": "p_bentham",
+   "year": 1789,
+   "text": "最大多数人的最大幸福",
+   "problems": [
+    "q_liberty",
+    "l_rational"
+   ],
    "verified": false
   },
   {
-   "from": "p_comte",
-   "to": "p_mill",
+   "id": "i_humboldt",
+   "person": "p_humboldt",
+   "year": 1792,
+   "text": "国家只该保障安全",
+   "problems": [
+    "q_liberty",
+    "l_individual"
+   ],
    "verified": false
   },
   {
-   "from": "p_bentham",
-   "to": "p_mill",
+   "id": "i_constant",
+   "person": "p_constant",
+   "year": 1819,
+   "text": "现代人要的是私人自由",
+   "problems": [
+    "q_liberty",
+    "l_individual"
+   ],
+   "replies": [
+    {
+     "idea": "i_humboldt",
+     "kind": "inherit"
+    }
+   ],
    "verified": false
   },
   {
-   "from": "p_tocqueville",
-   "to": "p_mill",
+   "id": "i_guizot",
+   "person": "p_guizot",
+   "year": 1828,
+   "text": "由有产者的理性统治",
+   "problems": [
+    "q_liberty",
+    "q_history"
+   ],
+   "event": "e_july",
    "verified": false
   },
   {
-   "from": "p_proudhon",
-   "to": "p_bakunin",
+   "id": "i_tocqueville",
+   "person": "p_tocqueville",
+   "year": 1835,
+   "text": "警惕多数的暴政",
+   "problems": [
+    "q_liberty",
+    "l_individual"
+   ],
+   "replies": [
+    {
+     "idea": "i_constant",
+     "kind": "inherit"
+    }
+   ],
    "verified": false
   },
   {
-   "from": "p_bakunin",
-   "to": "p_kropotkin",
+   "id": "i_tocqueville2",
+   "person": "p_tocqueville",
+   "year": 1856,
+   "text": "革命延续了旧的集权",
+   "problems": [
+    "q_history"
+   ],
    "verified": false
   },
   {
-   "from": "p_marx",
-   "to": "p_kautsky",
+   "id": "i_mill",
+   "person": "p_mill",
+   "year": 1859,
+   "text": "不伤害他人就不该干涉",
+   "problems": [
+    "q_liberty",
+    "l_individual"
+   ],
+   "replies": [
+    {
+     "idea": "i_tocqueville",
+     "kind": "inherit"
+    },
+    {
+     "idea": "i_bentham",
+     "kind": "inherit"
+    }
+   ],
    "verified": false
   },
   {
-   "from": "p_marx",
-   "to": "p_plekhanov",
+   "id": "i_green",
+   "person": "p_green",
+   "year": 1880,
+   "text": "国家要为自由创造条件",
+   "problems": [
+    "q_liberty",
+    "q_social"
+   ],
+   "replies": [
+    {
+     "idea": "i_mill",
+     "kind": "inherit"
+    }
+   ],
    "verified": false
   },
   {
-   "from": "p_plekhanov",
-   "to": "p_lenin",
+   "id": "i_saintsimon",
+   "person": "p_saintsimon",
+   "year": 1825,
+   "text": "让实业家和学者治理",
+   "problems": [
+    "q_social",
+    "l_utopia",
+    "l_rational"
+   ],
    "verified": false
   },
   {
-   "from": "p_engels",
-   "to": "p_bernstein",
+   "id": "i_owen",
+   "person": "p_owen",
+   "year": 1813,
+   "text": "环境塑造人的性格",
+   "problems": [
+    "q_social",
+    "l_utopia"
+   ],
    "verified": false
   },
   {
-   "from": "p_darwin",
-   "to": "p_huxley",
+   "id": "i_fourier",
+   "person": "p_fourier",
+   "year": 1808,
+   "text": "劳动应当令人愉快",
+   "problems": [
+    "l_utopia",
+    "l_civil"
+   ],
    "verified": false
   },
   {
-   "from": "p_darwin",
-   "to": "p_haeckel",
+   "id": "i_cabet",
+   "person": "p_cabet",
+   "year": 1840,
+   "text": "财产共有的理想国",
+   "problems": [
+    "l_utopia"
+   ],
+   "replies": [
+    {
+     "idea": "i_owen",
+     "kind": "inherit"
+    }
+   ],
    "verified": false
   },
   {
-   "from": "p_schopenhauer",
-   "to": "p_nietzsche",
+   "id": "i_leroux",
+   "person": "p_leroux",
+   "year": 1840,
+   "text": "用社会主义对抗个人主义",
+   "problems": [
+    "l_individual"
+   ],
+   "replies": [
+    {
+     "idea": "i_saintsimon",
+     "kind": "inherit"
+    }
+   ],
    "verified": false
   },
   {
-   "from": "p_emerson",
-   "to": "p_thoreau",
+   "id": "i_weitling",
+   "person": "p_weitling",
+   "year": 1842,
+   "text": "工人要自己解放自己",
+   "problems": [
+    "q_social"
+   ],
    "verified": false
   },
   {
-   "from": "p_emerson",
-   "to": "p_nietzsche",
+   "id": "i_blanc",
+   "person": "p_blanc",
+   "year": 1839,
+   "text": "国家应保障劳动权",
+   "problems": [
+    "q_social",
+    "l_civil"
+   ],
+   "event": "e_1848",
    "verified": false
   },
   {
-   "from": "p_comte",
-   "to": "p_durkheim",
+   "id": "i_marx",
+   "person": "p_marx",
+   "year": 1848,
+   "text": "历史是阶级斗争史",
+   "problems": [
+    "q_social",
+    "q_history",
+    "l_utopia"
+   ],
+   "event": "e_1848",
+   "replies": [
+    {
+     "idea": "i_hegel",
+     "kind": "inherit"
+    },
+    {
+     "idea": "i_proudhon",
+     "kind": "oppose"
+    }
+   ],
    "verified": false
   },
   {
-   "from": "p_nietzsche",
-   "to": "p_weber",
+   "id": "i_marx2",
+   "person": "p_marx",
+   "year": 1867,
+   "text": "剩余价值来自劳动",
+   "problems": [
+    "l_civil",
+    "q_social"
+   ],
    "verified": false
   },
   {
-   "from": "p_marx",
-   "to": "p_weber",
+   "id": "i_marx3",
+   "person": "p_marx",
+   "year": 1871,
+   "text": "公社是工人自治的形式",
+   "problems": [
+    "l_utopia"
+   ],
+   "event": "e_commune",
+   "verified": false
+  },
+  {
+   "id": "i_engels",
+   "person": "p_engels",
+   "year": 1845,
+   "text": "工业城市制造贫困",
+   "problems": [
+    "q_social"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_engels2",
+   "person": "p_engels",
+   "year": 1880,
+   "text": "社会主义从空想到科学",
+   "problems": [
+    "l_utopia"
+   ],
+   "replies": [
+    {
+     "idea": "i_fourier",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_bebel",
+   "person": "p_bebel",
+   "year": 1879,
+   "text": "妇女解放是社会问题",
+   "problems": [
+    "q_social"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_bernstein",
+   "person": "p_bernstein",
+   "year": 1899,
+   "text": "运动就是一切",
+   "problems": [
+    "l_utopia",
+    "q_history"
+   ],
+   "replies": [
+    {
+     "idea": "i_marx",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_kautsky",
+   "person": "p_kautsky",
+   "year": 1891,
+   "text": "革命是历史的必然",
+   "problems": [
+    "q_history"
+   ],
+   "event": "e_second",
+   "replies": [
+    {
+     "idea": "i_marx",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_plekhanov",
+   "person": "p_plekhanov",
+   "year": 1895,
+   "text": "用唯物史观解释一切",
+   "problems": [
+    "q_history"
+   ],
+   "replies": [
+    {
+     "idea": "i_engels",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_lenin",
+   "person": "p_lenin",
+   "year": 1902,
+   "text": "先锋党要领导工人",
+   "problems": [
+    "l_utopia"
+   ],
+   "replies": [
+    {
+     "idea": "i_bernstein",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_luxemburg",
+   "person": "p_luxemburg",
+   "year": 1899,
+   "text": "改良代替不了革命",
+   "problems": [
+    "l_utopia"
+   ],
+   "replies": [
+    {
+     "idea": "i_bernstein",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_godwin",
+   "person": "p_godwin",
+   "year": 1793,
+   "text": "理性进步让政府消亡",
+   "problems": [
+    "l_utopia",
+    "q_liberty"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_proudhon",
+   "person": "p_proudhon",
+   "year": 1840,
+   "text": "财产就是盗窃",
+   "problems": [
+    "q_social",
+    "l_civil",
+    "q_liberty"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_bakunin",
+   "person": "p_bakunin",
+   "year": 1873,
+   "text": "靠国家得不到自由",
+   "problems": [
+    "q_liberty",
+    "l_utopia"
+   ],
+   "replies": [
+    {
+     "idea": "i_marx",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_kropotkin",
+   "person": "p_kropotkin",
+   "year": 1902,
+   "text": "互助也是进化动力",
+   "problems": [
+    "l_utopia"
+   ],
+   "replies": [
+    {
+     "idea": "i_huxley",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_malatesta",
+   "person": "p_malatesta",
+   "year": 1891,
+   "text": "无政府就是无统治",
+   "problems": [
+    "l_utopia"
+   ],
+   "replies": [
+    {
+     "idea": "i_bakunin",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_fichte",
+   "person": "p_fichte",
+   "year": 1808,
+   "text": "民族靠语言与教育重生",
+   "problems": [
+    "q_nation"
+   ],
+   "event": "e_empire",
+   "verified": false
+  },
+  {
+   "id": "i_list",
+   "person": "p_list",
+   "year": 1841,
+   "text": "后发国家要保护产业",
+   "problems": [
+    "q_nation",
+    "l_civil"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_mickiewicz",
+   "person": "p_mickiewicz",
+   "year": 1832,
+   "text": "波兰是受难的民族",
+   "problems": [
+    "q_nation",
+    "l_style"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_mazzini",
+   "person": "p_mazzini",
+   "year": 1860,
+   "text": "先尽对民族的义务",
+   "problems": [
+    "q_nation",
+    "l_individual"
+   ],
+   "replies": [
+    {
+     "idea": "i_fichte",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_renan",
+   "person": "p_renan",
+   "year": 1882,
+   "text": "民族是每天的公投",
+   "problems": [
+    "q_nation"
+   ],
+   "event": "e_fpwar",
+   "replies": [
+    {
+     "idea": "i_fichte",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_renan2",
+   "person": "p_renan",
+   "year": 1863,
+   "text": "把耶稣写成一个人",
+   "problems": [
+    "q_faith",
+    "l_disenchant"
+   ],
+   "replies": [
+    {
+     "idea": "i_strauss",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_treitschke",
+   "person": "p_treitschke",
+   "year": 1879,
+   "text": "国家的本质是力量",
+   "problems": [
+    "q_nation"
+   ],
+   "event": "e_fpwar",
+   "verified": false
+  },
+  {
+   "id": "i_herzl",
+   "person": "p_herzl",
+   "year": 1896,
+   "text": "犹太人需要自己的国家",
+   "problems": [
+    "q_nation"
+   ],
+   "event": "e_dreyfus",
+   "replies": [
+    {
+     "idea": "i_hess",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_lamarck",
+   "person": "p_lamarck",
+   "year": 1809,
+   "text": "获得的性状可以遗传",
+   "problems": [
+    "q_faith"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_comte",
+   "person": "p_comte",
+   "year": 1830,
+   "text": "知识终将走到实证阶段",
+   "problems": [
+    "q_history",
+    "q_faith",
+    "l_disenchant"
+   ],
+   "replies": [
+    {
+     "idea": "i_saintsimon",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_darwin",
+   "person": "p_darwin",
+   "year": 1859,
+   "text": "物种靠自然选择演变",
+   "problems": [
+    "q_faith",
+    "l_disenchant"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_spencer",
+   "person": "p_spencer",
+   "year": 1851,
+   "text": "社会像有机体一样进化",
+   "problems": [
+    "q_history",
+    "q_liberty"
+   ],
+   "replies": [
+    {
+     "idea": "i_lamarck",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_huxley",
+   "person": "p_huxley",
+   "year": 1893,
+   "text": "伦理要对抗宇宙过程",
+   "problems": [
+    "q_faith"
+   ],
+   "replies": [
+    {
+     "idea": "i_spencer",
+     "kind": "oppose"
+    },
+    {
+     "idea": "i_darwin",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_taine",
+   "person": "p_taine",
+   "year": 1863,
+   "text": "文学由种族环境时代决定",
+   "problems": [
+    "l_style"
+   ],
+   "replies": [
+    {
+     "idea": "i_comte",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_haeckel",
+   "person": "p_haeckel",
+   "year": 1899,
+   "text": "一元论取代上帝",
+   "problems": [
+    "q_faith",
+    "l_disenchant"
+   ],
+   "replies": [
+    {
+     "idea": "i_darwin",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_durkheim",
+   "person": "p_durkheim",
+   "year": 1893,
+   "text": "分工产生新的团结",
+   "problems": [
+    "l_individual",
+    "l_civil"
+   ],
+   "replies": [
+    {
+     "idea": "i_spencer",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_durkheim2",
+   "person": "p_durkheim",
+   "year": 1897,
+   "text": "失范把人推向自杀",
+   "problems": [
+    "l_individual"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_hegel",
+   "person": "p_hegel",
+   "year": 1820,
+   "text": "凡是现实的都是合理的",
+   "problems": [
+    "q_history",
+    "l_civil"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_hegel2",
+   "person": "p_hegel",
+   "year": 1807,
+   "text": "精神在历史中认识自己",
+   "problems": [
+    "q_history"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_ruge",
+   "person": "p_ruge",
+   "year": 1843,
+   "text": "哲学批判要走向政治",
+   "problems": [
+    "q_liberty"
+   ],
+   "replies": [
+    {
+     "idea": "i_hegel",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_feuerbach",
+   "person": "p_feuerbach",
+   "year": 1841,
+   "text": "神是人的本质的投射",
+   "problems": [
+    "q_faith",
+    "l_disenchant"
+   ],
+   "replies": [
+    {
+     "idea": "i_hegel",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_stirner",
+   "person": "p_stirner",
+   "year": 1844,
+   "text": "唯一者高于一切",
+   "problems": [
+    "l_individual"
+   ],
+   "replies": [
+    {
+     "idea": "i_feuerbach",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_strauss",
+   "person": "p_strauss",
+   "year": 1835,
+   "text": "福音书是神话",
+   "problems": [
+    "q_faith",
+    "l_disenchant"
+   ],
+   "replies": [
+    {
+     "idea": "i_hegel",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_bauer",
+   "person": "p_bauer",
+   "year": 1841,
+   "text": "福音出于自我意识",
+   "problems": [
+    "q_faith"
+   ],
+   "replies": [
+    {
+     "idea": "i_strauss",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_hess",
+   "person": "p_hess",
+   "year": 1862,
+   "text": "犹太人是一个民族",
+   "problems": [
+    "q_nation"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_schopenhauer",
+   "person": "p_schopenhauer",
+   "year": 1818,
+   "text": "世界是盲目的意志",
+   "problems": [
+    "l_disenchant",
+    "l_style"
+   ],
+   "replies": [
+    {
+     "idea": "i_hegel2",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_emerson",
+   "person": "p_emerson",
+   "year": 1836,
+   "text": "相信你自己",
+   "problems": [
+    "l_individual"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_kierkegaard",
+   "person": "p_kierkegaard",
+   "year": 1843,
+   "text": "真理是主体性",
+   "problems": [
+    "q_faith",
+    "l_individual"
+   ],
+   "replies": [
+    {
+     "idea": "i_hegel",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_thoreau",
+   "person": "p_thoreau",
+   "year": 1854,
+   "text": "到林中过简单生活",
+   "problems": [
+    "l_individual",
+    "l_civil"
+   ],
+   "replies": [
+    {
+     "idea": "i_emerson",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_baudelaire",
+   "person": "p_baudelaire",
+   "year": 1857,
+   "text": "现代性就是转瞬即逝",
+   "problems": [
+    "l_style"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_dostoevsky",
+   "person": "p_dostoevsky",
+   "year": 1864,
+   "text": "人不是钢琴上的琴键",
+   "problems": [
+    "l_utopia",
+    "l_rational"
+   ],
+   "replies": [
+    {
+     "idea": "i_fourier",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_dostoevsky2",
+   "person": "p_dostoevsky",
+   "year": 1880,
+   "text": "没有上帝就什么都可以",
+   "problems": [
+    "q_faith"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_tolstoy",
+   "person": "p_tolstoy",
+   "year": 1869,
+   "text": "历史不由英雄决定",
+   "problems": [
+    "q_history"
+   ],
+   "replies": [
+    {
+     "idea": "i_carlyle",
+     "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_nietzsche",
+   "person": "p_nietzsche",
+   "year": 1883,
+   "text": "上帝死了",
+   "problems": [
+    "q_faith",
+    "l_disenchant",
+    "l_style"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_nietzsche2",
+   "person": "p_nietzsche",
+   "year": 1872,
+   "text": "日神与酒神",
+   "problems": [
+    "l_style"
+   ],
+   "replies": [
+    {
+     "idea": "i_schopenhauer",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_freud",
+   "person": "p_freud",
+   "year": 1899,
+   "text": "梦是愿望的满足",
+   "problems": [
+    "l_individual",
+    "l_disenchant"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_simmel",
+   "person": "p_simmel",
+   "year": 1900,
+   "text": "货币把一切化为数量",
+   "problems": [
+    "l_rational",
+    "l_civil",
+    "l_style"
+   ],
+   "replies": [
+    {
+     "idea": "i_marx2",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_weber",
+   "person": "p_weber",
+   "year": 1905,
+   "text": "新教伦理催生资本主义",
+   "problems": [
+    "l_rational",
+    "l_disenchant"
+   ],
+   "replies": [
+    {
+     "idea": "i_marx",
+     "kind": "oppose"
+    }
+   ],
    "verified": false
   }
  ]
