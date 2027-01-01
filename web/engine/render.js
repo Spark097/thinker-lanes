@@ -170,6 +170,7 @@ export function render(state, pack, L) {
   const pointOf = new Map(); // 观点 id → 画面上的点 {x, y, r}
   const drawnMain = [];
   const bubble = (x, cy, str, size, c, op) => {
+    // cy 是气泡上沿
     const tw = textW(str, size);
     topParts.push(`<rect x="${r(x)}" y="${r(cy)}" width="${r(tw + 8)}" height="${size + 3}" rx="3" fill="${C.bg}" fill-opacity="${r(0.9 * op)}" stroke="${c.barEdge}" stroke-opacity="${r(0.7 * op)}"/>`);
     topParts.push(text(x + 4, cy + size * 0.95, str, { size, fill: C.text, opacity: op }));
@@ -255,6 +256,8 @@ export function render(state, pack, L) {
     // 名字 + 生卒年（线上方），观点气泡（线下方）
     const tx = cx + R + 4;
     let end = tx;
+    let aboveEnd = cx + R;
+    let belowEnd = cx + R;
     const yrs = q.alive ? `${fy(q.born)}–` : `${fy(q.born)}–${fy(q.died)}`;
     const nw = textW(q.name, fsN);
     if (tx + nw <= limit) {
@@ -265,39 +268,56 @@ export function render(state, pack, L) {
         topParts.push(text(tx + nw + 4, P.cy - 3, yrs, { size: fsN, fill: C.text2, opacity: op, halo: C.bg }));
         end = tx + nw + 4 + yw;
       }
+      aboveEnd = end;
     }
     if (idea) {
       const chars = [...idea.text];
       const cands = [idea.text];
       for (let n = chars.length - 1; n >= 4; n--) cands.push(chars.slice(0, n).join('') + '…');
       const str = fitText(cands, limit - tx - 8, fsI);
-      if (str) end = Math.max(end, tx + bubble(tx, P.cy, str, fsI, c, op));
+      if (str) {
+        belowEnd = tx + bubble(tx, P.cy, str, fsI, c, op);
+        end = Math.max(end, belowEnd);
+      }
     }
 
-    // 其他观点（空心圆 + 小气泡）和著作（菱形 +《书名》），排在主文字之后
+    // 其他观点和著作：各放在自己的年份上。线下方、线上方各一条“车道”，
+    // 先试线下方，挤了换线上方，都挤就只留记号。放大到一定程度才写观点的字。
+    const showExtras = state.focusSpan <= 40;
+    const occ = { above: [[cx - R - 3, aboveEnd + 4]], below: [[cx - R - 3, belowEnd + 4]] };
+    const free = (lane, a0, a1) => a0 >= vs - 2 && a1 <= limit && occ[lane].every(([u, v]) => a1 < u || a0 > v);
     const marks = [
       ...(pack._ideas?.byPerson.get(q.id) || []).filter((i) => i !== idea).map((i) => ({ kind: 'idea', year: i.year, i })),
       ...(q.works || []).map((wk) => ({ kind: 'work', year: wk.year, wk })),
-    ].sort((a, b2) => a.year - b2.year);
-    let cursor = end + 6;
+    ].sort((a, b2) => a.year - b2.year || (a.kind === 'idea' ? -1 : 1));
     for (const m of marks) {
       const mx = timeX(Math.max(b, Math.min(d, m.year)), p);
-      if (mx < cursor || mx < bx + 2 || mx > limit) continue;
+      if (mx < vs || mx < bx + 2 || mx > limit || Math.abs(mx - cx) < R + 4) continue;
       if (m.kind === 'idea') {
-        topParts.push(`<circle cx="${r(mx)}" cy="${r(P.cy)}" r="3.5" fill="${C.bg}" stroke="${C.text}" stroke-width="1.5" stroke-opacity="${op}"/>`);
-        pointOf.set(m.i.id, { x: mx, y: P.cy, r: 4.5 });
-        const fs2 = L.fs.work;
-        if (mx + 5 + textW(m.i.text, fs2) + 8 <= limit) cursor = mx + 5 + bubble(mx + 5, P.cy, m.i.text, fs2, c, op) + 6;
-        else cursor = mx + 8;
+        const inProblem = !problem || (m.i.problems || []).includes(problem.id);
+        const mo = inProblem ? op : op * 0.45;
+        topParts.push(`<circle cx="${r(mx)}" cy="${r(P.cy)}" r="4" fill="${C.bg}" stroke="${c.barEdge}" stroke-width="2" stroke-opacity="${mo}"/>`);
+        pointOf.set(m.i.id, { x: mx, y: P.cy, r: 5 });
+        if (!showExtras) continue;
+        const fs2 = L.fs.work + 1;
+        const bw = textW(m.i.text, fs2) + 8;
+        const x0 = mx + 6;
+        for (const lane of ['below', 'above']) {
+          if (!free(lane, mx - 5, x0 + bw)) continue;
+          const top = lane === 'below' ? P.cy + 1 : P.cy - fs2 - 5;
+          bubble(x0, top, m.i.text, fs2, c, mo);
+          occ[lane].push([mx - 5, x0 + bw]);
+          break;
+        }
       } else {
-        const s = 3.5;
-        topParts.push(`<path d="M${r(mx)} ${r(P.cy - s)}L${r(mx + s)} ${r(P.cy)}L${r(mx)} ${r(P.cy + s)}L${r(mx - s)} ${r(P.cy)}z" fill="${C.text}" fill-opacity="${r(0.85 * op)}"/>`);
-        const t = `《${m.wk.title}》`;
-        const tw = textW(t, L.fs.work);
-        if (mx + 5 + tw <= limit) {
-          topParts.push(text(mx + 5, P.cy - 3, t, { size: L.fs.work, fill: C.text2, opacity: op, halo: C.bg }));
-          cursor = mx + 5 + tw + 6;
-        } else cursor = mx + 8;
+        const sz = 3.5;
+        topParts.push(`<path d="M${r(mx)} ${r(P.cy - sz)}L${r(mx + sz)} ${r(P.cy)}L${r(mx)} ${r(P.cy + sz)}L${r(mx - sz)} ${r(P.cy)}z" fill="${C.text}" fill-opacity="${r(0.85 * op)}"/>`);
+        const t2 = `《${m.wk.title}》`;
+        const tw = textW(t2, L.fs.work);
+        if (showExtras && free('above', mx - 4, mx + 5 + tw)) {
+          topParts.push(text(mx + 5, P.cy - 4, t2, { size: L.fs.work, fill: C.text2, opacity: op, halo: C.bg }));
+          occ.above.push([mx - 4, mx + 5 + tw]);
+        }
       }
     }
   }
