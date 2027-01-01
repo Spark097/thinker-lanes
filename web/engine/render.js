@@ -159,7 +159,18 @@ export function render(state, pack, L) {
     }
     for (const list of rows.values()) {
       list.sort((a, b) => a.born - b.born);
-      list.forEach((q, i) => rowNext.set(q.id, list[i + 1] ? timeX(Math.max(list[i + 1].born, yr0), p) : Infinity));
+      list.forEach((q, i) => {
+        const nx = list[i + 1];
+        if (!nx) return rowNext.set(q.id, Infinity);
+        let lim = timeX(Math.max(nx.born, yr0), p);
+        if (q.origin) {
+          // 源头那一行：后人的徽章在观点年才出现，徽章之前的生命线上可以写字
+          const ni = shownIdea(pack, nx.id, problem);
+          const ix = ni ? timeX(Math.max(nx.born, yr0, Math.min(nx.died, yr1, ni.year)), p) : lim;
+          if (ix < w - 8) lim = Math.max(lim, ix - L.rowH / 2 - 6);
+        }
+        rowNext.set(q.id, lim);
+      });
     }
   }
   const base = pack._base || '';
@@ -219,7 +230,16 @@ export function render(state, pack, L) {
     }
     // 生命线：细线，两端短竖
     lifeParts.push(`<path d="M${r(x0)} ${r(P.cy)}H${r(x1)}M${r(x0)} ${r(P.cy - 4)}v8${q.died <= yr1 && !q.alive ? `M${r(x1)} ${r(P.cy - 4)}v8` : ''}" stroke="${c.barEdge}" stroke-opacity="${r(0.6 * op)}" stroke-width="2" fill="none"/>`);
-    if (x1 <= bx + 0.5 || cut) continue; // 整个人都在压缩带里、或被边切掉：只留线
+    if (x1 <= bx + 0.5 || cut) {
+      // 整个人都在压缩带里、或被边切掉：只留线；若在选中的问题线上，留一个点让问题线接得上
+      if (problem && members.has(q.id) && !cut) {
+        const mi = shownIdea(pack, q.id, problem);
+        const mx = Math.max(x0, Math.min(x1, timeX(Math.max(b, Math.min(d, mi.year)), p)));
+        topParts.push(`<circle cx="${r(mx)}" cy="${r(P.cy)}" r="4.5" fill="${c.bar}" stroke="${problemColor(pack, L, problem)}" stroke-width="2"/>`);
+        pointOf.set(mi.id, { x: mx, y: P.cy, r: 5 });
+      }
+      continue;
+    }
 
     const idea = shownIdea(pack, q.id, problem);
     const R = P.h / 2 - 1.5;
@@ -375,8 +395,30 @@ export function render(state, pack, L) {
         const mx = (a.x + b.x) / 2;
         d += `C${r(mx)} ${r(a.y)} ${r(mx)} ${r(b.y)} ${r(b.x)} ${r(b.y)}`;
       }
-      out.push(`<path d="${d}" fill="none" stroke="${C.bg}" stroke-opacity="0.7" stroke-width="6" stroke-linecap="round"/>`);
-      out.push(`<path d="${d}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`);
+      const seg = (d2, sink) => {
+        sink.push(`<path d="${d2}" fill="none" stroke="${C.bg}" stroke-opacity="0.7" stroke-width="6" stroke-linecap="round"/>`);
+        sink.push(`<path d="${d2}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`);
+      };
+      seg(d, out);
+      // 开头几站在源头栏：这一段另画一份在泳道名列之上，不被名列挡住
+      let k = 0;
+      while (k < pts.length && pts[k].origin) k++;
+      if (k > 0 && k < pts.length) k++;
+      if (k > 1) {
+        let d2 = `M${r(pts[0].x)} ${r(pts[0].y)}`;
+        for (let i = 1; i < k; i++) {
+          const a = pts[i - 1];
+          const b2 = pts[i];
+          if (a.origin && b2.origin) {
+            const bx2 = Math.max(a.x, b2.x) + L.srcW * 0.6;
+            d2 += `C${r(bx2)} ${r(a.y)} ${r(bx2)} ${r(b2.y)} ${r(b2.x)} ${r(b2.y)}`;
+          } else {
+            const mx = (a.x + b2.x) / 2;
+            d2 += `C${r(mx)} ${r(a.y)} ${r(mx)} ${r(b2.y)} ${r(b2.x)} ${r(b2.y)}`;
+          }
+        }
+        seg(d2, lateArcs);
+      }
     }
   }
 
