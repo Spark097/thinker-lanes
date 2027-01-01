@@ -56,7 +56,7 @@ for (const pack of packs) {
       for (const r of i.replies || []) {
         const t = ideas.get(r.idea);
         assert.ok(t, `${i.id} 回应的 ${r.idea} 不存在`);
-        assert.ok(['inherit', 'oppose'].includes(r.kind), `${i.id} 关系类型`);
+        assert.ok(['inherit', 'oppose', 'affinity'].includes(r.kind), `${i.id} 关系类型`);
         assert.ok(t.year <= i.year, `${i.id} 回应了更晚的 ${r.idea}`);
       }
     }

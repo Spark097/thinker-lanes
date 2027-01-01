@@ -1190,6 +1190,36 @@
     }
    ],
    "verified": false
+  },
+  {
+   "id": "p_herder",
+   "name": "赫尔德",
+   "full": "约翰·戈特弗里德·赫尔德",
+   "school": "sc_nationalism",
+   "born": 1744,
+   "died": 1803,
+   "works": [
+    {
+     "title": "关于人类历史哲学的观念",
+     "year": 1784
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "p_dilthey",
+   "name": "狄尔泰",
+   "full": "威廉·狄尔泰",
+   "school": "sc_independent",
+   "born": 1833,
+   "died": 1911,
+   "works": [
+    {
+     "title": "精神科学引论",
+     "year": 1883
+    }
+   ],
+   "verified": false
   }
  ],
  "events": [
@@ -1428,6 +1458,12 @@
    "short": "文化风格",
    "set": "lhc",
    "verified": false
+  },
+  {
+   "id": "q_understand",
+   "name": "理解与解释（人文与科学）",
+   "short": "理解解释",
+   "set": "common"
   }
  ],
  "ideas": [
@@ -2085,7 +2121,8 @@
    "problems": [
     "q_history",
     "q_faith",
-    "l_disenchant"
+    "l_disenchant",
+    "q_understand"
    ],
    "replies": [
     {
@@ -2220,9 +2257,16 @@
    "year": 1807,
    "text": "精神在历史中认识自己",
    "problems": [
-    "q_history"
+    "q_history",
+    "q_understand"
    ],
-   "verified": false
+   "verified": false,
+   "replies": [
+    {
+     "idea": "i_herder",
+     "kind": "affinity"
+    }
+   ]
   },
   {
    "id": "i_ruge",
@@ -2500,6 +2544,69 @@
     {
      "idea": "i_marx",
      "kind": "oppose"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_herder",
+   "person": "p_herder",
+   "year": 1784,
+   "text": "每个民族有自己的精神",
+   "problems": [
+    "q_nation",
+    "q_understand"
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_mill2",
+   "person": "p_mill",
+   "year": 1843,
+   "text": "道德科学也用自然科学方法",
+   "problems": [
+    "q_understand"
+   ],
+   "replies": [
+    {
+     "idea": "i_comte",
+     "kind": "inherit"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_dilthey",
+   "person": "p_dilthey",
+   "year": 1883,
+   "text": "自然靠说明，精神靠理解",
+   "problems": [
+    "q_understand"
+   ],
+   "replies": [
+    {
+     "idea": "i_mill2",
+     "kind": "oppose"
+    },
+    {
+     "idea": "i_herder",
+     "kind": "affinity"
+    }
+   ],
+   "verified": false
+  },
+  {
+   "id": "i_weber2",
+   "person": "p_weber",
+   "year": 1913,
+   "text": "社会学要理解行动的意义",
+   "problems": [
+    "q_understand"
+   ],
+   "replies": [
+    {
+     "idea": "i_dilthey",
+     "kind": "affinity"
     }
    ],
    "verified": false

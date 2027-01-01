@@ -5,7 +5,7 @@ import { assignRows } from './people.js';
 // 大类底色的色相，按大类顺序循环取用（与具体大类无关）
 const HUES = [212, 18, 150, 275, 42, 190, 330];
 // 问题线的颜色，按问题顺序循环取用
-const LINE_COLORS = ['#ff6b6b', '#4dabf7', '#69db7c', '#f783ac', '#ffa94d', '#9775fa', '#3bc9db', '#e64980', '#e599f7', '#a9e34b', '#ff8787'];
+const LINE_COLORS = ['#ff6b6b', '#4dabf7', '#69db7c', '#f783ac', '#ffa94d', '#9775fa', '#3bc9db', '#e64980', '#e599f7', '#a9e34b', '#ff8787', '#38d9a9'];
 
 export function famColors(i) {
   const h = HUES[i % HUES.length];
@@ -211,7 +211,7 @@ function legendLayout(pack, w, fsz, desktop) {
   }
   // 关系线的图例（不能点）
   if (pack.ideas?.some((i) => i.replies?.length)) {
-    for (const [style, t] of [['inherit', '继承'], ['oppose', '反驳']]) {
+    for (const [style, t] of [['inherit', '继承'], ['oppose', '反驳'], ['affinity', '相近']]) {
       const wd = textW(t, fsz) + (desktop ? 22 : 20);
       if (x + wd > w - 6) break; // 放不下就不占一行
       chips.push({ kind: 'note', style, text: t, w: wd, ...place(wd) });

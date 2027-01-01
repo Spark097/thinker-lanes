@@ -284,7 +284,8 @@ export function render(state, pack, L) {
       if (Math.min(A.y, B.y) < lanesTop || Math.max(A.y, B.y) > vb) continue;
       if (A.x < bx + 2 || B.x < bx + 2) continue;
       const opp = rep.kind === 'oppose';
-      const col = opp ? '#ff6b6b' : '#dfe5ec';
+      const aff = rep.kind === 'affinity'; // 问题相近、没有直接师承：灰色点线，不带箭头
+      const col = opp ? '#ff6b6b' : aff ? C.text2 : '#dfe5ec';
       const so = problem ? 0.95 : 0.75;
       // 一律画成向上拱起的弧，从徽章顶上出发、落到徽章顶上，不和生命线平行
       const ya = A.y - A.r;
@@ -294,7 +295,7 @@ export function render(state, pack, L) {
       const mx = (A.x + B.x) / 2;
       const my = (ya + 2 * cyc + yb) / 4;
       const d = `M${r(A.x)} ${r(ya)}Q${r(mx)} ${r(cyc)} ${r(B.x)} ${r(yb)}`;
-      out.push(`<path d="${d}" fill="none" stroke="${col}" stroke-opacity="${so}" stroke-width="2"${opp ? ' stroke-dasharray="5 3"' : ''} marker-end="url(#${opp ? 'ao' : 'ah'})"/>`);
+      out.push(`<path d="${d}" fill="none" stroke="${col}" stroke-opacity="${so}" stroke-width="${aff ? 1.6 : 2}"${opp ? ' stroke-dasharray="5 3"' : aff ? ' stroke-dasharray="1.5 4" stroke-linecap="round"' : ''}${aff ? '' : ` marker-end="url(#${opp ? 'ao' : 'ah'})"`}/>`);
       if (opp) out.push(text(mx, my + 4, '×', { size: 12, fill: col, anchor: 'middle', weight: 700, opacity: so, halo: C.bg }));
     }
   }
@@ -501,8 +502,9 @@ export function render(state, pack, L) {
       const cy = y0 + 4 + ch.line * lineH + chipH / 2;
       if (ch.kind === 'note') {
         const opp = ch.style === 'oppose';
-        const col = opp ? '#ff8787' : '#cfd6e0';
-        out.push(`<path d="M${r(ch.x)} ${r(cy)}h16" stroke="${col}" stroke-width="1.5"${opp ? ' stroke-dasharray="4 3"' : ''} marker-end="url(#${opp ? 'ao' : 'ah'})"/>`);
+        const aff = ch.style === 'affinity';
+        const col = opp ? '#ff6b6b' : aff ? C.text2 : '#dfe5ec';
+        out.push(`<path d="M${r(ch.x)} ${r(cy)}h16" stroke="${col}" stroke-width="1.5"${opp ? ' stroke-dasharray="4 3"' : aff ? ' stroke-dasharray="1.5 3" stroke-linecap="round"' : ''}${aff ? '' : ` marker-end="url(#${opp ? 'ao' : 'ah'})"`}/>`);
         out.push(text(ch.x + 20, cy + L.fs.legend * 0.36, ch.text, { size: L.fs.legend, fill: C.text2 }));
         continue;
       }
