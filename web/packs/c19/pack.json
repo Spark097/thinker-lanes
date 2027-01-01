@@ -3119,5 +3119,7 @@
  "next": {
   "id": "c20",
   "name": "20 世纪"
- }
+ },
+ "defaultProblem": "q_understand",
+ "defaultSpan": 90
 }

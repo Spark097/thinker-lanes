@@ -67,6 +67,7 @@ for (const pack of packs) {
     for (const p of pack.persons || []) assert.ok((pack.ideas || []).some((i) => i.person === p.id), `${p.id} 没有观点`);
     prepare(pack);
     for (const q of pack.problems || []) assert.ok(q.members.length >= 3, `${q.id} 成员太少`);
+    if (pack.defaultProblem) assert.ok(pack.problems.some((q) => q.id === pack.defaultProblem), `默认问题线 ${pack.defaultProblem} 不存在`);
   });
 
   test(`${pack.id}: 同一行的人生命条不重叠`, () => {
