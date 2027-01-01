@@ -71,6 +71,8 @@ export function layout(w, h, pack) {
 
   return {
     w, h, portrait, desktop, top, row1, row2, axisH, lanesTop,
+    // 竖屏可用宽度小，压缩带占比加大，才放得下关键年
+    stripRatio: portrait ? 0.28 : 0.18,
     nameCol, spineW, famColW, laneX, fs, lanes,
     famBlocks: famBlocks.filter((b) => b.y0 < Infinity),
   };

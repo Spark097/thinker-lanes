@@ -28,7 +28,7 @@ export function timeParams(state, pack, L) {
     range: pack.range,
     width: L.w,
     left: L.nameCol,
-    leftStrip: (L.w - L.nameCol) * (state.stripRatio ?? 0.18),
+    leftStrip: (L.w - L.nameCol) * (state.stripRatio ?? L.stripRatio),
     stripKnots: pack.keyYears || [],
     // 压缩带里相邻关键年之间至少放得下一个年份标签
     knotGap: textW('0000', L.fs.axis - 2) + 9,
@@ -73,7 +73,6 @@ export function render(state, pack, L) {
         if (xe === null) continue;
         // 年份行留空，不穿过数字
         out.push(`<line x1="${r(xe)}" x2="${r(xe)}" y1="${top}" y2="${top + row1}" stroke="${C.line}"/>`);
-        out.push(`<line x1="${r(xe)}" x2="${r(xe)}" y1="${lanesTop}" y2="${h}" stroke="#fff" stroke-opacity="0.18" stroke-dasharray="2 3"/>`);
       }
       const lab = fitText([pd.name, pd.short], fx1 - fx0, L.fs.period, 8);
       if (lab) periodLabels.push({ str: lab, x: fx0 + 4, w: textW(lab, L.fs.period), pri: 5, anchor: 'start', row: 1, fill: C.text2 });
@@ -110,7 +109,7 @@ export function render(state, pack, L) {
     const str = String(k);
     const ksz = inStrip ? L.fs.axis - 2 : L.fs.axis;
     const pad = inStrip ? 2 : 3;
-    keyLabels.push({ str, x, size: ksz, pad, w: textW(str, ksz) + pad * 2, tw: textW(str, ksz), pri: inStrip ? 9 : 10, anchor: 'middle', row: 2, fill: C.gold, weight: 700, bg: true, maxX: inStrip ? bx - 2 : Infinity, minX: inStrip ? nameCol : bx + 2 });
+    keyLabels.push({ str, x, size: ksz, pad, w: textW(str, ksz) + pad * 2, tw: textW(str, ksz), pri: inStrip ? 9 : 10, anchor: 'middle', row: 2, fill: C.gold, weight: 700, bg: true, maxX: inStrip ? bx - 9 : Infinity, minX: inStrip ? nameCol : bx + 8 });
   }
 
   // 分界线
@@ -139,7 +138,9 @@ export function render(state, pack, L) {
       else if (t.edge === 'end') yearLabels.push({ str, x: bx - 7, w: tw, pri: 4.4, anchor: 'end', row: 2, fill: C.text, size, maxX: bx - 3, minX: nameCol });
       else yearLabels.push({ str, x: t.x, w: tw, pri: 3, anchor: 'middle', row: 2, fill: C.text2, size, maxX: bx - 3 });
     } else {
-      yearLabels.push({ str, x: t.x, w: tw, pri: t.major ? 6 : 5, anchor: 'middle', row: 2, fill: C.text, size, minX: bx + 3 });
+      // 紧挨左边界的年份：往右挪一点也要写出来
+      const lx = t.x >= bx + 3 && t.x - tw / 2 < bx + 3 ? bx + 3 + tw / 2 : t.x;
+      yearLabels.push({ str, x: lx, w: tw, pri: t.major ? 6 : 5, anchor: 'middle', row: 2, fill: C.text, size, minX: bx + 3 });
     }
   }
   // 折断记号
@@ -183,7 +184,13 @@ export function render(state, pack, L) {
   for (const ln of L.lanes) {
     const c = famColors(ln.famIndex);
     out.push(`<rect x="${L.spineW}" y="${r(ln.y)}" width="${nameCol - L.spineW}" height="${r(ln.h)}" fill="${ln.inFam % 2 ? c.laneB : c.laneA}"/>`);
-    out.push(text(L.laneX + (L.desktop ? 8 : 1), ln.y + ln.h / 2 + L.fs.lane * 0.36, ln.label, { size: L.fs.lane, fill: C.text }));
+    // 短名里的 | 表示换行（每行不超过 4 个字）
+    const lines = String(ln.label).split('|');
+    const lh = L.fs.lane * 1.2;
+    lines.forEach((t, i) => {
+      const y = ln.y + ln.h / 2 + L.fs.lane * 0.36 + (i - (lines.length - 1) / 2) * lh;
+      out.push(text(L.laneX + (L.desktop ? 8 : 1), y, t, { size: L.fs.lane, fill: C.text }));
+    });
   }
   for (const b of L.famBlocks) {
     const c = famColors(b.idx);
@@ -197,7 +204,9 @@ export function render(state, pack, L) {
     } else {
       out.push(`<rect x="${L.spineW}" y="${r(b.y0)}" width="${L.famColW}" height="${r(bh)}" fill="#000" fill-opacity="0.25"/>`);
       const step = fsz * 1.08;
-      const lab = [b.family.short].find((s) => [...s].length * step <= bh - 4) ?? '';
+      // 只有一条泳道的大类：手机上只留色条，不重复写名字
+      const single = L.lanes.filter((ln) => ln.famIndex === b.idx).length < 2;
+      const lab = single ? '' : [b.family.short].find((s) => [...s].length * step <= bh - 4) ?? '';
       const chars = [...lab.replace(/\s/g, '')];
       const cx = L.spineW + L.famColW / 2;
       const y0 = b.y0 + bh / 2 - (chars.length * step) / 2 + fsz * 0.88;

@@ -18,14 +18,14 @@
     {"id": "f_other", "name": "另开一条", "short": "另开", "order": 5, "verified": false}
   ],
   "schools": [
-    {"id": "sc_conservative", "name": "保守主义/反革命", "short": "保守", "family": "f_order", "order": 1, "verified": false},
-    {"id": "sc_liberal", "name": "自由主义", "short": "自由", "family": "f_order", "order": 2, "verified": false},
-    {"id": "sc_early_socialism", "name": "早期社会主义", "short": "早期社会", "family": "f_class", "order": 1, "verified": false},
-    {"id": "sc_marxism", "name": "马克思主义", "short": "马克思", "family": "f_class", "order": 2, "verified": false},
-    {"id": "sc_anarchism", "name": "无政府主义", "short": "无政府", "family": "f_class", "order": 3, "verified": false},
-    {"id": "sc_nationalism", "name": "民族主义", "short": "民族", "family": "f_nation", "order": 1, "verified": false},
-    {"id": "sc_positivism", "name": "实证主义/进化论", "short": "实证进化", "family": "f_science", "order": 1, "verified": false},
-    {"id": "sc_hegel", "name": "黑格尔及其左派", "short": "黑格尔", "family": "f_science", "order": 2, "verified": false},
-    {"id": "sc_independent", "name": "独立者/反叛", "short": "独立反叛", "family": "f_other", "order": 1, "verified": false}
+    {"id": "sc_conservative", "name": "保守主义/反革命", "short": "保守主义|反革命", "family": "f_order", "order": 1, "verified": false},
+    {"id": "sc_liberal", "name": "自由主义", "short": "自由主义", "family": "f_order", "order": 2, "verified": false},
+    {"id": "sc_early_socialism", "name": "早期社会主义", "short": "早期|社会主义", "family": "f_class", "order": 1, "verified": false},
+    {"id": "sc_marxism", "name": "马克思主义", "short": "马克思|主义", "family": "f_class", "order": 2, "verified": false},
+    {"id": "sc_anarchism", "name": "无政府主义", "short": "无政府|主义", "family": "f_class", "order": 3, "verified": false},
+    {"id": "sc_nationalism", "name": "民族主义", "short": "民族主义", "family": "f_nation", "order": 1, "verified": false},
+    {"id": "sc_positivism", "name": "实证主义/进化论", "short": "实证主义|进化论", "family": "f_science", "order": 1, "verified": false},
+    {"id": "sc_hegel", "name": "黑格尔及其左派", "short": "黑格尔|左派", "family": "f_science", "order": 2, "verified": false},
+    {"id": "sc_independent", "name": "独立者/反叛", "short": "独立者|反叛", "family": "f_other", "order": 1, "verified": false}
   ]
 }
